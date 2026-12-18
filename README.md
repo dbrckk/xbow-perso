@@ -117,7 +117,7 @@ When `XBOW_VAULT_ENABLED=true`, store the same values as vault entries `hackeron
 
 Safe launch workflow:
 
-1. authenticate to the xbow-perso control plane with `XBOW_API_TOKEN` (and TOTP when enabled);
+1. authenticate to the xbow-perso control plane with `XBOW_API_TOKEN`;
 2. select and load a HackerOne program in the Control Center, or keep using the manual StructuredScope importer;
 3. review the loaded policy and scope; the UI never infers permission to automate scanning from free-form policy text;
 4. explicitly confirm Safe Harbor/authorization, automated scanning permission, the exact program request-rate ceiling and any account/restriction requirements;
@@ -415,13 +415,41 @@ PYTHONPATH=backend python -m app.dr_cli verify \
 
 The manifest stores only filenames, sizes, and SHA-256 hashes; it never embeds backup contents or decrypted secrets. When `XBOW_AUDIT_HMAC_KEY` (or the `audit_hmac_key` vault entry) is available, the manifest is also authenticated with HMAC-SHA256 so manifest rewriting is detectable.
 
+## Operational alert delivery
+
+`GET /api/alerts` evaluates the aggregate thresholds (`XBOW_ALERT_*`) against the same read-only snapshot as `/api/metrics`. `POST /api/alerts/deliver` sends the redacted aggregate alerts to the server-configured `XBOW_ALERT_WEBHOOK_URL` (HTTPS only, no redirects, bounded timeout, optional `X-Xbow-Signature-SHA256` HMAC over the exact request body).
+
+`XBOW_ALERT_WEBHOOK_STYLE` adapts the body to the receiving webhook: `generic` (default, redacted JSON payload), `slack` (`{"text": ...}`), `discord` (`{"content": ..., "allowed_mentions": {"parse": []}}`) or `ntfy` (plain-text body with `Title`, `Priority` and `Tags` headers). Message text contains only alert codes, severities, values and thresholds — never targets, payloads or secrets. Delivery can be triggered explicitly (`POST /api/alerts/deliver`) or periodically by the general worker when `XBOW_ALERT_DELIVERY_INTERVAL_SECONDS` is non-zero (30–3600 s, default `0` = disabled). An identical active alert set is suppressed for `XBOW_ALERT_DELIVERY_COOLDOWN_SECONDS` (60–86400 s, default `900`); a changed alert set or an elapsed cooldown delivers again. Delivery state is in-memory only: a worker restart can resend once, and delivery failures never stop campaign execution.
+
+## Prometheus metrics
+
+`GET /api/metrics/prometheus` exposes the same aggregate, read-only operational snapshot as `GET /api/metrics` in the Prometheus text exposition format (`text/plain; version=0.0.4`).
+
+The route lives under `/api/` and therefore requires the regular control-plane bearer token, for example with a `credentials_file` in the scrape configuration. Only aggregate counters, ages and health flags are exported: campaigns by state, jobs by status, queue ages, pending outbox intents, invalid or legacy audit chains, bounded queue-recovery issues and worker-watchdog issues. Target names, job identifiers, payloads, outbox identities and secrets are never included.
+
+```yaml
+scrape_configs:
+  - job_name: xbow-perso
+    scheme: http
+    metrics_path: /api/metrics/prometheus
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/xbow_api_token
+    static_configs:
+      - targets: ["xbow-host:8080"]
+```
+
+Every scrape recomputes the aggregate snapshot over stored campaigns, including audit-chain verification, exactly like `GET /api/metrics`; keep the scrape interval compatible with the stored campaign volume or cache/aggregate externally. Alert thresholds (`XBOW_ALERT_*`, `XBOW_WATCHDOG_*`) remain enforced through `/api/alerts`; the Prometheus series expose the underlying measurements for PromQL alert rules.
+
+Ready-to-adapt monitoring assets are provided in `docs/observability/`: `prometheus-alerts.yml` (PromQL rules aligned with the default `XBOW_ALERT_*` thresholds) and `grafana-dashboard.json` (operational dashboard for the exported `xbow_*` series). Both use aggregate series only; review the rule thresholds whenever `XBOW_ALERT_*` values are customized.
+
 ## Safety model
 
 A campaign must include written authorization metadata, allowed targets and prohibited actions. Requests outside the declared scope are rejected by the API before reaching a worker. This is an engineering control, not a substitute for the rules of the bug bounty program.
 
 ## Roadmap
 
-Implemented foundations include PostgreSQL storage, Redis-backed queues, encrypted secret vault, recon graph/target memory, evidence artifacts, audit receipts, TLS deployment hardening, HackerOne program import, and TOTP-backed control-plane authentication.
+Implemented foundations include PostgreSQL storage, Redis-backed queues, encrypted secret vault, recon graph/target memory, evidence artifacts, audit receipts, TLS deployment hardening, HackerOne program import, and bearer-token control-plane authentication.
 
 Remaining major work:
 
@@ -431,7 +459,7 @@ Remaining major work:
 - Playwright browser worker hardening and authenticated-flow UX
 - stronger CVSS/CWE normalization and report metadata assistance
 - WebAuthn/passkeys and multi-user roles
-- Prometheus/Grafana observability and alert routing
+- Grafana dashboards and multi-channel alert routing (Prometheus exposition is available at `/api/metrics/prometheus`)
 - signed/pinned production image release workflow
 
 

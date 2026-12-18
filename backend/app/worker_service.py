@@ -5,7 +5,9 @@ import socket
 import threading
 import time
 from contextlib import contextmanager
+from typing import Any
 
+from .alert_automation import maybe_deliver_operational_alerts
 from .browser import BrowserPolicyError, execute_browser_flow, persist_browser_result
 from .campaign_audit import append_campaign_event
 from .evidence_quality import build_evidence_quality
@@ -649,6 +651,7 @@ def main() -> None:
     except ValueError:
         # Invalid role/configuration still fails closed in the normal claim path.
         pass
+    alert_state: dict[str, Any] = {}
     while True:
         if coordinator:
             try:
@@ -675,6 +678,11 @@ def main() -> None:
                 sync_completed_learning_batches(store, limit=20)
             except Exception:
                 # Learning sync is advisory and must never stop campaign execution.
+                pass
+            try:
+                maybe_deliver_operational_alerts(queue, store, alert_state)
+            except Exception:
+                # Operational alert delivery is advisory and must never stop workers.
                 pass
         worked = process_one(queue, store, worker_id)
         if not worked:

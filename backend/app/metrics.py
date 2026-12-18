@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import math
 from collections import Counter
 from datetime import datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 
 from .api_outbox import outbox_snapshot
 from .campaign_audit import verify_campaign_event_chain
@@ -142,8 +143,323 @@ def build_operational_metrics(queue_backend, storage_backend) -> dict[str, Any]:
     return metrics
 
 
+_PROMETHEUS_METRICS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
+_PROMETHEUS_LABEL_VALUE_LIMIT = 128
+
+
+def _prometheus_label_value(value: Any) -> str:
+    """Escape and bound a label value for Prometheus text exposition."""
+    text = str(value).replace("\r", " ").replace("\n", " ")
+    if len(text) > _PROMETHEUS_LABEL_VALUE_LIMIT:
+        text = text[:_PROMETHEUS_LABEL_VALUE_LIMIT]
+    return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def _prometheus_number(value: Any) -> str | None:
+    if isinstance(value, bool):
+        return "1" if value else "0"
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, float):
+        if math.isnan(value):
+            return "NaN"
+        if math.isinf(value):
+            return "+Inf" if value > 0 else "-Inf"
+        return repr(value)
+    return None
+
+
+def _prometheus_sample(
+    name: str,
+    value: Any,
+    labels: dict[str, Any] | None = None,
+) -> str | None:
+    number = _prometheus_number(value)
+    if number is None:
+        return None
+    if not labels:
+        return f"{name} {number}"
+    rendered_labels = ",".join(
+        f'{key}="{_prometheus_label_value(labels[key])}"' for key in sorted(labels)
+    )
+    return f"{name}{{{rendered_labels}}} {number}"
+
+
+def _append_prometheus_family(
+    lines: list[str],
+    name: str,
+    help_text: str,
+    samples: list[str | None],
+) -> None:
+    rendered = [sample for sample in samples if sample is not None]
+    if not rendered:
+        return
+    lines.append(f"# HELP {name} {help_text}")
+    lines.append(f"# TYPE {name} gauge")
+    lines.extend(rendered)
+
+
+def _labelled_metric_samples(
+    name: str,
+    values: Any,
+    label_key: str,
+) -> list[str | None]:
+    if not isinstance(values, dict):
+        return []
+    return [
+        _prometheus_sample(name, values[key], {label_key: key})
+        for key in sorted(values, key=str)
+    ]
+
+
+def render_operational_metrics_prometheus(metrics: dict[str, Any]) -> str:
+    """Render the aggregate operational snapshot as Prometheus text exposition."""
+    lines: list[str] = []
+
+    _append_prometheus_family(
+        lines,
+        "xbow_campaigns_stored",
+        "Current number of stored campaigns.",
+        [_prometheus_sample("xbow_campaigns_stored", metrics.get("campaigns_total"))],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_campaigns_by_state",
+        "Current number of stored campaigns grouped by state.",
+        _labelled_metric_samples(
+            "xbow_campaigns_by_state",
+            metrics.get("campaigns_by_state"),
+            "state",
+        ),
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_jobs_stored",
+        "Current number of stored queue jobs.",
+        [_prometheus_sample("xbow_jobs_stored", metrics.get("jobs_total"))],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_jobs_by_status",
+        "Current number of stored queue jobs grouped by status.",
+        _labelled_metric_samples(
+            "xbow_jobs_by_status",
+            metrics.get("jobs_by_status"),
+            "status",
+        ),
+    )
+    storage = metrics.get("queue_storage")
+    if isinstance(storage, str) and storage:
+        _append_prometheus_family(
+            lines,
+            "xbow_queue_storage_info",
+            "Queue storage backend information.",
+            [_prometheus_sample("xbow_queue_storage_info", 1, {"storage": storage})],
+        )
+    _append_prometheus_family(
+        lines,
+        "xbow_queue_oldest_queued_age_seconds",
+        "Age in seconds of the oldest queued job.",
+        [
+            _prometheus_sample(
+                "xbow_queue_oldest_queued_age_seconds",
+                metrics.get("oldest_queued_age_seconds"),
+            )
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_queue_oldest_running_lease_age_seconds",
+        "Age in seconds of the oldest running job lease.",
+        [
+            _prometheus_sample(
+                "xbow_queue_oldest_running_lease_age_seconds",
+                metrics.get("oldest_running_lease_age_seconds"),
+            )
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_outbox_pending",
+        "Current number of pending API outbox intents.",
+        [_prometheus_sample("xbow_outbox_pending", metrics.get("pending_outbox_total"))],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_outbox_pending_by_kind",
+        "Current number of pending API outbox intents grouped by kind.",
+        _labelled_metric_samples(
+            "xbow_outbox_pending_by_kind",
+            metrics.get("pending_outbox_by_kind"),
+            "kind",
+        ),
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_outbox_oldest_pending_age_seconds",
+        "Age in seconds of the oldest pending API outbox intent.",
+        [
+            _prometheus_sample(
+                "xbow_outbox_oldest_pending_age_seconds",
+                metrics.get("oldest_outbox_pending_age_seconds"),
+            )
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_campaign_audit_invalid_chains",
+        "Current number of stored campaigns with an invalid audit chain.",
+        [
+            _prometheus_sample(
+                "xbow_campaign_audit_invalid_chains",
+                metrics.get("invalid_campaign_audit_chains"),
+            )
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_campaigns_with_legacy_audit_events",
+        "Current number of stored campaigns containing legacy unsealed audit events.",
+        [
+            _prometheus_sample(
+                "xbow_campaigns_with_legacy_audit_events",
+                metrics.get("campaigns_with_legacy_audit_events"),
+            )
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_legacy_audit_events",
+        "Current number of legacy unsealed audit events across stored campaigns.",
+        [
+            _prometheus_sample(
+                "xbow_legacy_audit_events",
+                metrics.get("legacy_audit_events_total"),
+            )
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_queue_recovery_available",
+        "Whether a bounded queue recovery snapshot is available.",
+        [
+            _prometheus_sample(
+                "xbow_queue_recovery_available",
+                metrics.get("queue_recovery_available"),
+            )
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_queue_recovery_safe_to_resume",
+        "Whether the bounded queue recovery snapshot is safe to resume from.",
+        [
+            _prometheus_sample(
+                "xbow_queue_recovery_safe_to_resume",
+                metrics.get("queue_recovery_safe_to_resume"),
+            )
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_queue_recovery_issues_total",
+        "Total queue recovery consistency issues in the bounded snapshot.",
+        [
+            _prometheus_sample(
+                "xbow_queue_recovery_issues_total",
+                metrics.get("queue_recovery_issues_total"),
+            )
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_queue_recovery_issues",
+        "Queue recovery consistency issues in the bounded snapshot by severity.",
+        [
+            _prometheus_sample(
+                "xbow_queue_recovery_issues",
+                metrics.get("queue_recovery_critical_issues"),
+                {"severity": "critical"},
+            ),
+            _prometheus_sample(
+                "xbow_queue_recovery_issues",
+                metrics.get("queue_recovery_warning_issues"),
+                {"severity": "warning"},
+            ),
+        ],
+    )
+    _append_prometheus_family(
+        lines,
+        "xbow_queue_recovery_assessment_truncated",
+        "Whether the bounded queue recovery assessment was truncated.",
+        [
+            _prometheus_sample(
+                "xbow_queue_recovery_assessment_truncated",
+                metrics.get("queue_recovery_assessment_truncated"),
+            )
+        ],
+    )
+
+    watchdog = metrics.get("worker_watchdog")
+    if isinstance(watchdog, dict):
+        status = str(watchdog.get("status") or "unknown")
+        _append_prometheus_family(
+            lines,
+            "xbow_worker_watchdog_healthy",
+            "Whether the aggregate worker watchdog reports ok status.",
+            [_prometheus_sample("xbow_worker_watchdog_healthy", status == "ok")],
+        )
+        issue_severities: Counter[str] = Counter()
+        raw_issues = watchdog.get("issues")
+        if isinstance(raw_issues, list):
+            for issue in raw_issues:
+                if isinstance(issue, dict):
+                    issue_severities[str(issue.get("severity") or "unknown")] += 1
+        issue_severities.setdefault("warning", 0)
+        issue_severities.setdefault("error", 0)
+        _append_prometheus_family(
+            lines,
+            "xbow_worker_watchdog_issues_total",
+            "Total aggregate worker watchdog issues.",
+            [
+                _prometheus_sample(
+                    "xbow_worker_watchdog_issues_total",
+                    sum(issue_severities.values()),
+                )
+            ],
+        )
+        _append_prometheus_family(
+            lines,
+            "xbow_worker_watchdog_issues",
+            "Aggregate worker watchdog issues by severity.",
+            [
+                _prometheus_sample(
+                    "xbow_worker_watchdog_issues",
+                    issue_severities[severity],
+                    {"severity": severity},
+                )
+                for severity in sorted(issue_severities)
+            ],
+        )
+
+    if not lines:
+        return ""
+    return "\n".join(lines) + "\n"
+
+
 @router.get("/api/metrics")
 def operational_metrics():
     from .main import queue, storage
 
     return build_operational_metrics(queue(), storage())
+
+
+@router.get("/api/metrics/prometheus")
+def operational_metrics_prometheus():
+    from .main import queue, storage
+
+    metrics = build_operational_metrics(queue(), storage())
+    return Response(
+        content=render_operational_metrics_prometheus(metrics),
+        media_type=_PROMETHEUS_METRICS_CONTENT_TYPE,
+    )

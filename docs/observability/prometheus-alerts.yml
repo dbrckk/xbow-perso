@@ -1,0 +1,100 @@
+groups:
+  - name: xbow-perso-operational
+    interval: 30s
+    rules:
+      - alert: XbowMetricsAbsent
+        expr: absent(xbow_campaigns_stored)
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso metrics are not being scraped"
+          description: "No xbow_campaigns_stored series was returned for 10 minutes."
+
+      - alert: XbowQueueStalled
+        expr: xbow_queue_oldest_queued_age_seconds > 300
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso oldest queued job exceeds 300s"
+          description: "Default threshold matches XBOW_ALERT_QUEUE_AGE_SECONDS=300; update the rule if thresholds were customized."
+
+      - alert: XbowRunningLeaseStale
+        expr: xbow_queue_oldest_running_lease_age_seconds > 900
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso oldest running job lease exceeds 900s"
+          description: "Default threshold matches XBOW_ALERT_RUNNING_LEASE_AGE_SECONDS=900; update the rule if thresholds were customized."
+
+      - alert: XbowFailedJobs
+        expr: xbow_jobs_by_status{status="failed"} >= 1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso reports failed jobs"
+          description: "Default threshold matches XBOW_ALERT_FAILED_JOBS=1; update the rule if thresholds were customized."
+
+      - alert: XbowQueueBacklog
+        expr: xbow_jobs_by_status{status="queued"} >= 20
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "xbow-perso queued jobs reach 20"
+          description: "Default threshold matches XBOW_ALERT_QUEUED_JOBS=20; update the rule if thresholds were customized."
+
+      - alert: XbowOutboxBacklog
+        expr: xbow_outbox_pending >= 20
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "xbow-perso pending API outbox intents reach 20"
+          description: "Default threshold matches XBOW_ALERT_PENDING_OUTBOX=20; update the rule if thresholds were customized."
+
+      - alert: XbowOutboxStalled
+        expr: xbow_outbox_oldest_pending_age_seconds > 300
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso oldest pending API outbox intent exceeds 300s"
+          description: "Default threshold matches XBOW_ALERT_OUTBOX_AGE_SECONDS=300; update the rule if thresholds were customized."
+
+      - alert: XbowAuditChainInvalid
+        expr: xbow_campaign_audit_invalid_chains > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso detects an invalid campaign audit chain"
+          description: "Investigate the sealed campaign audit chain immediately; do not retry or broaden campaigns."
+
+      - alert: XbowQueueRecoveryCritical
+        expr: xbow_queue_recovery_issues{severity="critical"} > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso queue recovery reports critical consistency issues"
+          description: "Pause execution work and inspect the bounded queue recovery snapshot."
+
+      - alert: XbowWorkerWatchdogError
+        expr: xbow_worker_watchdog_issues{severity="error"} > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso worker watchdog reports errors"
+          description: "Watchdog status is error; inspect stale leases and worker health."
+
+      - alert: XbowWorkerWatchdogWarning
+        expr: xbow_worker_watchdog_issues{severity="warning"} > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "xbow-perso worker watchdog reports warnings"
+          description: "Inspect queue age, failed jobs, or worker liveness."

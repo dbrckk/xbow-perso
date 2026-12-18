@@ -87,17 +87,73 @@ def _signature(body: bytes) -> str | None:
     return hmac.new(secret.encode("utf-8"), body, hashlib.sha256).hexdigest()
 
 
+_ALERT_STYLES = ("generic", "slack", "discord", "ntfy")
+_DISCORD_CONTENT_LIMIT = 2000
+
+
+def _webhook_style() -> str:
+    raw = os.getenv("XBOW_ALERT_WEBHOOK_STYLE", "generic").strip().lower()
+    style = raw or "generic"
+    if style not in _ALERT_STYLES:
+        raise AlertDeliveryError(
+            "XBOW_ALERT_WEBHOOK_STYLE must be one of generic, slack, discord, ntfy"
+        )
+    return style
+
+
+def _alert_message(payload: dict) -> str:
+    alerts = payload.get("alerts") or []
+    lines = [f"xbow-perso: {len(alerts)} active alert(s)"]
+    for item in alerts:
+        lines.append(
+            f"- [{item.get('severity')}] {item.get('code')} "
+            f"value={item.get('value')} threshold={item.get('threshold')}"
+        )
+    return "\n".join(lines)
+
+
+def _delivery_body(payload: dict, style: str) -> tuple[bytes, dict[str, str]]:
+    if style == "generic":
+        body = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+        return body.encode("utf-8"), {"Content-Type": "application/json"}
+    message = _alert_message(payload)
+    if style == "slack":
+        body = json.dumps({"text": message}, sort_keys=True, separators=(",", ":"))
+        return body.encode("utf-8"), {"Content-Type": "application/json"}
+    if style == "discord":
+        body = json.dumps(
+            {
+                "content": message[:_DISCORD_CONTENT_LIMIT],
+                "allowed_mentions": {"parse": []},
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        return body.encode("utf-8"), {"Content-Type": "application/json"}
+    critical = any(
+        isinstance(item, dict) and item.get("severity") == "critical"
+        for item in payload.get("alerts") or []
+    )
+    return message.encode("utf-8"), {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Title": "xbow-perso alerts",
+        "Priority": "5" if critical else "3",
+        "Tags": "rotating_light" if critical else "warning",
+    }
+
+
 def deliver_alerts(alerts: dict) -> dict:
     payload = _redacted_payload(alerts)
     if payload["status"] != "alert":
         return {"delivered": False, "reason": "no active alerts"}
 
     url = _webhook_url()
-    body = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    style = _webhook_style()
+    body, delivery_headers = _delivery_body(payload, style)
     headers = {
-        "Content-Type": "application/json",
         "User-Agent": "xbow-perso-alerts/1.0",
         "Content-Length": str(len(body)),
+        **delivery_headers,
     }
     signature = _signature(body)
     if signature:
