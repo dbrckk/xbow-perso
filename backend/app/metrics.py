@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import math
+import os
+import threading
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, HTTPException, Response
 
 from .api_outbox import outbox_snapshot
 from .campaign_audit import verify_campaign_event_chain
@@ -14,6 +17,68 @@ from .queue_recovery import MAX_RECOVERY_JOBS, analyze_queue_recovery
 from .worker_watchdog import build_worker_watchdog
 
 router = APIRouter()
+
+
+class MetricsCacheConfigError(ValueError):
+    pass
+
+
+_METRICS_CACHE_LOCK = threading.Lock()
+_METRICS_CACHE: dict[str, Any] = {"snapshot_at": None, "snapshot": None}
+
+
+def metrics_cache_seconds() -> int:
+    raw = os.getenv("XBOW_METRICS_CACHE_SECONDS", "5").strip()
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise MetricsCacheConfigError(
+            "XBOW_METRICS_CACHE_SECONDS must be an integer"
+        ) from exc
+    if not 0 <= value <= 60:
+        raise MetricsCacheConfigError(
+            "XBOW_METRICS_CACHE_SECONDS must be between 0 and 60"
+        )
+    return value
+
+
+def operational_metrics_snapshot(
+    queue_backend: Any,
+    storage_backend: Any,
+    *,
+    now: float | None = None,
+) -> dict[str, Any]:
+    """Return the aggregate snapshot using a bounded short-lived TTL cache."""
+    ttl = metrics_cache_seconds()
+    if ttl == 0:
+        return build_operational_metrics(queue_backend, storage_backend)
+    current = time.monotonic() if now is None else float(now)
+    with _METRICS_CACHE_LOCK:
+        snapshot_at = _METRICS_CACHE.get("snapshot_at")
+        snapshot = _METRICS_CACHE.get("snapshot")
+        if (
+            snapshot is not None
+            and snapshot_at is not None
+            and current - float(snapshot_at) < ttl
+        ):
+            return snapshot
+    snapshot = build_operational_metrics(queue_backend, storage_backend)
+    with _METRICS_CACHE_LOCK:
+        _METRICS_CACHE["snapshot"] = snapshot
+        _METRICS_CACHE["snapshot_at"] = current
+    return snapshot
+
+
+def _operational_metrics_for_response() -> dict[str, Any]:
+    from .main import queue, storage
+
+    try:
+        return operational_metrics_snapshot(queue(), storage())
+    except MetricsCacheConfigError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="operational metrics cache configuration is invalid",
+        ) from exc
 
 
 def _age_seconds(value: Any, *, now: datetime | None = None) -> int | None:
@@ -449,16 +514,12 @@ def render_operational_metrics_prometheus(metrics: dict[str, Any]) -> str:
 
 @router.get("/api/metrics")
 def operational_metrics():
-    from .main import queue, storage
-
-    return build_operational_metrics(queue(), storage())
+    return _operational_metrics_for_response()
 
 
 @router.get("/api/metrics/prometheus")
 def operational_metrics_prometheus():
-    from .main import queue, storage
-
-    metrics = build_operational_metrics(queue(), storage())
+    metrics = _operational_metrics_for_response()
     return Response(
         content=render_operational_metrics_prometheus(metrics),
         media_type=_PROMETHEUS_METRICS_CONTENT_TYPE,

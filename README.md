@@ -451,7 +451,7 @@ scrape_configs:
       - targets: ["xbow-host:8080"]
 ```
 
-Every scrape recomputes the aggregate snapshot over stored campaigns, including audit-chain verification, exactly like `GET /api/metrics`; keep the scrape interval compatible with the stored campaign volume or cache/aggregate externally. Alert thresholds (`XBOW_ALERT_*`, `XBOW_WATCHDOG_*`) remain enforced through `/api/alerts`; the Prometheus series expose the underlying measurements for PromQL alert rules.
+`GET /api/metrics` and `GET /api/metrics/prometheus` share a bounded in-process snapshot cache configured by `XBOW_METRICS_CACHE_SECONDS` (default `5`, allowed `0`–`60`; `0` disables caching). Each cache miss recomputes the aggregate snapshot over stored campaigns, including audit-chain verification; an invalid cache setting returns HTTP 503. Alert evaluation (`/api/alerts`, `/api/operations/health`) and automated delivery still compute fresh snapshots. Alert thresholds (`XBOW_ALERT_*`, `XBOW_WATCHDOG_*`) remain enforced through `/api/alerts`; the Prometheus series expose the underlying measurements for PromQL alert rules.
 
 Ready-to-adapt monitoring assets are provided in `docs/observability/`: `prometheus-alerts.yml` (PromQL rules aligned with the default `XBOW_ALERT_*` thresholds) and `grafana-dashboard.json` (operational dashboard for the exported `xbow_*` series). Both use aggregate series only; review the rule thresholds whenever `XBOW_ALERT_*` values are customized.
 
