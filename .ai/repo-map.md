@@ -32946,6 +32946,18 @@ PYTHONPATH=backend python -m app.dr_cli verify \
   --vault-copy /backups/secrets.vault.json
 ```
 
+Before considering a restore, run the non-destructive structural and freshness preflight:
+
+```bash
+PYTHONPATH=backend python -m app.dr_cli preflight \
+  --manifest /backups/xbow-manifest.json \
+  --postgres-dump /backups/postgres.dump \
+  --redis-snapshot /backups/dump.rdb \
+  --vault-copy /backups/secrets.vault.json
+```
+
+`--max-age-hours` defaults to `24` and applies to signed manifests; see [`PRODUCTION_MIGRATION.md`](PRODUCTION_MIGRATION.md#non-destructive-dr-restore-preflight).
+
 The manifest stores only filenames, sizes, and SHA-256 hashes; it never embeds backup contents or decrypted secrets. When `XBOW_AUDIT_HMAC_KEY` (or the `audit_hmac_key` vault entry) is available, the manifest is also authenticated with HMAC-SHA256 so manifest rewriting is detectable.
 
 ## Operational alert delivery

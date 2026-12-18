@@ -104,19 +104,20 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-18T18:08:10Z
+Generated: 2026-12-18T19:08:00Z
 
 ### Git
 - Branch: `main`
-- Head: `bb9d1f5a0650`
-- Commit date: 2026-12-18T18:07:50Z
-- Commit: docs(state): record operational observability rollout and next priority
-- Tracked files: 696
+- Head: `f093f411d50f`
+- Commit date: 2026-12-18T19:07:43Z
+- Commit: fix(dr): repair manifest and preflight CLI arguments
+- Tracked files: 697
 
 ### Recently changed files
+- `README.md`
+- `backend/app/dr_cli.py`
 - `.env.example`
 - `.gitignore`
-- `README.md`
 - `backend/app/alert_automation.py`
 - `backend/app/alert_delivery.py`
 - `backend/app/metrics.py`

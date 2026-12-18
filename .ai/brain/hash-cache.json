@@ -1,5 +1,17 @@
 {
   "files": {
+    ".env.example": {
+      "sha256": "bf857c3df256e6c4bd820bc9d1e76ea9ba4f2f36f18d82c9c686e5f51f0f8ffd",
+      "size": 13585
+    },
+    ".gitignore": {
+      "sha256": "1f9172d2ed6eb9e835be150c5929e77c24e98e83f211d59bf1de8b041d871a06",
+      "size": 459
+    },
+    "README.md": {
+      "sha256": "063cb247564134040f09822faaf04576330f3851290a09c8fd2168c5636b4368",
+      "size": 46144
+    },
     "backend/app/alert_automation.py": {
       "sha256": "db052d58730a3444d1ebc0a977d53f814038fd25c1b258dc50e6b3836c3555a8",
       "size": 3951
@@ -8,13 +20,17 @@
       "sha256": "d16565b3973d858f3e707af1d9d1738b8e150505687dc07d3e3d3118b3b75e82",
       "size": 6106
     },
-    "backend/app/control_plane_health.py": {
-      "sha256": "6266662104967fbf9e60520b5a94f809bc1d8f7200b9282924ce821f0dd94aaa",
-      "size": 6519
+    "backend/app/dr_cli.py": {
+      "sha256": "21be991021f4221c35bc5f784dcf39ec4ed92493a2798f6cc17cf02bae35bdf2",
+      "size": 3839
     },
-    "backend/app/jobqueue.py": {
-      "sha256": "a2fdeec6c3ee06667441eebc66fcceee26dd757fbe2d068ff4980ac6e93a279a",
-      "size": 21359
+    "backend/app/dr_manifest.py": {
+      "sha256": "79aeed9b52ca5f862d515c3c85c2acfab9b88a03eaa24bbe209e2e926cb2bb86",
+      "size": 9655
+    },
+    "backend/app/dr_restore_preflight.py": {
+      "sha256": "02b7e9174ff275a295c8b1b13c29934424ff1d475b86a2b5ca0d56c2dda1845e",
+      "size": 7832
     },
     "backend/app/main.py": {
       "sha256": "5fd3e369a1d40a2aa34297fbd33f5f028b604e96af05ec0f98e2beef03b1386d",
@@ -24,26 +40,6 @@
       "sha256": "a1ef0bf8c69d6d0fe23f897c59339d041639bb45799eba311699bacb2cbc8e3e",
       "size": 16187
     },
-    "backend/app/observation_graph.py": {
-      "sha256": "17382235ed3b891a700efffad1f0296c38a2b240d4dcdf32e48c24e51724b232",
-      "size": 9330
-    },
-    "backend/app/operational_alerts.py": {
-      "sha256": "0c56d8d853e68312e63a60b3523c0a9880e550dccac776b7f951b61903e94219",
-      "size": 5718
-    },
-    "backend/app/recon_worker.py": {
-      "sha256": "5731b0ba49abc2f40407059e82c6e9e0c80e7bc1b817242a4c39e1c0d1b45013",
-      "size": 29145
-    },
-    "backend/app/runtime_capabilities.py": {
-      "sha256": "72d75899e5e351976e96f25f79647648949bc488071c301e0b99d738ca9c0b37",
-      "size": 24848
-    },
-    "backend/app/storage.py": {
-      "sha256": "d7f2fb67ba1fc45e52caef22d921e6a35da47dcdf1e746a1d5bcf3c6514af60f",
-      "size": 5355
-    },
     "backend/app/strix_broker_inert_transfer.py": {
       "sha256": "e27c6264e61ee10d863ffd9b6933e1094a7a872b32cd4c127f251c671c6a8b2f",
       "size": 19395
@@ -52,77 +48,21 @@
       "sha256": "665ea3aa46ff0f3a0e4d6e41d5862f012fc06bbe348b47578a3cb20f64efe08c",
       "size": 58391
     },
-    "backend/app/validator.py": {
-      "sha256": "7f993ca2f0d9b97d662aa6f114018ddb9bee1cf8692cd873e6299e2c85885437",
-      "size": 12910
-    },
     "backend/app/worker_service.py": {
       "sha256": "be358b3d1331cbdfbd7ae43c39d503a9f5f85b7c5268ae6ba8314233c04d6742",
       "size": 25455
     },
-    "backend/tests/test_alert_delivery.py": {
-      "sha256": "6928989d17fc938369052081818c7b5a7e3765fcdfa74270c57adbe9b6e6aafd",
-      "size": 4004
+    "backend/tests/test_dr_cli.py": {
+      "sha256": "c3017fa5c03823ff8fec467b821b97212d3245452c53cf9e5cebc72c2b8103db",
+      "size": 859
     },
-    "backend/tests/test_campaign_cancel.py": {
-      "sha256": "644ad19b5d615fea59d9476e6a6266074bccf0d6321eda155434eecb9ec7a1d7",
-      "size": 5346
+    "backend/tests/test_hackerone_prelaunch.py": {
+      "sha256": "f2172442a16c8080d1e7ee47fbf5ba8e4ac9b645b52d2a12525a018ffc87fc74",
+      "size": 12799
     },
-    "backend/tests/test_differential_evidence_integration.py": {
-      "sha256": "d788f79a0135dc0d01b9bee05df21731859f10909a1c4dbc6ae5d69be65ffccb",
-      "size": 6700
-    },
-    "backend/tests/test_metrics.py": {
-      "sha256": "ebba21b2e9d7e916ad4910ff7cdcaad67ccff5cd65aff38d65028c5450f0ae09",
-      "size": 5400
-    },
-    "backend/tests/test_pentagi_worker_service.py": {
-      "sha256": "b3219217a999832511011c7d5c73e6f3ee903d500e31e4e1fc6b33761974e3a3",
-      "size": 10097
-    },
-    "backend/tests/test_queue_age_metrics.py": {
-      "sha256": "782232711cdb9472e3facef13ada1e79c9523d07febc853781fe3906de51ad4d",
-      "size": 7229
-    },
-    "backend/tests/test_scanner_observation_chain.py": {
-      "sha256": "c6be683f67724c2291e5b014b1bbd1c6dd9a59c0df5f47d8914ed9ca4fa2b5ae",
-      "size": 3082
-    },
-    "backend/tests/test_strix_broker.py": {
-      "sha256": "f5c7b38b0b7c2b38f19a177d8401eef786e08382e70d9672db0e4cee25076d34",
-      "size": 17635
-    },
-    "backend/tests/test_strix_runner_attestation.py": {
-      "sha256": "29ebfd74610dd386ab406718c92ca7ea0c030ca769a369473d79c24627a1bc60",
-      "size": 5907
-    },
-    "backend/tests/test_strix_runner_rpc.py": {
-      "sha256": "85882ea15c8caa17e8a3f0d43a8aefaa3c824144d33bb5fce90a08f920d91a84",
-      "size": 20093
-    },
-    "backend/tests/test_watchdog_observability.py": {
-      "sha256": "e0347421eee54b1ec7cc452b6168332b7d0ea9135071c0b2df9bd8eb7452e1d6",
-      "size": 2120
-    },
-    "backend/tests/test_worker_concurrency.py": {
-      "sha256": "68c7e26d9afa9f9dc96440422a7133919851795163172c7ee8d8b99467ff06dc",
-      "size": 7635
-    },
-    "backend/tests/test_worker_observations.py": {
-      "sha256": "a88365ef4a4326de295e98a3f108da61f98ad14dab79fa2a24a44fb1815807c6",
-      "size": 6166
-    },
-    "backend/tests/test_worker_outcome_memory.py": {
-      "sha256": "1da8a0dd926fe5198be1479fe569382d22005e1ebad9c5ef4e6d2654dd3bd068",
-      "size": 5428
-    },
-    "backend/tests/test_worker_roles.py": {
-      "sha256": "a3e154a39b0e3e5fcdb05691d5fcc585425cf813ea72c7650093adf199647be2",
-      "size": 1475
-    },
-    "backend/tests/test_worker_state.py": {
-      "sha256": "294c1ee7cdf5b6654ce57de840caca59ce4121cfebc030abc1e895313d12ccfe",
-      "size": 1304
+    "docker-compose.yml": {
+      "sha256": "4dfdb908b3786dac121b89b2f1234539fd49767e82a52b0a4f4746ecbef866d6",
+      "size": 29419
     },
     "frontend/app.js": {
       "sha256": "ea1f672474f020848dd04abbc740ed0fbea763cd565327893a5ff0e4a1c89abf",
