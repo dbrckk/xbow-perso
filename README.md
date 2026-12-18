@@ -455,6 +455,16 @@ Every scrape recomputes the aggregate snapshot over stored campaigns, including 
 
 Ready-to-adapt monitoring assets are provided in `docs/observability/`: `prometheus-alerts.yml` (PromQL rules aligned with the default `XBOW_ALERT_*` thresholds) and `grafana-dashboard.json` (operational dashboard for the exported `xbow_*` series). Both use aggregate series only; review the rule thresholds whenever `XBOW_ALERT_*` values are customized.
 
+## Authorized campaign export
+
+`GET /api/campaigns/{campaign_id}/export` returns a read-only JSON archive for an authorized campaign: campaign metadata and declared policy, findings, per-finding report readiness, report artifact metadata with integrity verification and submission state, and the sealed audit-chain verification summary. Report bodies are not embedded; fetch them through `GET /api/campaigns/{campaign_id}/artifacts/{artifact_id}` after integrity verification. The response excludes secrets and includes `export_sha256`, the SHA-256 of the canonical JSON of the export before that field is added, for archival verification. The route is authenticated under `/api/` and performs no mutation or external request.
+
+## Emergency stop
+
+Set `XBOW_EMERGENCY_STOP_FILE` (default `/data/EMERGENCY_STOP` in Compose) to a server-side path on the shared `/data` volume. While the regular marker file exists, general/scanner workers and the PentAGI worker claim no new jobs; `POST /api/campaigns/{campaign_id}/start` returns HTTP 423 and records a sealed `campaign_blocked` audit event with `reason=emergency_stop`; HackerOne batch members are marked `blocked` with reason `emergency_stop_active` instead of starting. A symlink, non-regular file, missing parent directory or unreadable path is treated as active (fail-closed). Remove the marker to resume; already running jobs are not killed mid-execution.
+
+For example, create or remove the marker through a container that mounts the shared volume: `docker compose exec backend touch /data/EMERGENCY_STOP` and `docker compose exec backend rm /data/EMERGENCY_STOP`. Current state is exposed read-only at `GET /api/execution/emergency-stop`.
+
 ## Safety model
 
 A campaign must include written authorization metadata, allowed targets and prohibited actions. Requests outside the declared scope are rejected by the API before reaching a worker. This is an engineering control, not a substitute for the rules of the bug bounty program.

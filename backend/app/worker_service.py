@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from typing import Any
 
 from .alert_automation import maybe_deliver_operational_alerts
+from .execution_controls import emergency_stop_active
 from .browser import BrowserPolicyError, execute_browser_flow, persist_browser_result
 from .campaign_audit import append_campaign_event
 from .evidence_quality import build_evidence_quality
@@ -571,6 +572,8 @@ def _claim_for_role(queue: JobQueue, worker_id: str):
 
 
 def process_one(queue: JobQueue, store: Storage, worker_id: str) -> bool:
+    if emergency_stop_active():
+        return False
     job = _claim_for_role(queue, worker_id)
     if not job:
         return False
@@ -653,6 +656,9 @@ def main() -> None:
         pass
     alert_state: dict[str, Any] = {}
     while True:
+        if emergency_stop_active():
+            time.sleep(poll)
+            continue
         if coordinator:
             try:
                 maybe_refresh_hackerone_catalog(store)

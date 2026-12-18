@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, HttpUrl, model_validator
 from .api_outbox import has_event, outbox_snapshot, pending_request_id
 from .api_rate_limit import api_rate_limit_middleware
 from .auth import AuthError, api_token_source_status, require_api_token
+from .execution_controls import emergency_stop_state
 from .incident_api import IncidentApiConflict, acknowledge_incident_versioned, read_incident_status
 from .incident_store import IncidentStore
 from .job_provenance import attach_job_provenance, verify_job_provenance
@@ -457,6 +458,11 @@ def system_capabilities():
             ),
         },
     }
+
+
+@app.get("/api/execution/emergency-stop")
+def execution_emergency_stop():
+    return {**emergency_stop_state(), "read_only": True}
 
 
 @app.post("/api/testing/openapi/preview")
@@ -1274,6 +1280,29 @@ def start_campaign(campaign_id: str):
     campaign, version = assert_campaign_record(campaign_id)
     if campaign.state not in {CampaignState.ready, CampaignState.failed}:
         raise HTTPException(status_code=409, detail=f"Cannot start from {campaign.state}")
+    stop = emergency_stop_state()
+    if stop["active"]:
+        append_campaign_event(
+            campaign.events,
+            {
+                "type": "campaign_blocked",
+                "at": utcnow(),
+                "policy": {
+                    "allowed": False,
+                    "reason": "emergency_stop",
+                    "detail": stop["reason"],
+                },
+            },
+        )
+        campaign.updated_at = utcnow()
+        save_campaign(campaign, expected_version=version)
+        raise HTTPException(
+            status_code=423,
+            detail={
+                "message": "Execution emergency stop is active",
+                "reason": stop["reason"],
+            },
+        )
     host = (urlparse(str(campaign.target.primary_url)).hostname or "").lower()
     receipt = policy_receipt(campaign, host, "automated_scan")
     if not receipt["allowed"]:
@@ -1911,6 +1940,7 @@ def download_artifact(campaign_id: str, artifact_id: str):
 
 from .browser import router as browser_router  # noqa: E402
 from .campaign_control import router as campaign_control_router  # noqa: E402
+from .campaign_export import router as campaign_export_router  # noqa: E402
 from .control_plane_health import router as control_plane_health_router  # noqa: E402
 from .coverage import router as coverage_router  # noqa: E402
 from .decision_timeline import router as decision_timeline_router  # noqa: E402
@@ -1929,6 +1959,7 @@ from .report_approval_api import router as report_approval_router  # noqa: E402
 
 app.include_router(browser_router)
 app.include_router(campaign_control_router)
+app.include_router(campaign_export_router)
 app.include_router(control_plane_health_router)
 app.include_router(coverage_router)
 app.include_router(decision_timeline_router)

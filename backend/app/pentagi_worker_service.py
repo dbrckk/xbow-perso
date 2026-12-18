@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 from .main import Campaign, CampaignState
+from .execution_controls import emergency_stop_active
 from .pentagi_adapter import PentagiFlowPlan, PentagiPolicyError
 from .pentagi_admission import PentagiAdmissionError
 from .pentagi_execution_guard import (
@@ -180,6 +181,8 @@ def _load_campaign(store, campaign_id: str) -> Campaign:
 def process_one(queue: QueueBackend, store, worker_id: str) -> bool:
     """Claim, revalidate, submit once, and finish one PentAGI flow job."""
 
+    if emergency_stop_active():
+        return False
     _require_worker_runtime()
     job = queue.claim_kind(worker_id, "pentagi_flow")
     if not job:

@@ -151,6 +151,8 @@ def _start_member(store, member: dict[str, Any]) -> tuple[str, str | None]:
             return "done", None
         if state == "cancelled":
             return "cancelled", None
+        if exc.status_code == 423:
+            return "blocked", "emergency_stop_active"
         if exc.status_code == 409 and state in {"ready", "failed"}:
             return "ready", "start_conflict_retry"
         return "blocked", str(exc.detail)
