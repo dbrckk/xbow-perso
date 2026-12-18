@@ -71,6 +71,11 @@ Status: active
 - Docker Compose now forwards documented runtime settings to the backend, worker, scanner-worker, PentAGI workers and the HackerOne report sync worker (alert/watchdog thresholds, rate limits, HackerOne, validation/recon/browser/planner bounds, deployment preflight variables, audit HMAC key).
 - Monitoring assets are available in `docs/observability/prometheus-alerts.yml` and `docs/observability/grafana-dashboard.json`.
 
+## Emergency stop and campaign export (2026-12-18)
+- Added a fail-closed server-side emergency stop marker (`XBOW_EMERGENCY_STOP_FILE`, default `/data/EMERGENCY_STOP` in Compose): general/scanner and PentAGI workers claim no new jobs while active, campaign start returns HTTP 423 with a sealed `campaign_blocked` audit event, HackerOne batch starts map to `blocked`/`emergency_stop_active`, and state is exposed read-only at `GET /api/execution/emergency-stop`.
+- Added read-only authorized campaign export at `GET /api/campaigns/{campaign_id}/export` with campaign policy, findings, report readiness, report artifact integrity/submission metadata, audit-chain verification summary and canonical `export_sha256`.
+- Documented both controls in README and propagated the emergency stop setting through the Compose backend, worker, scanner-worker and PentAGI worker services.
+
 ## Current priority
 - Manifest ticket v2 with signed 120-second expiry was merged as PR #674 after CI, security and supply-chain success.
 - PR #675 merged after CI, security, supply-chain, 2,743 Python tests and a real runner restart proof rejecting previously consumed tickets.
@@ -97,6 +102,7 @@ Status: active
 - CI verifies the custom backend hook against the official v1.6.2 manylinux x86_64 wheel after checking its pinned SHA-256; the hook self-test proves registration succeeds while backend execution remains blocked.
 - The runner RPC contract is independently testable and remains non-executing even if a service instance is constructed with an active flag; the real runner startup attestation still forbids active execution. RPC sockets use a 5-second idle timeout, request headers/body have a 10-second absolute read deadline, truncated bodies are rejected, concurrent connections are capped at 16, and HMAC secrets shorter than 32 bytes are rejected.
 - 2026-12-18: operational observability changes verified with Ruff, compileall, 22 targeted existing tests and 2,718 existing Python tests (13 skipped; Redis integration tests excluded locally because no Redis server was available). No new unit tests were created.
+- 2026-12-18: emergency stop and campaign export verified with Ruff, compileall, a TestClient functional check (state machine, worker stop, 423 audit event, export digest) and 2,718 existing Python tests (13 skipped; Redis tests excluded locally). No new unit tests were created.
 
 ## Last verified
 - 2026-12-18
