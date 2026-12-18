@@ -12,6 +12,7 @@ from fastapi import APIRouter, HTTPException, Response
 
 from .api_outbox import outbox_snapshot
 from .campaign_audit import verify_campaign_event_chain
+from .execution_controls import emergency_stop_state
 from .jobqueue import _job_lease_seconds
 from .queue_recovery import MAX_RECOVERY_JOBS, analyze_queue_recovery
 from .worker_watchdog import build_worker_watchdog
@@ -187,6 +188,7 @@ def build_operational_metrics(queue_backend, storage_backend) -> dict[str, Any]:
         "queue_recovery_critical_issues": queue_recovery_critical_issues,
         "queue_recovery_warning_issues": queue_recovery_warning_issues,
         "queue_recovery_assessment_truncated": queue_recovery_assessment_truncated,
+        "emergency_stop_active": bool(emergency_stop_state()["active"]),
         "read_only": True,
         "contains_targets": False,
         "contains_payloads": False,
@@ -321,6 +323,17 @@ def render_operational_metrics_prometheus(metrics: dict[str, Any]) -> str:
             "Queue storage backend information.",
             [_prometheus_sample("xbow_queue_storage_info", 1, {"storage": storage})],
         )
+    _append_prometheus_family(
+        lines,
+        "xbow_emergency_stop_active",
+        "Whether the server-side execution emergency stop marker is active.",
+        [
+            _prometheus_sample(
+                "xbow_emergency_stop_active",
+                metrics.get("emergency_stop_active"),
+            )
+        ],
+    )
     _append_prometheus_family(
         lines,
         "xbow_queue_oldest_queued_age_seconds",

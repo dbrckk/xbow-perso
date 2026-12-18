@@ -71,15 +71,15 @@ The graphical interface is the responsive PWA served by the frontend container o
 - phone on the same LAN: `http://<LAN_IP_OF_SERVER>:8080`
 - remote VPS/server: expose it behind an HTTPS reverse proxy and open the configured HTTPS origin.
 
-The HackerOne launcher, connection state, live-readiness preflight, scope/policy review, run monitor, findings review, reports, remote status and attention center all live in this single interface. The **Pré-vol bug bounty réel** panel also displays the exact browser origin currently in use.
+The shipped PWA is the minimal mobile operator flow: API token entry, control-plane health, reviewed HackerOne batch selection/launch, Hack The Box lab training, OpenAPI preview and campaign journal. The full Control Center, attention-center and dashboard views described in later sections are server-side API capabilities and historical design notes, not panels in the current PWA (`frontend/index.html` loads only `simple.js`).
 
 The default configuration uses `DRY_RUN=true`; external testing engines are not launched until you explicitly configure them.
 
 ### Preparing a real HackerOne run
 
-For the step-by-step operator checklist, see `FIRST_REAL_HACKERONE_RUN.md`. The same manual steps are also rendered inside the **Pré-vol bug bounty réel** panel in the PWA.
+For the step-by-step operator checklist, see `FIRST_REAL_HACKERONE_RUN.md`. The minimal PWA surfaces the server-side readiness gates through `GET /api/hackerone/live-readiness`; the complete preflight checklist remains documented in that guide.
 
-Keep the safe defaults until you have selected a specific program and manually reviewed its current policy. The read-only endpoint `GET /api/hackerone/live-readiness` and the matching UI panel expose the non-secret gates.
+Keep the safe defaults until you have selected a specific program and manually reviewed its current policy. The read-only endpoint `GET /api/hackerone/live-readiness` exposes the non-secret gates and the matching PWA readiness status shows their remediation actions.
 
 For the current pinned scanner image, a live Nuclei run requires all of the following server-side conditions:
 
@@ -437,7 +437,7 @@ The manifest stores only filenames, sizes, and SHA-256 hashes; it never embeds b
 
 `GET /api/metrics/prometheus` exposes the same aggregate, read-only operational snapshot as `GET /api/metrics` in the Prometheus text exposition format (`text/plain; version=0.0.4`).
 
-The route lives under `/api/` and therefore requires the regular control-plane bearer token, for example with a `credentials_file` in the scrape configuration. Only aggregate counters, ages and health flags are exported: campaigns by state, jobs by status, queue ages, pending outbox intents, invalid or legacy audit chains, bounded queue-recovery issues and worker-watchdog issues. Target names, job identifiers, payloads, outbox identities and secrets are never included.
+The route lives under `/api/` and therefore requires the regular control-plane bearer token, for example with a `credentials_file` in the scrape configuration. Only aggregate counters, ages and health flags are exported: campaigns by state, jobs by status, queue ages, pending outbox intents, invalid or legacy audit chains, bounded queue-recovery issues, worker-watchdog issues and emergency-stop state. Target names, job identifiers, payloads, outbox identities and secrets are never included.
 
 ```yaml
 scrape_configs:
@@ -463,7 +463,7 @@ Ready-to-adapt monitoring assets are provided in `docs/observability/`: `prometh
 
 Set `XBOW_EMERGENCY_STOP_FILE` (default `/data/EMERGENCY_STOP` in Compose) to a server-side path on the shared `/data` volume. While the regular marker file exists, general/scanner workers and the PentAGI worker claim no new jobs; `POST /api/campaigns/{campaign_id}/start` returns HTTP 423 and records a sealed `campaign_blocked` audit event with `reason=emergency_stop`; HackerOne batch members are marked `blocked` with reason `emergency_stop_active` instead of starting. A symlink, non-regular file, missing parent directory or unreadable path is treated as active (fail-closed). Remove the marker to resume; already running jobs are not killed mid-execution.
 
-For example, create or remove the marker through a container that mounts the shared volume: `docker compose exec backend touch /data/EMERGENCY_STOP` and `docker compose exec backend rm /data/EMERGENCY_STOP`. Current state is exposed read-only at `GET /api/execution/emergency-stop`.
+For example, create or remove the marker through a container that mounts the shared volume: `docker compose exec backend touch /data/EMERGENCY_STOP` and `docker compose exec backend rm /data/EMERGENCY_STOP`. Current state is exposed read-only at `GET /api/execution/emergency-stop` and as the `xbow_emergency_stop_active` metric in the operational metrics snapshot.
 
 ## Safety model
 
@@ -481,7 +481,7 @@ Remaining major work:
 - Playwright browser worker hardening and authenticated-flow UX
 - stronger CVSS/CWE normalization and report metadata assistance
 - WebAuthn/passkeys and multi-user roles
-- Grafana dashboards and multi-channel alert routing (Prometheus exposition is available at `/api/metrics/prometheus`)
+- Grafana deployment automation and multi-channel alert routing (Prometheus exposition, alert rules and an example dashboard are available; see `docs/observability/`)
 - signed/pinned production image release workflow
 
 
