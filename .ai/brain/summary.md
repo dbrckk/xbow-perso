@@ -1,21 +1,21 @@
 # Repo Brain
 
 - Index mode: incremental
-- Files indexed: 491
-- Files reparsed this run: 1
-- Symbols: 5307
-- Internal import edges: 1540
-- Impacted files: 1
-- Selected tests: 1
+- Files indexed: 493
+- Files reparsed this run: 6
+- Symbols: 5312
+- Internal import edges: 1551
+- Impacted files: 174
+- Selected tests: 114
 
 ## Languages
-- python: 487 files
+- python: 489 files
 - javascript: 4 files
 
 ## Highest-density symbol files
 - backend/tests/test_no_finding_recovery.py: 152 symbols
 - frontend/hackerone.js: 126 symbols
-- backend/app/main.py: 91 symbols
+- backend/app/main.py: 92 symbols
 - backend/tests/test_coverage.py: 88 symbols
 - backend/tests/test_openapi_testgen.py: 71 symbols
 - backend/app/hackerone_api.py: 62 symbols
@@ -43,9 +43,9 @@
 ## ast-grep enrichment
 - ast-grep outline: available
 - AST index mode: incremental
-- AST files reparsed this run: 1
-- outline files retained: 489
-- top-level items retained: 7163
+- AST files reparsed this run: 6
+- outline files retained: 491
+- top-level items retained: 7189
 - direct members retained: 1838
 - symbol shards: 26
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard

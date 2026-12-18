@@ -70,6 +70,7 @@ backend/
     campaign_audit.py
     campaign_chain_priority.py
     campaign_control.py
+    campaign_export.py
     campaign_overview.py
     campaign_review_state.py
     campaign_risk.py
@@ -99,6 +100,7 @@ backend/
     error_budget.py
     evidence_chain.py
     evidence_quality.py
+    execution_controls.py
     finding_cluster_consensus.py
     finding_cluster_saturation.py
     finding_consensus.py
@@ -2265,6 +2267,30 @@ state = record_circuit_reset(store, campaign.id, at=utcnow())
 state = breaker
 ````
 
+## File: backend/app/campaign_export.py
+````python
+router = APIRouter()
+⋮----
+_EXPORT_SCHEMA = "xbow-campaign-export-v1"
+_REPORT_METADATA_FIELDS = (
+⋮----
+def build_campaign_export(campaign: Any, version: int, store: Any) -> dict[str, Any]
+⋮----
+"""Build a read-only, integrity-digested JSON export for an authorized campaign."""
+graph = load_observation_graph(store, campaign.id)
+readiness = [
+reports: list[dict[str, Any]] = []
+⋮----
+entry = {
+⋮----
+audit = verify_campaign_event_chain(campaign.events)
+export: dict[str, Any] = {
+canonical = json.dumps(
+⋮----
+@router.get("/api/campaigns/{campaign_id}/export")
+def campaign_export(campaign_id: str)
+````
+
 ## File: backend/app/campaign_overview.py
 ````python
 router = APIRouter()
@@ -4190,6 +4216,24 @@ def campaign_evidence_quality(campaign_id: str)
 campaign = assert_campaign_exists(campaign_id)
 graph = load_observation_graph(storage(), campaign.id)
 quality = build_evidence_quality(graph)
+````
+
+## File: backend/app/execution_controls.py
+````python
+def emergency_stop_state() -> dict[str, Any]
+⋮----
+"""Return fail-closed emergency-stop state from a server-side marker file."""
+raw = os.getenv("XBOW_EMERGENCY_STOP_FILE", "").strip()
+⋮----
+path = Path(raw)
+⋮----
+info = path.lstat()
+⋮----
+parent_ok = path.parent.is_dir()
+⋮----
+parent_ok = False
+⋮----
+def emergency_stop_active() -> bool
 ````
 
 ## File: backend/app/finding_cluster_consensus.py
@@ -8173,6 +8217,9 @@ validation = safe_validation_runtime_capability()
 cve_advisory_catalog = cve_advisory_catalog_runtime_status()
 cve_advisory_sources = cve_advisory_source_set_runtime_status()
 ⋮----
+@app.get("/api/execution/emergency-stop")
+def execution_emergency_stop()
+⋮----
 @app.post("/api/testing/openapi/preview")
 def preview_openapi_tests(payload: OpenApiPreviewInput)
 ⋮----
@@ -8365,6 +8412,8 @@ action = dict((planner_result or {}).get("action") or {})
 @app.post("/api/campaigns/{campaign_id}/start")
 def start_campaign(campaign_id: str)
 ⋮----
+stop = emergency_stop_state()
+⋮----
 host = (urlparse(str(campaign.target.primary_url)).hostname or "").lower()
 receipt = policy_receipt(campaign, host, "automated_scan")
 ⋮----
@@ -8475,6 +8524,7 @@ def download_artifact(campaign_id: str, artifact_id: str)
 ⋮----
 from .browser import router as browser_router  # noqa: E402
 from .campaign_control import router as campaign_control_router  # noqa: E402
+from .campaign_export import router as campaign_export_router  # noqa: E402
 from .control_plane_health import router as control_plane_health_router  # noqa: E402
 from .coverage import router as coverage_router  # noqa: E402
 from .decision_timeline import router as decision_timeline_router  # noqa: E402
@@ -31910,6 +31960,7 @@ services:
       XBOW_GITHUB_LEARNING_TOKEN: ${XBOW_GITHUB_LEARNING_TOKEN:-}
       XBOW_GITHUB_LEARNING_TIMEOUT_SECONDS: ${XBOW_GITHUB_LEARNING_TIMEOUT_SECONDS:-10}
       XBOW_AUDIT_HMAC_KEY: ${XBOW_AUDIT_HMAC_KEY:-}
+      XBOW_EMERGENCY_STOP_FILE: ${XBOW_EMERGENCY_STOP_FILE:-/data/EMERGENCY_STOP}
       XBOW_VAULT_ENABLED: ${XBOW_VAULT_ENABLED:-false}
       XBOW_VAULT_PATH: ${XBOW_VAULT_PATH:-/data/secrets.vault.json}
       XBOW_VAULT_MASTER_KEY: ${XBOW_VAULT_MASTER_KEY:-}
@@ -32041,6 +32092,7 @@ services:
       XBOW_WORKER_HEARTBEAT_MAX_AGE_SECONDS: ${XBOW_WORKER_HEARTBEAT_MAX_AGE_SECONDS:-30}
       XBOW_WORKER_POLL_SECONDS: ${XBOW_WORKER_POLL_SECONDS:-1}
       XBOW_WORKER_ROLE: general
+      XBOW_EMERGENCY_STOP_FILE: ${XBOW_EMERGENCY_STOP_FILE:-/data/EMERGENCY_STOP}
       XBOW_ENABLE_HACKERONE_CATALOG_MONITOR: ${XBOW_ENABLE_HACKERONE_CATALOG_MONITOR:-true}
       XBOW_HACKERONE_CATALOG_POLL_SECONDS: ${XBOW_HACKERONE_CATALOG_POLL_SECONDS:-900}
       XBOW_ENABLE_HACKERONE_INTELLIGENCE: ${XBOW_ENABLE_HACKERONE_INTELLIGENCE:-true}
@@ -32182,6 +32234,7 @@ services:
         condition: service_healthy
     environment:
       XBOW_WORKER_ROLE: scanner
+      XBOW_EMERGENCY_STOP_FILE: ${XBOW_EMERGENCY_STOP_FILE:-/data/EMERGENCY_STOP}
       XBOW_SCAN_ENGINES: ${XBOW_SCAN_ENGINES:-nuclei}
       XBOW_ENABLE_SCANNER_WORKER: "true"
       DRY_RUN: ${DRY_RUN:-true}
@@ -32368,6 +32421,7 @@ services:
       XBOW_ENABLE_PENTAGI: ${XBOW_ENABLE_PENTAGI:-false}
       XBOW_ENABLE_PENTAGI_WORKER: ${XBOW_ENABLE_PENTAGI_WORKER:-false}
       XBOW_ENABLE_PENTAGI_TRANSPORT: ${XBOW_ENABLE_PENTAGI_TRANSPORT:-false}
+      XBOW_EMERGENCY_STOP_FILE: ${XBOW_EMERGENCY_STOP_FILE:-/data/EMERGENCY_STOP}
       XBOW_PENTAGI_BASE_URL: ${XBOW_PENTAGI_BASE_URL:-}
       XBOW_PENTAGI_MODEL_PROVIDER: ${XBOW_PENTAGI_MODEL_PROVIDER:-}
       XBOW_PENTAGI_API_TOKEN: ${XBOW_PENTAGI_API_TOKEN:-}
@@ -32987,6 +33041,16 @@ scrape_configs:
 Every scrape recomputes the aggregate snapshot over stored campaigns, including audit-chain verification, exactly like `GET /api/metrics`; keep the scrape interval compatible with the stored campaign volume or cache/aggregate externally. Alert thresholds (`XBOW_ALERT_*`, `XBOW_WATCHDOG_*`) remain enforced through `/api/alerts`; the Prometheus series expose the underlying measurements for PromQL alert rules.
 
 Ready-to-adapt monitoring assets are provided in `docs/observability/`: `prometheus-alerts.yml` (PromQL rules aligned with the default `XBOW_ALERT_*` thresholds) and `grafana-dashboard.json` (operational dashboard for the exported `xbow_*` series). Both use aggregate series only; review the rule thresholds whenever `XBOW_ALERT_*` values are customized.
+
+## Authorized campaign export
+
+`GET /api/campaigns/{campaign_id}/export` returns a read-only JSON archive for an authorized campaign: campaign metadata and declared policy, findings, per-finding report readiness, report artifact metadata with integrity verification and submission state, and the sealed audit-chain verification summary. Report bodies are not embedded; fetch them through `GET /api/campaigns/{campaign_id}/artifacts/{artifact_id}` after integrity verification. The response excludes secrets and includes `export_sha256`, the SHA-256 of the canonical JSON of the export before that field is added, for archival verification. The route is authenticated under `/api/` and performs no mutation or external request.
+
+## Emergency stop
+
+Set `XBOW_EMERGENCY_STOP_FILE` (default `/data/EMERGENCY_STOP` in Compose) to a server-side path on the shared `/data` volume. While the regular marker file exists, general/scanner workers and the PentAGI worker claim no new jobs; `POST /api/campaigns/{campaign_id}/start` returns HTTP 423 and records a sealed `campaign_blocked` audit event with `reason=emergency_stop`; HackerOne batch members are marked `blocked` with reason `emergency_stop_active` instead of starting. A symlink, non-regular file, missing parent directory or unreadable path is treated as active (fail-closed). Remove the marker to resume; already running jobs are not killed mid-execution.
+
+For example, create or remove the marker through a container that mounts the shared volume: `docker compose exec backend touch /data/EMERGENCY_STOP` and `docker compose exec backend rm /data/EMERGENCY_STOP`. Current state is exposed read-only at `GET /api/execution/emergency-stop`.
 
 ## Safety model
 

@@ -110,25 +110,30 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-18T19:08:00Z
+Generated: 2026-12-18T19:34:06Z
 
 ### Git
 - Branch: `main`
-- Head: `f093f411d50f`
-- Commit date: 2026-12-18T19:07:43Z
-- Commit: fix(dr): repair manifest and preflight CLI arguments
-- Tracked files: 697
+- Head: `1faee53f747c`
+- Commit date: 2026-12-18T19:33:36Z
+- Commit: docs(state): record emergency stop and campaign export rollout
+- Tracked files: 700
 
 ### Recently changed files
-- `README.md`
-- `backend/app/dr_cli.py`
 - `.env.example`
+- `README.md`
+- `backend/app/campaign_export.py`
+- `backend/app/execution_controls.py`
+- `backend/app/hackerone_batch.py`
+- `backend/app/main.py`
+- `backend/app/pentagi_worker_service.py`
+- `backend/app/worker_service.py`
+- `docker-compose.yml`
+- `backend/app/dr_cli.py`
 - `.gitignore`
 - `backend/app/alert_automation.py`
 - `backend/app/alert_delivery.py`
 - `backend/app/metrics.py`
-- `backend/app/worker_service.py`
-- `docker-compose.yml`
 - `docs/observability/grafana-dashboard.json`
 - `docs/observability/prometheus-alerts.yml`
 - `.github/workflows/ci.yml`

@@ -13,6 +13,7 @@
         "backend/app/browser.py",
         "backend/app/campaign_audit.py",
         "backend/app/campaign_control.py",
+        "backend/app/campaign_export.py",
         "backend/app/control_plane_health.py",
         "backend/app/coverage.py",
         "backend/app/cve_advisory_loader.py",
@@ -20,6 +21,7 @@
         "backend/app/decision_timeline.py",
         "backend/app/deployment_preflight.py",
         "backend/app/evidence_quality.py",
+        "backend/app/execution_controls.py",
         "backend/app/finding_cluster_consensus.py",
         "backend/app/finding_cluster_saturation.py",
         "backend/app/finding_intelligence.py",
@@ -79,6 +81,7 @@
         "backend/app/campaign_audit.py",
         "backend/app/campaign_chain_priority.py",
         "backend/app/campaign_control.py",
+        "backend/app/campaign_export.py",
         "backend/app/campaign_overview.py",
         "backend/app/campaign_review_state.py",
         "backend/app/campaign_risk.py",
@@ -171,7 +174,6 @@
         "backend/app/validation_priority.py",
         "backend/app/validation_state.py",
         "backend/app/validator.py",
-        "backend/app/version_ambiguity.py",
         "backend/app/worker.py",
         "backend/app/worker_service.py",
         "backend/tests/test_adaptive_cycle.py",
@@ -286,7 +288,7 @@
         "frontend/app.js"
       ],
       "in_degree": 215,
-      "out_degree": 61,
+      "out_degree": 63,
       "path": "backend/app/main.py"
     },
     {
@@ -578,6 +580,7 @@
         "backend/app/autonomy_gate.py",
         "backend/app/campaign_chain_priority.py",
         "backend/app/campaign_control.py",
+        "backend/app/campaign_export.py",
         "backend/app/campaign_overview.py",
         "backend/app/campaign_review_state.py",
         "backend/app/campaign_risk.py",
@@ -705,7 +708,7 @@
         "backend/tests/test_vulnerability_intelligence.py",
         "backend/tests/test_worker_observations.py"
       ],
-      "in_degree": 131,
+      "in_degree": 132,
       "out_degree": 3,
       "path": "backend/app/observation_graph.py"
     },
@@ -715,6 +718,7 @@
       ],
       "dependents": [
         "backend/app/browser.py",
+        "backend/app/campaign_export.py",
         "backend/app/campaign_overview.py",
         "backend/app/github_learning_sync.py",
         "backend/app/hackerone_api.py",
@@ -799,7 +803,7 @@
         "backend/tests/test_worker_observations.py",
         "backend/tests/test_worker_outcome_memory.py"
       ],
-      "in_degree": 84,
+      "in_degree": 85,
       "out_degree": 1,
       "path": "backend/app/storage.py"
     },
@@ -1104,6 +1108,7 @@
         "backend/app/browser.py",
         "backend/app/campaign_audit.py",
         "backend/app/evidence_quality.py",
+        "backend/app/execution_controls.py",
         "backend/app/github_learning_sync.py",
         "backend/app/hackerone_batch.py",
         "backend/app/hackerone_catalog.py",
@@ -1140,7 +1145,7 @@
         "backend/tests/test_worker_state.py"
       ],
       "in_degree": 8,
-      "out_degree": 28,
+      "out_degree": 29,
       "path": "backend/app/worker_service.py"
     },
     {
@@ -1224,6 +1229,41 @@
     },
     {
       "dependencies": [
+        "backend/app/main.py",
+        "backend/app/secret_vault.py"
+      ],
+      "dependents": [
+        "backend/app/browser.py",
+        "backend/app/campaign_control.py",
+        "backend/app/campaign_export.py",
+        "backend/app/hackerone_api.py",
+        "backend/app/hackerone_binding.py",
+        "backend/app/hackerone_report_sync_worker.py",
+        "backend/app/htb_lab.py",
+        "backend/app/main.py",
+        "backend/app/metrics.py",
+        "backend/app/report_approval_api.py",
+        "backend/app/submission_api.py",
+        "backend/app/worker_service.py",
+        "backend/tests/test_api_idempotency.py",
+        "backend/tests/test_browser.py",
+        "backend/tests/test_campaign_audit.py",
+        "backend/tests/test_campaign_circuit_breaker.py",
+        "backend/tests/test_hackerone_needs_info.py",
+        "backend/tests/test_hackerone_outbound_submission.py",
+        "backend/tests/test_hackerone_report_sync_worker.py",
+        "backend/tests/test_hackerone_report_tracking.py",
+        "backend/tests/test_metrics.py",
+        "backend/tests/test_outbox_chaos.py",
+        "backend/tests/test_submission_api.py",
+        "backend/tests/test_worker_outcome_memory.py"
+      ],
+      "in_degree": 24,
+      "out_degree": 2,
+      "path": "backend/app/campaign_audit.py"
+    },
+    {
+      "dependencies": [
         "backend/app/affected_version_range.py",
         "backend/app/cpe_consistency.py",
         "backend/app/cve_advisory_catalog.py",
@@ -1256,40 +1296,6 @@
       "in_degree": 4,
       "out_degree": 22,
       "path": "backend/app/finding_intelligence.py"
-    },
-    {
-      "dependencies": [
-        "backend/app/main.py",
-        "backend/app/secret_vault.py"
-      ],
-      "dependents": [
-        "backend/app/browser.py",
-        "backend/app/campaign_control.py",
-        "backend/app/hackerone_api.py",
-        "backend/app/hackerone_binding.py",
-        "backend/app/hackerone_report_sync_worker.py",
-        "backend/app/htb_lab.py",
-        "backend/app/main.py",
-        "backend/app/metrics.py",
-        "backend/app/report_approval_api.py",
-        "backend/app/submission_api.py",
-        "backend/app/worker_service.py",
-        "backend/tests/test_api_idempotency.py",
-        "backend/tests/test_browser.py",
-        "backend/tests/test_campaign_audit.py",
-        "backend/tests/test_campaign_circuit_breaker.py",
-        "backend/tests/test_hackerone_needs_info.py",
-        "backend/tests/test_hackerone_outbound_submission.py",
-        "backend/tests/test_hackerone_report_sync_worker.py",
-        "backend/tests/test_hackerone_report_tracking.py",
-        "backend/tests/test_metrics.py",
-        "backend/tests/test_outbox_chaos.py",
-        "backend/tests/test_submission_api.py",
-        "backend/tests/test_worker_outcome_memory.py"
-      ],
-      "in_degree": 23,
-      "out_degree": 2,
-      "path": "backend/app/campaign_audit.py"
     },
     {
       "dependencies": [
@@ -1332,6 +1338,7 @@
       ],
       "dependents": [
         "backend/app/browser.py",
+        "backend/app/campaign_export.py",
         "backend/app/campaign_overview.py",
         "backend/app/github_learning_sync.py",
         "backend/app/hackerone_api.py",
@@ -1352,7 +1359,7 @@
         "backend/tests/test_storage.py",
         "backend/tests/test_worker_concurrency.py"
       ],
-      "in_degree": 20,
+      "in_degree": 21,
       "out_degree": 3,
       "path": "backend/app/storage_core.py"
     },
@@ -1574,6 +1581,31 @@
     },
     {
       "dependencies": [
+        "backend/app/evidence_chain.py",
+        "backend/app/evidence_quality.py",
+        "backend/app/finding_consensus.py",
+        "backend/app/finding_correlation.py",
+        "backend/app/finding_metadata.py",
+        "backend/app/main.py",
+        "backend/app/observation_graph.py",
+        "backend/app/validation_state.py"
+      ],
+      "dependents": [
+        "backend/app/campaign_export.py",
+        "backend/app/campaign_overview.py",
+        "backend/app/campaign_review_state.py",
+        "backend/app/submission_api.py",
+        "backend/tests/test_report_metadata_normalization.py",
+        "backend/tests/test_report_readiness.py",
+        "frontend/app.js",
+        "frontend/hackerone.js"
+      ],
+      "in_degree": 8,
+      "out_degree": 8,
+      "path": "backend/app/report_readiness.py"
+    },
+    {
+      "dependencies": [
         "backend/app/attack_surface.py",
         "backend/app/main.py",
         "backend/app/no_finding_recovery.py",
@@ -1595,30 +1627,6 @@
       "in_degree": 10,
       "out_degree": 5,
       "path": "backend/app/learning_memory.py"
-    },
-    {
-      "dependencies": [
-        "backend/app/evidence_chain.py",
-        "backend/app/evidence_quality.py",
-        "backend/app/finding_consensus.py",
-        "backend/app/finding_correlation.py",
-        "backend/app/finding_metadata.py",
-        "backend/app/main.py",
-        "backend/app/observation_graph.py",
-        "backend/app/validation_state.py"
-      ],
-      "dependents": [
-        "backend/app/campaign_overview.py",
-        "backend/app/campaign_review_state.py",
-        "backend/app/submission_api.py",
-        "backend/tests/test_report_metadata_normalization.py",
-        "backend/tests/test_report_readiness.py",
-        "frontend/app.js",
-        "frontend/hackerone.js"
-      ],
-      "in_degree": 7,
-      "out_degree": 8,
-      "path": "backend/app/report_readiness.py"
     },
     {
       "dependencies": [
@@ -2157,6 +2165,26 @@
     },
     {
       "dependencies": [
+        "backend/app/execution_controls.py",
+        "backend/app/main.py",
+        "backend/app/pentagi_adapter.py",
+        "backend/app/pentagi_admission.py",
+        "backend/app/pentagi_execution_guard.py",
+        "backend/app/pentagi_transport.py",
+        "backend/app/queue_backend.py",
+        "backend/app/storage_backend.py",
+        "backend/tests/test_alert_delivery.py"
+      ],
+      "dependents": [
+        "backend/app/pentagi_status_worker_service.py",
+        "backend/tests/test_pentagi_worker_service.py"
+      ],
+      "in_degree": 2,
+      "out_degree": 9,
+      "path": "backend/app/pentagi_worker_service.py"
+    },
+    {
+      "dependencies": [
         "backend/app/main.py"
       ],
       "dependents": [
@@ -2249,25 +2277,6 @@
       "in_degree": 5,
       "out_degree": 5,
       "path": "backend/app/no_finding_recovery.py"
-    },
-    {
-      "dependencies": [
-        "backend/app/main.py",
-        "backend/app/pentagi_adapter.py",
-        "backend/app/pentagi_admission.py",
-        "backend/app/pentagi_execution_guard.py",
-        "backend/app/pentagi_transport.py",
-        "backend/app/queue_backend.py",
-        "backend/app/storage_backend.py",
-        "backend/tests/test_alert_delivery.py"
-      ],
-      "dependents": [
-        "backend/app/pentagi_status_worker_service.py",
-        "backend/tests/test_pentagi_worker_service.py"
-      ],
-      "in_degree": 2,
-      "out_degree": 8,
-      "path": "backend/app/pentagi_worker_service.py"
     },
     {
       "dependencies": [
@@ -2395,8 +2404,8 @@
       "path": "backend/app/hackerone_feasibility.py"
     }
   ],
-  "edge_count": 2235,
+  "edge_count": 2247,
   "generated_by": "dbrckk/repo-brain-v7-graph",
-  "node_count": 486,
+  "node_count": 488,
   "schema_version": 1
 }

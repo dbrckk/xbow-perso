@@ -54,6 +54,7 @@ app/
   campaign_audit.py
   campaign_chain_priority.py
   campaign_control.py
+  campaign_export.py
   campaign_overview.py
   campaign_review_state.py
   campaign_risk.py
@@ -83,6 +84,7 @@ app/
   error_budget.py
   evidence_chain.py
   evidence_quality.py
+  execution_controls.py
   finding_cluster_consensus.py
   finding_cluster_saturation.py
   finding_consensus.py
@@ -1646,6 +1648,30 @@ request_id = pending_request_id or _breaker_reset_request_id(breaker)
 state = record_circuit_reset(store, campaign.id, at=utcnow())
 ⋮----
 state = breaker
+```
+
+## File: app/campaign_export.py
+```python
+router = APIRouter()
+⋮----
+_EXPORT_SCHEMA = "xbow-campaign-export-v1"
+_REPORT_METADATA_FIELDS = (
+⋮----
+def build_campaign_export(campaign: Any, version: int, store: Any) -> dict[str, Any]
+⋮----
+"""Build a read-only, integrity-digested JSON export for an authorized campaign."""
+graph = load_observation_graph(store, campaign.id)
+readiness = [
+reports: list[dict[str, Any]] = []
+⋮----
+entry = {
+⋮----
+audit = verify_campaign_event_chain(campaign.events)
+export: dict[str, Any] = {
+canonical = json.dumps(
+⋮----
+@router.get("/api/campaigns/{campaign_id}/export")
+def campaign_export(campaign_id: str)
 ```
 
 ## File: app/campaign_overview.py
@@ -3573,6 +3599,24 @@ def campaign_evidence_quality(campaign_id: str)
 campaign = assert_campaign_exists(campaign_id)
 graph = load_observation_graph(storage(), campaign.id)
 quality = build_evidence_quality(graph)
+```
+
+## File: app/execution_controls.py
+```python
+def emergency_stop_state() -> dict[str, Any]
+⋮----
+"""Return fail-closed emergency-stop state from a server-side marker file."""
+raw = os.getenv("XBOW_EMERGENCY_STOP_FILE", "").strip()
+⋮----
+path = Path(raw)
+⋮----
+info = path.lstat()
+⋮----
+parent_ok = path.parent.is_dir()
+⋮----
+parent_ok = False
+⋮----
+def emergency_stop_active() -> bool
 ```
 
 ## File: app/finding_cluster_consensus.py
@@ -7556,6 +7600,9 @@ validation = safe_validation_runtime_capability()
 cve_advisory_catalog = cve_advisory_catalog_runtime_status()
 cve_advisory_sources = cve_advisory_source_set_runtime_status()
 ⋮----
+@app.get("/api/execution/emergency-stop")
+def execution_emergency_stop()
+⋮----
 @app.post("/api/testing/openapi/preview")
 def preview_openapi_tests(payload: OpenApiPreviewInput)
 ⋮----
@@ -7748,6 +7795,8 @@ action = dict((planner_result or {}).get("action") or {})
 @app.post("/api/campaigns/{campaign_id}/start")
 def start_campaign(campaign_id: str)
 ⋮----
+stop = emergency_stop_state()
+⋮----
 host = (urlparse(str(campaign.target.primary_url)).hostname or "").lower()
 receipt = policy_receipt(campaign, host, "automated_scan")
 ⋮----
@@ -7858,6 +7907,7 @@ def download_artifact(campaign_id: str, artifact_id: str)
 ⋮----
 from .browser import router as browser_router  # noqa: E402
 from .campaign_control import router as campaign_control_router  # noqa: E402
+from .campaign_export import router as campaign_export_router  # noqa: E402
 from .control_plane_health import router as control_plane_health_router  # noqa: E402
 from .coverage import router as coverage_router  # noqa: E402
 from .decision_timeline import router as decision_timeline_router  # noqa: E402
