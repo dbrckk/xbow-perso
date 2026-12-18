@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-27",
-  "task": "Merged HMAC-authenticated Strix runner HTTP success responses end to end",
+  "updated_at": "2026-12-18",
+  "task": "Delivered operational observability (Prometheus metrics, alert styles, periodic worker delivery, Compose env propagation); Strix materialization remains the current priority",
   "completed": [
     "Bound Strix run.json status, vulnerabilities ingestion, and persisted evidence to the same completed run directory.",
     "Added regression coverage preventing cross-run artifact/provenance mixing.",
@@ -112,7 +112,12 @@
     "PR #681 merged after 2,743 existing Python tests, Ruff, pinned Strix runtime, Docker integration, security and supply-chain passed; squash 7f669921cab6cecb5c1ce48f861b03ab60a3640f.",
     "PR #685 merged as 1643c08a270cd5868393c7ce58de3904d1d2416f: runner domain-separated HMAC signs exact serialized 2xx session responses bound to original request method, path, timestamp, nonce, request digest and actual response status/body digest.",
     "Broker now verifies exactly one 64-hex response HMAC with constant-time compare before parsing any successful session RPC JSON; unsigned, modified and replayed responses are rejected, with no legacy unsigned fallback.",
-    "PR #685 passed 2,743 existing Python tests, Ruff, all Docker CI including real signed broker-runner HTTP exchanges and tamper probes (body, status, nonce, path, request, signature omission and replay), plus security and supply-chain gates. No unit tests added."
+    "PR #685 passed 2,743 existing Python tests, Ruff, all Docker CI including real signed broker-runner HTTP exchanges and tamper probes (body, status, nonce, path, request, signature omission and replay), plus security and supply-chain gates. No unit tests added.",
+    "Added authenticated GET /api/metrics/prometheus exposing bounded aggregate xbow_* gauges in Prometheus 0.0.4 text format, with label escaping and always-present watchdog severity series.",
+    "Added outbound alert webhook styles (generic/slack/discord/ntfy) via XBOW_ALERT_WEBHOOK_STYLE; HMAC covers the exact sent body and redaction excludes targets, payloads and secrets.",
+    "Added opt-in periodic aggregate alert delivery in the general worker (XBOW_ALERT_DELIVERY_INTERVAL_SECONDS 30..3600 or 0 disabled, cooldown 60..86400) with in-memory fingerprint dedupe and advisory-only failure isolation.",
+    "Propagated documented runtime settings through Docker Compose for backend, worker, scanner-worker, PentAGI workers and the HackerOne report sync worker, including audit HMAC and HackerOne credentials for background workers.",
+    "Added docs/observability/prometheus-alerts.yml and docs/observability/grafana-dashboard.json; validated with Ruff, compileall, 22 targeted existing tests and 2,718 existing Python tests (13 skipped; Redis integration tests excluded locally without Redis). No unit tests added."
   ],
   "current_branch": "main",
   "current_priority": "Design independently reviewed, non-executing and strictly quota-bound isolated file materialization, keeping active scanning, host Docker socket, bind mounts and target egress disabled; inspect nonce/cache and release-receipt edge cases first.",

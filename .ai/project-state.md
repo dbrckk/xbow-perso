@@ -64,6 +64,13 @@ Status: active
 - The manifest path remains deliberately non-materializing: no host-path reads, uploads, session execution, or target-network I/O are enabled by these checks.
 - The CI workflow validates malformed manifests against the real admission module; existing Python, Docker, security and supply-chain gates remain required before merge.
 
+## Operational observability (2026-12-18)
+- `GET /api/metrics/prometheus` exposes the existing aggregate snapshot in Prometheus text format under the authenticated API namespace; no targets, payloads or secrets.
+- Operational alert delivery supports `generic`, `slack`, `discord` and `ntfy` bodies via `XBOW_ALERT_WEBHOOK_STYLE`; HMAC signs the exact sent body.
+- The general worker can periodically evaluate and deliver aggregate alerts when `XBOW_ALERT_DELIVERY_INTERVAL_SECONDS` is enabled (30–3600 s, default 0); identical alert sets are suppressed for `XBOW_ALERT_DELIVERY_COOLDOWN_SECONDS` (default 900) with in-memory state and advisory-only failures.
+- Docker Compose now forwards documented runtime settings to the backend, worker, scanner-worker, PentAGI workers and the HackerOne report sync worker (alert/watchdog thresholds, rate limits, HackerOne, validation/recon/browser/planner bounds, deployment preflight variables, audit HMAC key).
+- Monitoring assets are available in `docs/observability/prometheus-alerts.yml` and `docs/observability/grafana-dashboard.json`.
+
 ## Current priority
 - Manifest ticket v2 with signed 120-second expiry was merged as PR #674 after CI, security and supply-chain success.
 - PR #675 merged after CI, security, supply-chain, 2,743 Python tests and a real runner restart proof rejecting previously consumed tickets.
@@ -89,9 +96,10 @@ Status: active
 - The Strix runner image pins v1.6.2 release assets/digests and source commit, verifies the archive and exact CLI version during image construction, records that version in the immutable manifest, and re-attests the manifest plus binary SHA-256 at runtime.
 - CI verifies the custom backend hook against the official v1.6.2 manylinux x86_64 wheel after checking its pinned SHA-256; the hook self-test proves registration succeeds while backend execution remains blocked.
 - The runner RPC contract is independently testable and remains non-executing even if a service instance is constructed with an active flag; the real runner startup attestation still forbids active execution. RPC sockets use a 5-second idle timeout, request headers/body have a 10-second absolute read deadline, truncated bodies are rejected, concurrent connections are capped at 16, and HMAC secrets shorter than 32 bytes are rejected.
+- 2026-12-18: operational observability changes verified with Ruff, compileall, 22 targeted existing tests and 2,718 existing Python tests (13 skipped; Redis integration tests excluded locally because no Redis server was available). No new unit tests were created.
 
 ## Last verified
-- 2026-10-09
+- 2026-12-18
 
 <!-- AUTO:START -->
 ## Automatic repository state
