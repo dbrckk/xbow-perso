@@ -66,6 +66,7 @@ Status: active
 
 ## Operational observability (2026-12-18)
 - `GET /api/metrics/prometheus` exposes the existing aggregate snapshot in Prometheus text format under the authenticated API namespace; no targets, payloads or secrets.
+- `GET /api/metrics` and `GET /api/metrics/prometheus` share a bounded in-process TTL cache (`XBOW_METRICS_CACHE_SECONDS`, default 5, allowed 0–60; invalid values return HTTP 503); alert evaluation and delivery still compute fresh snapshots.
 - Operational alert delivery supports `generic`, `slack`, `discord` and `ntfy` bodies via `XBOW_ALERT_WEBHOOK_STYLE`; HMAC signs the exact sent body.
 - The general worker can periodically evaluate and deliver aggregate alerts when `XBOW_ALERT_DELIVERY_INTERVAL_SECONDS` is enabled (30–3600 s, default 0); identical alert sets are suppressed for `XBOW_ALERT_DELIVERY_COOLDOWN_SECONDS` (default 900) with in-memory state and advisory-only failures.
 - Docker Compose now forwards documented runtime settings to the backend, worker, scanner-worker, PentAGI workers and the HackerOne report sync worker (alert/watchdog thresholds, rate limits, HackerOne, validation/recon/browser/planner bounds, deployment preflight variables, audit HMAC key).
@@ -103,6 +104,7 @@ Status: active
 - The runner RPC contract is independently testable and remains non-executing even if a service instance is constructed with an active flag; the real runner startup attestation still forbids active execution. RPC sockets use a 5-second idle timeout, request headers/body have a 10-second absolute read deadline, truncated bodies are rejected, concurrent connections are capped at 16, and HMAC secrets shorter than 32 bytes are rejected.
 - 2026-12-18: operational observability changes verified with Ruff, compileall, 22 targeted existing tests and 2,718 existing Python tests (13 skipped; Redis integration tests excluded locally because no Redis server was available). No new unit tests were created.
 - 2026-12-18: emergency stop and campaign export verified with Ruff, compileall, a TestClient functional check (state machine, worker stop, 423 audit event, export digest) and 2,718 existing Python tests (13 skipped; Redis tests excluded locally). No new unit tests were created.
+- 2026-12-18: metrics snapshot TTL cache verified with a functional cache-check script (hit/expiry/disabled/invalid config), an HTTP TestClient check (401/503/200 and Prometheus content type), Ruff, compileall and 2,718 existing Python tests (13 skipped; Redis excluded locally). No new unit tests were created.
 
 ## Last verified
 - 2026-12-18

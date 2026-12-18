@@ -120,7 +120,8 @@
     "Added docs/observability/prometheus-alerts.yml and docs/observability/grafana-dashboard.json; validated with Ruff, compileall, 22 targeted existing tests and 2,718 existing Python tests (13 skipped; Redis integration tests excluded locally without Redis). No unit tests added.",
     "Added fail-closed server-side emergency stop marker (XBOW_EMERGENCY_STOP_FILE, default /data/EMERGENCY_STOP in Compose): general/scanner and PentAGI worker loops stop claiming jobs, campaign start returns HTTP 423 with a sealed campaign_blocked audit event, HackerOne batch starts map to blocked/emergency_stop_active, and GET /api/execution/emergency-stop exposes read-only state.",
     "Added read-only authorized campaign export at GET /api/campaigns/{campaign_id}/export with campaign policy, findings, report readiness, report artifact integrity/submission metadata, audit-chain summary and canonical export_sha256 digest.",
-    "Verified emergency stop state transitions and worker stop, 423 start denial audit event, export digest and 2,718 existing Python tests (13 skipped, Redis excluded locally) with Ruff and compileall; no unit tests added."
+    "Verified emergency stop state transitions and worker stop, 423 start denial audit event, export digest and 2,718 existing Python tests (13 skipped, Redis excluded locally) with Ruff and compileall; no unit tests added.",
+    "Added bounded in-process TTL cache (XBOW_METRICS_CACHE_SECONDS, default 5, 0..60) shared by /api/metrics and /api/metrics/prometheus; invalid config fails closed with HTTP 503 while alert evaluation and delivery stay fresh; documented in README/.env.example and wired through Compose backend."
   ],
   "current_branch": "main",
   "current_priority": "Design independently reviewed, non-executing and strictly quota-bound isolated file materialization, keeping active scanning, host Docker socket, bind mounts and target egress disabled; inspect nonce/cache and release-receipt edge cases first.",
