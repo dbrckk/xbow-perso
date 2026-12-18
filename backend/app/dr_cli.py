@@ -65,7 +65,6 @@ def main() -> int:
                 postgres_dump=args.postgres_dump,
                 redis_snapshot=args.redis_snapshot,
                 vault_copy=args.vault_copy,
-                max_age_hours=args.max_age_hours,
             )
             write_backup_manifest(manifest, args.output)
             result = {
@@ -90,6 +89,7 @@ def main() -> int:
                 postgres_dump=args.postgres_dump,
                 redis_snapshot=args.redis_snapshot,
                 vault_copy=args.vault_copy,
+                max_age_hours=args.max_age_hours,
             )
             result = {"ok": preflight["restore_preflight_ready"], **preflight}
             if not preflight["restore_preflight_ready"]:
