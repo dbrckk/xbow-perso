@@ -112,30 +112,30 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-18T19:34:06Z
+Generated: 2026-12-18T21:02:37Z
 
 ### Git
 - Branch: `main`
-- Head: `1faee53f747c`
-- Commit date: 2026-12-18T19:33:36Z
-- Commit: docs(state): record emergency stop and campaign export rollout
+- Head: `b5c6661852ee`
+- Commit date: 2026-12-18T21:02:23Z
+- Commit: docs(state): record metrics snapshot cache rollout
 - Tracked files: 700
 
 ### Recently changed files
 - `.env.example`
 - `README.md`
+- `backend/app/metrics.py`
+- `docker-compose.yml`
 - `backend/app/campaign_export.py`
 - `backend/app/execution_controls.py`
 - `backend/app/hackerone_batch.py`
 - `backend/app/main.py`
 - `backend/app/pentagi_worker_service.py`
 - `backend/app/worker_service.py`
-- `docker-compose.yml`
 - `backend/app/dr_cli.py`
 - `.gitignore`
 - `backend/app/alert_automation.py`
 - `backend/app/alert_delivery.py`
-- `backend/app/metrics.py`
 - `docs/observability/grafana-dashboard.json`
 - `docs/observability/prometheus-alerts.yml`
 - `.github/workflows/ci.yml`

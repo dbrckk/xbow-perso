@@ -7929,6 +7929,29 @@ from .report_approval_api import router as report_approval_router  # noqa: E402
 ```python
 router = APIRouter()
 ⋮----
+class MetricsCacheConfigError(ValueError)
+⋮----
+_METRICS_CACHE_LOCK = threading.Lock()
+_METRICS_CACHE: dict[str, Any] = {"snapshot_at": None, "snapshot": None}
+⋮----
+def metrics_cache_seconds() -> int
+⋮----
+raw = os.getenv("XBOW_METRICS_CACHE_SECONDS", "5").strip()
+⋮----
+value = int(raw)
+⋮----
+"""Return the aggregate snapshot using a bounded short-lived TTL cache."""
+ttl = metrics_cache_seconds()
+⋮----
+current = time.monotonic() if now is None else float(now)
+⋮----
+snapshot_at = _METRICS_CACHE.get("snapshot_at")
+snapshot = _METRICS_CACHE.get("snapshot")
+⋮----
+snapshot = build_operational_metrics(queue_backend, storage_backend)
+⋮----
+def _operational_metrics_for_response() -> dict[str, Any]
+⋮----
 def _age_seconds(value: Any, *, now: datetime | None = None) -> int | None
 ⋮----
 created = datetime.fromisoformat(str(value))
@@ -8027,7 +8050,7 @@ def operational_metrics()
 @router.get("/api/metrics/prometheus")
 def operational_metrics_prometheus()
 ⋮----
-metrics = build_operational_metrics(queue(), storage())
+metrics = _operational_metrics_for_response()
 ```
 
 ## File: app/no_finding_recovery.py

@@ -1,17 +1,12 @@
 # Change impact
 
-Base: 68d4b188f08628037432a788a03d4d5d45a659fe
-Head: 1faee53f747c61af8fdeea626fa9dd98cf822c5b
+Base: 6b01b669fb3723220ef4973576ce0399c0cc2a1f
+Head: b5c6661852eec6d31efe47a3ff3f45f046ae0a74
 
 ## Changed files
 - M .env.example
 - M README.md
-- A backend/app/campaign_export.py
-- A backend/app/execution_controls.py
-- M backend/app/hackerone_batch.py
-- M backend/app/main.py
-- M backend/app/pentagi_worker_service.py
-- M backend/app/worker_service.py
+- M backend/app/metrics.py
 - M docker-compose.yml
 
 ## Affected areas

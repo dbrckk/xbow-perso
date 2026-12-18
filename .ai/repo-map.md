@@ -8546,6 +8546,29 @@ from .report_approval_api import router as report_approval_router  # noqa: E402
 ````python
 router = APIRouter()
 ⋮----
+class MetricsCacheConfigError(ValueError)
+⋮----
+_METRICS_CACHE_LOCK = threading.Lock()
+_METRICS_CACHE: dict[str, Any] = {"snapshot_at": None, "snapshot": None}
+⋮----
+def metrics_cache_seconds() -> int
+⋮----
+raw = os.getenv("XBOW_METRICS_CACHE_SECONDS", "5").strip()
+⋮----
+value = int(raw)
+⋮----
+"""Return the aggregate snapshot using a bounded short-lived TTL cache."""
+ttl = metrics_cache_seconds()
+⋮----
+current = time.monotonic() if now is None else float(now)
+⋮----
+snapshot_at = _METRICS_CACHE.get("snapshot_at")
+snapshot = _METRICS_CACHE.get("snapshot")
+⋮----
+snapshot = build_operational_metrics(queue_backend, storage_backend)
+⋮----
+def _operational_metrics_for_response() -> dict[str, Any]
+⋮----
 def _age_seconds(value: Any, *, now: datetime | None = None) -> int | None
 ⋮----
 created = datetime.fromisoformat(str(value))
@@ -8644,7 +8667,7 @@ def operational_metrics()
 @router.get("/api/metrics/prometheus")
 def operational_metrics_prometheus()
 ⋮----
-metrics = build_operational_metrics(queue(), storage())
+metrics = _operational_metrics_for_response()
 ````
 
 ## File: backend/app/no_finding_recovery.py
@@ -31961,6 +31984,7 @@ services:
       XBOW_GITHUB_LEARNING_TIMEOUT_SECONDS: ${XBOW_GITHUB_LEARNING_TIMEOUT_SECONDS:-10}
       XBOW_AUDIT_HMAC_KEY: ${XBOW_AUDIT_HMAC_KEY:-}
       XBOW_EMERGENCY_STOP_FILE: ${XBOW_EMERGENCY_STOP_FILE:-/data/EMERGENCY_STOP}
+      XBOW_METRICS_CACHE_SECONDS: ${XBOW_METRICS_CACHE_SECONDS:-5}
       XBOW_VAULT_ENABLED: ${XBOW_VAULT_ENABLED:-false}
       XBOW_VAULT_PATH: ${XBOW_VAULT_PATH:-/data/secrets.vault.json}
       XBOW_VAULT_MASTER_KEY: ${XBOW_VAULT_MASTER_KEY:-}
@@ -33038,7 +33062,7 @@ scrape_configs:
       - targets: ["xbow-host:8080"]
 ```
 
-Every scrape recomputes the aggregate snapshot over stored campaigns, including audit-chain verification, exactly like `GET /api/metrics`; keep the scrape interval compatible with the stored campaign volume or cache/aggregate externally. Alert thresholds (`XBOW_ALERT_*`, `XBOW_WATCHDOG_*`) remain enforced through `/api/alerts`; the Prometheus series expose the underlying measurements for PromQL alert rules.
+`GET /api/metrics` and `GET /api/metrics/prometheus` share a bounded in-process snapshot cache configured by `XBOW_METRICS_CACHE_SECONDS` (default `5`, allowed `0`–`60`; `0` disables caching). Each cache miss recomputes the aggregate snapshot over stored campaigns, including audit-chain verification; an invalid cache setting returns HTTP 503. Alert evaluation (`/api/alerts`, `/api/operations/health`) and automated delivery still compute fresh snapshots. Alert thresholds (`XBOW_ALERT_*`, `XBOW_WATCHDOG_*`) remain enforced through `/api/alerts`; the Prometheus series expose the underlying measurements for PromQL alert rules.
 
 Ready-to-adapt monitoring assets are provided in `docs/observability/`: `prometheus-alerts.yml` (PromQL rules aligned with the default `XBOW_ALERT_*` thresholds) and `grafana-dashboard.json` (operational dashboard for the exported `xbow_*` series). Both use aggregate series only; review the rule thresholds whenever `XBOW_ALERT_*` values are customized.
 
