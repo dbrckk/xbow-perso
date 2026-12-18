@@ -1,17 +1,20 @@
 # Change impact
 
-Base: 6b01b669fb3723220ef4973576ce0399c0cc2a1f
-Head: b5c6661852eec6d31efe47a3ff3f45f046ae0a74
+Base: 95fe08420828e1f5723986a785493ddeef133d02
+Head: 9bf451836dd74603aec264abf2d7133186c58db9
 
 ## Changed files
-- M .env.example
 - M README.md
 - M backend/app/metrics.py
-- M docker-compose.yml
+- M docs/observability/grafana-dashboard.json
+- D frontend/app.js
+- D frontend/hackerone.js
 
 ## Affected areas
 - (root)
 - backend
+- docs
+- frontend
 
 ## Related test candidates
 - No direct filename-based test match detected.

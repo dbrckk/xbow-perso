@@ -114,19 +114,22 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-18T21:02:37Z
+Generated: 2026-12-18T21:31:13Z
 
 ### Git
 - Branch: `main`
-- Head: `b5c6661852ee`
-- Commit date: 2026-12-18T21:02:23Z
-- Commit: docs(state): record metrics snapshot cache rollout
-- Tracked files: 700
+- Head: `9bf451836dd7`
+- Commit date: 2026-12-18T21:30:57Z
+- Commit: docs(state): record final observability cleanup and verification pass
+- Tracked files: 698
 
 ### Recently changed files
-- `.env.example`
 - `README.md`
 - `backend/app/metrics.py`
+- `docs/observability/grafana-dashboard.json`
+- `frontend/app.js`
+- `frontend/hackerone.js`
+- `.env.example`
 - `docker-compose.yml`
 - `backend/app/campaign_export.py`
 - `backend/app/execution_controls.py`
@@ -138,12 +141,7 @@ Generated: 2026-12-18T21:02:37Z
 - `.gitignore`
 - `backend/app/alert_automation.py`
 - `backend/app/alert_delivery.py`
-- `docs/observability/grafana-dashboard.json`
 - `docs/observability/prometheus-alerts.yml`
-- `.github/workflows/ci.yml`
-- `backend/app/strix_broker_inert_transfer.py`
-- `backend/app/strix_runner_rpc.py`
-- `docs/strix-inert-session-lifecycle.md`
 
 ### Project signals
 - `pyproject.toml`
