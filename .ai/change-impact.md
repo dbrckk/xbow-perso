@@ -1,19 +1,22 @@
 # Change impact
 
-Base: 697c270ab671faa10503ffdd0097fb6687e8ba16
-Head: e1b738923bc4f69e62cd407e0d5850ed240fe7eb
+Base: 03a3861bccc700a9f4ed9c90d10f8fe423396e6b
+Head: bb9d1f5a06500f28ebbe13b1e3cd5ba53497ae19
 
 ## Changed files
-- M .github/workflows/ci.yml
-- M backend/app/strix_broker_models.py
-- M backend/app/strix_runner_manifest_ticket.py
-- M backend/app/strix_runner_rpc.py
-- M backend/tests/test_runtime_capabilities.py
-- M backend/tests/test_strix_runner_rpc.py
-- M docs/strix-inert-session-lifecycle.md
+- M .env.example
+- M .gitignore
+- M README.md
+- A backend/app/alert_automation.py
+- M backend/app/alert_delivery.py
+- M backend/app/metrics.py
+- M backend/app/worker_service.py
+- M docker-compose.yml
+- A docs/observability/grafana-dashboard.json
+- A docs/observability/prometheus-alerts.yml
 
 ## Affected areas
-- .github
+- (root)
 - backend
 - docs
 

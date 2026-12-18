@@ -59,6 +59,7 @@ backend/
     adaptive_cycle.py
     affected_version_range.py
     agent_registry.py
+    alert_automation.py
     alert_delivery.py
     api_outbox.py
     api_rate_limit.py
@@ -223,6 +224,7 @@ backend/
     storage.py
     strix_backend_hook.py
     strix_broker_client.py
+    strix_broker_inert_transfer.py
     strix_broker_models.py
     strix_broker.py
     strix_command_admission.py
@@ -542,6 +544,10 @@ backend/
     test_worker_state.py
     test_worker_watchdog.py
   strix-python-runtime.lock.json
+docs/
+  observability/
+    grafana-dashboard.json
+    prometheus-alerts.yml
 frontend/
   app.js
   hackerone.js
@@ -1460,6 +1466,56 @@ def agent_by_name(name: str) -> AgentProfile
 matches = [agent for agent in AGENTS if agent.name == name]
 ````
 
+## File: backend/app/alert_automation.py
+````python
+_DEFAULT_INTERVAL_SECONDS = 0
+_DEFAULT_COOLDOWN_SECONDS = 900
+_MIN_ENABLED_INTERVAL_SECONDS = 30
+_MAX_INTERVAL_SECONDS = 3600
+_MIN_COOLDOWN_SECONDS = 60
+_MAX_COOLDOWN_SECONDS = 86400
+⋮----
+def _bounded_env(name: str, default: int, minimum: int, maximum: int) -> int
+⋮----
+raw = os.getenv(name, str(default)).strip()
+⋮----
+value = int(raw)
+⋮----
+def alert_delivery_interval_seconds() -> int
+⋮----
+value = _bounded_env(
+⋮----
+def alert_delivery_cooldown_seconds() -> int
+⋮----
+def _alert_fingerprint(alerts: dict[str, Any]) -> tuple[tuple[str, str, int, int], ...]
+⋮----
+items = alerts.get("alerts")
+⋮----
+entries: list[tuple[str, str, int, int]] = []
+⋮----
+value = int(item.get("value") or 0)
+threshold = int(item.get("threshold") or 0)
+⋮----
+"""Deliver aggregate alerts on a bounded cadence with in-memory cooldown."""
+current = time.monotonic() if now is None else float(now)
+interval = alert_delivery_interval_seconds()
+⋮----
+last_check = state.get("last_check")
+⋮----
+# Record the attempt before any heavy computation or outbound call so an
+# exception cannot cause a tight retry loop on the next worker cycle.
+⋮----
+metrics = build_operational_metrics(queue, store)
+alerts = build_operational_alerts(metrics)
+⋮----
+fingerprint = _alert_fingerprint(alerts)
+cooldown = alert_delivery_cooldown_seconds()
+last_delivery = state.get("last_delivery")
+⋮----
+result = deliver_alerts(alerts)
+delivered = bool(result.get("delivered"))
+````
+
 ## File: backend/app/alert_delivery.py
 ````python
 class AlertDeliveryError(RuntimeError)
@@ -1494,12 +1550,38 @@ secret = get_secret("alert_webhook_hmac_key")
 ⋮----
 secret = inline
 ⋮----
+_ALERT_STYLES = ("generic", "slack", "discord", "ntfy")
+_DISCORD_CONTENT_LIMIT = 2000
+⋮----
+def _webhook_style() -> str
+⋮----
+raw = os.getenv("XBOW_ALERT_WEBHOOK_STYLE", "generic").strip().lower()
+style = raw or "generic"
+⋮----
+def _alert_message(payload: dict) -> str
+⋮----
+alerts = payload.get("alerts") or []
+lines = [f"xbow-perso: {len(alerts)} active alert(s)"]
+⋮----
+def _delivery_body(payload: dict, style: str) -> tuple[bytes, dict[str, str]]
+⋮----
+body = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+⋮----
+message = _alert_message(payload)
+⋮----
+body = json.dumps({"text": message}, sort_keys=True, separators=(",", ":"))
+⋮----
+body = json.dumps(
+⋮----
+critical = any(
+⋮----
 def deliver_alerts(alerts: dict) -> dict
 ⋮----
 payload = _redacted_payload(alerts)
 ⋮----
 url = _webhook_url()
-body = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+style = _webhook_style()
+⋮----
 headers = {
 signature = _signature(body)
 ⋮----
@@ -8474,8 +8556,45 @@ watchdog = build_worker_watchdog(metrics)
 ⋮----
 watchdog = {
 ⋮----
+_PROMETHEUS_METRICS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
+_PROMETHEUS_LABEL_VALUE_LIMIT = 128
+⋮----
+def _prometheus_label_value(value: Any) -> str
+⋮----
+"""Escape and bound a label value for Prometheus text exposition."""
+text = str(value).replace("\r", " ").replace("\n", " ")
+⋮----
+text = text[:_PROMETHEUS_LABEL_VALUE_LIMIT]
+⋮----
+def _prometheus_number(value: Any) -> str | None
+⋮----
+number = _prometheus_number(value)
+⋮----
+rendered_labels = ",".join(
+⋮----
+rendered = [sample for sample in samples if sample is not None]
+⋮----
+def render_operational_metrics_prometheus(metrics: dict[str, Any]) -> str
+⋮----
+"""Render the aggregate operational snapshot as Prometheus text exposition."""
+lines: list[str] = []
+⋮----
+storage = metrics.get("queue_storage")
+⋮----
+watchdog = metrics.get("worker_watchdog")
+⋮----
+status = str(watchdog.get("status") or "unknown")
+⋮----
+issue_severities: Counter[str] = Counter()
+raw_issues = watchdog.get("issues")
+⋮----
 @router.get("/api/metrics")
 def operational_metrics()
+⋮----
+@router.get("/api/metrics/prometheus")
+def operational_metrics_prometheus()
+⋮----
+metrics = build_operational_metrics(queue(), storage())
 ````
 
 ## File: backend/app/no_finding_recovery.py
@@ -13798,6 +13917,135 @@ status = int(exc.code)
 decoded = json.loads(raw.decode("utf-8"))
 ````
 
+## File: backend/app/strix_broker_inert_transfer.py
+````python
+"""Broker-only verification of inert Strix manifest bytes over isolated RPC.
+
+This is not a scanner dispatcher. No public route exposes this orchestration.
+No materialization, host file access or target networking is performed.
+"""
+⋮----
+_RUNNER_BASE = "http://strix-runner:8092"
+_MAX_REPLY_BYTES = 8192
+_MAX_INLINE_FILE_BYTES = 1024 * 1024
+_MAX_TOTAL_BYTES = 4 * 1024 * 1024
+_SESSION_ID_RE = re.compile(r"^prepared-[0-9a-f]{32}$")
+_PLAN_KEYS = (
+_ALLOWED_PATHS = frozenset({
+⋮----
+class StrixInertTransferError(RuntimeError)
+⋮----
+"""A fail-closed, deliberately non-executing broker transfer error."""
+⋮----
+class StrixInertTransportUncertain(StrixInertTransferError)
+⋮----
+"""The runner may have processed an RPC before the reply was lost."""
+⋮----
+@dataclass(frozen=True)
+class InertManifestVerificationReceipt
+⋮----
+contract_hash: str
+manifest_digest: str
+verified_inline_files: int
+verified_inline_bytes: int
+session_released: bool = True
+manifest_materialized: bool = False
+active_execution_enabled: bool = False
+⋮----
+class _NoRedirect(urllib.request.HTTPRedirectHandler)
+⋮----
+def redirect_request(self, req, fp, code, msg, headers, newurl)
+⋮----
+def _keys() -> tuple[str, str, str]
+⋮----
+verification = os.environ.get("XBOW_STRIX_BROKER_HMAC_KEY", "")
+admission = os.environ.get("XBOW_STRIX_RUNNER_ADMISSION_HMAC_KEY", "")
+transport = os.environ.get("XBOW_STRIX_RUNNER_RPC_HMAC_KEY", "")
+⋮----
+length = len(transport.encode("utf-8"))
+⋮----
+body = json.dumps(
+⋮----
+timestamp = int(time.time())
+nonce = secrets.token_hex(16)
+signature = sign_runner_rpc_request(
+request = urllib.request.Request(
+opener = urllib.request.build_opener(
+⋮----
+data = response.read(_MAX_REPLY_BYTES + 1)
+code = response.status
+signatures = response.headers.get_all(
+⋮----
+result = json.loads(data.decode("utf-8"))
+⋮----
+def _canonical_plan(files: Mapping[str, bytes]) -> tuple[str, Any]
+⋮----
+total = 0
+entries: dict[str, Any] = {}
+⋮----
+manifest = SimpleNamespace(
+⋮----
+plan = build_strix_manifest_admission_plan(manifest)
+⋮----
+metadata = plan.to_dict()
+canonical = json.dumps(
+⋮----
+"""Verify signed session and requested path of metadata-only status."""
+snapshot = _post_runner(
+⋮----
+"""Verify all inline file bytes against a broker-signed plan and release.
+
+    No automatic retries: a lost response can mean the runner consumed a
+    one-shot ticket or chunk. Any ambiguity fails closed; a prepared session
+    is released best-effort or naturally expires after 900 seconds.
+    """
+⋮----
+request_id = "inert-" + secrets.token_hex(16)
+descriptor = {
+⋮----
+ticket = build_strix_runner_manifest_ticket(
+⋮----
+# Never re-send an ambiguous preparation ticket. A transport error may
+# have occurred after the runner atomically consumed it. The read-only
+# lookup uses the same request identity and cannot extend the session.
+⋮----
+prepared = _post_runner(
+⋮----
+session_id = prepared.get("session_id")
+⋮----
+base = {
+⋮----
+receipt = _post_runner(
+⋮----
+# A plan may have been received despite a missing RPC reply.
+# Never send the one-shot plan again: inspect signed state once.
+snapshot = _verification_snapshot(
+⋮----
+ordered_entries = [entry for entry in plan.entries if entry.kind == "file"]
+⋮----
+data = files[entry.path]
+offsets = range(0, len(data), RUNNER_RPC_MAX_FILE_CHUNK_BYTES)
+# A prefix digest makes lost-response reconciliation exact:
+# a later offset alone cannot prove which bytes were accepted.
+sent_prefix = hashlib.sha256()
+⋮----
+chunk = data[offset:offset + RUNNER_RPC_MAX_FILE_CHUNK_BYTES]
+final = offset + len(chunk) == len(data)
+⋮----
+response = _post_runner(
+⋮----
+# No mutation replays: one authenticated status query must
+# independently prove the exact submitted content prefix.
+response = _verification_snapshot(
+⋮----
+release_id = "release-" + secrets.token_hex(16)
+⋮----
+released = _post_runner(
+⋮----
+# Session absence (404) is not proof of explicit release.
+# Require a matching ephemeral release receipt, not a retry.
+````
+
 ## File: backend/app/strix_broker_models.py
 ````python
 class BrokerContractDocument(BaseModel)
@@ -15216,6 +15464,9 @@ RUNNER_RPC_MAX_SECRET_BYTES = 4096
 RUNNER_RPC_PREPARED_SESSION_TTL_SECONDS = 900
 RUNNER_RPC_MAX_PREPARED_SESSIONS = 128
 RUNNER_RPC_MAX_PREPARATION_TICKETS = 1024
+RUNNER_RPC_MAX_RELEASE_RECEIPTS = 1024
+RUNNER_RPC_REPLAY_DB_PATH = "/var/lib/strix-runner/preparation-replay.sqlite3"
+RUNNER_RPC_MAX_FILE_CHUNK_BYTES = 64 * 1024
 ⋮----
 _MUTATION_PATHS = {
 _NONCE_RE = re.compile(r"^[0-9a-f]{32}$")
@@ -15230,18 +15481,63 @@ status: int
 json_body: dict[str, Any]
 headers: dict[str, str] = field(default_factory=dict)
 ⋮----
+@dataclass
+class _InertFileProof
+⋮----
+expected_digest: str
+expected_bytes: int
+received_bytes: int = 0
+hash_state: Any = field(default_factory=hashlib.sha256)
+verified: bool = False
+failed: bool = False
+⋮----
 @dataclass(frozen=True)
 class _PreparedSession
 ⋮----
 session_id: str
+preparation_request_id: str
 contract_hash: str
 manifest_digest: str
 expires_at: float
+entry_count: int
+inline_file_count: int
+local_dir_count: int
+inline_file_bytes: int
+environment_value_bytes: int
+plan_verified: bool = False
+file_proofs: dict[str, _InertFileProof] = field(default_factory=dict)
+⋮----
+@dataclass(frozen=True)
+class _ReleasedSession
+⋮----
+release_request_id: str
+⋮----
+class _DurablePreparationReplay
+⋮----
+"""Durable, bounded, transactional replay journal containing no manifest data."""
+⋮----
+def __init__(self, path: str) -> None
+⋮----
+def ready(self) -> bool
+⋮----
+# Called under _prepared_lock; BEGIN IMMEDIATE serializes DB writers.
+cursor = self._conn.cursor()
+⋮----
+prior = cursor.execute(
+⋮----
+outcome = "replayed"
+⋮----
+outcome = "capacity"
+⋮----
+outcome = "consumed"
 ⋮----
 class RunnerRpcService
 ⋮----
 # Inert metadata only: no files, subprocesses, ports or target network.
 # State is process-local and expires even if the broker never releases it.
+⋮----
+# Bounded, ephemeral receipts for lost release responses. Never
+# persist session identities, upload data, or extend session TTLs.
 ⋮----
 normalized_method = str(method).upper()
 normalized_headers = {
@@ -15266,15 +15562,69 @@ now = time.monotonic()
 ⋮----
 ticket_id = (ticket.contract_hash, ticket.request_id)
 ⋮----
+outcome = self._replay_store.consume(
+⋮----
 session_id = f"prepared-{secrets.token_hex(16)}"
 ⋮----
 expires_at = now + RUNNER_RPC_PREPARED_SESSION_TTL_SECONDS
 ⋮----
 # Ticket replay stays rejected even if the session is released.
 ⋮----
-def _release_session(self, payload: dict[str, Any]) -> RunnerRpcResponse
+def _preparation_status(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+"""Recover a live inert session after a lost prepare response.
+
+        Does not consume a ticket, issue a new ticket, or refresh the TTL.
+        The caller must know the fresh preparation request id as well as the
+        exact signed contract and manifest digests.
+        """
+⋮----
+def _receive_plan(self, payload: dict[str, Any]) -> RunnerRpcResponse
 ⋮----
 item = self._prepared_sessions.get(payload["session_id"])
+⋮----
+verified_bytes = verify_canonical_manifest_plan(
+⋮----
+# Only signed metadata is retained. Actual file bytes never survive
+# beyond the current authenticated request.
+plan = json.loads(payload["plan_json"])
+file_proofs = {
+⋮----
+def _verification_status(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+"""Attest only the accepted byte prefix; no raw content leaves memory."""
+⋮----
+path = payload["file_path"]
+proof = None
+⋮----
+proof = item.file_proofs.get(path)
+⋮----
+verified_files = sum(p.verified for p in item.file_proofs.values())
+⋮----
+def _receive_file_chunk(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+"""Inert, ordered, digest-verified byte transfer; never materialize."""
+⋮----
+proof = item.file_proofs.get(payload["file_path"])
+⋮----
+content = _decode_inert_chunk(payload["chunk_base64"])
+⋮----
+next_bytes = proof.received_bytes + len(content)
+⋮----
+is_last = payload["final"]
+⋮----
+verified_files = sum(record.verified for record in item.file_proofs.values())
+⋮----
+def _release_session(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+# A lost receipt can then fail closed; resource release itself
+# must never be blocked by a saturated evidence cache.
+⋮----
+def _release_status(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+"""Prove an exact release, not mere absence or natural expiry."""
+⋮----
+item = self._released_sessions.get(payload["session_id"])
 ⋮----
 timestamp_raw = headers.get("x-xbow-runner-timestamp")
 nonce = headers.get("x-xbow-runner-nonce")
@@ -15298,6 +15648,9 @@ secret_bytes = _runner_rpc_secret_bytes(secret)
 body_digest = hashlib.sha256(body).hexdigest()
 canonical = "\n".join(
 ⋮----
+"""Authenticate exact response bytes and status for a single signed RPC."""
+fields = (
+⋮----
 def configure_runner_rpc_socket(connection: Any) -> None
 ⋮----
 def _error(status: int, code: str) -> RunnerRpcResponse
@@ -15311,6 +15664,44 @@ def _valid_port(value: object) -> bool
 def _exact_keys(payload: dict[str, Any], expected: set[str]) -> bool
 ⋮----
 def _valid_common(payload: dict[str, Any]) -> bool
+⋮----
+_PLAN_SCHEMA = "strix-manifest-admission-v1"
+_PLAN_MAX_BYTES = 256 * 1024
+_PLAN_KEYS = {
+_PLAN_ENTRY_KEYS = {
+_PLAN_ENV_KEYS = {"key", "value_bytes", "value_sha256"}
+_PLAN_ENV_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,127}$")
+⋮----
+def _plan_count(value: object, upper: int) -> bool
+⋮----
+def _plan_path(value: object) -> bool
+⋮----
+"""Check exact received canonical metadata bytes; never load file contents."""
+⋮----
+raw = plan_json.encode("utf-8")
+⋮----
+plan = json.loads(raw)
+canonical = json.dumps(
+⋮----
+entries = plan["entries"]
+env = plan["environment"]
+⋮----
+paths: set[str] = set()
+⋮----
+path = item["path"]
+⋮----
+parts = path.split("/")
+⋮----
+env_keys: set[str] = set()
+env_bytes = 0
+⋮----
+key = item["key"]
+⋮----
+def _decode_inert_chunk(encoded: str) -> bytes
+⋮----
+"""Decode canonical Base64 with a strict pre-allocation size bound."""
+⋮----
+content = base64.b64decode(encoded, validate=True)
 ⋮----
 def _validate_operation_payload(path: str, payload: dict[str, Any]) -> bool
 ⋮----
@@ -15358,8 +15749,6 @@ length = int(length_raw or "0")
 body = self.rfile.read(length)
 ⋮----
 result = service.handle(
-⋮----
-def _write(self, result: RunnerRpcResponse) -> None
 ⋮----
 payload = json.dumps(
 ⋮----
@@ -16931,6 +17320,8 @@ coordinator = heartbeat_role == "general"
 ⋮----
 # Invalid role/configuration still fails closed in the normal claim path.
 ⋮----
+alert_state: dict[str, Any] = {}
+⋮----
 # Read-only catalog monitoring must never take down execution workers.
 ⋮----
 # Public Hacktivity learning is advisory and must never stop workers.
@@ -16940,6 +17331,8 @@ coordinator = heartbeat_role == "general"
 # Batch scheduling must fail closed without taking down the worker.
 ⋮----
 # Learning sync is advisory and must never stop campaign execution.
+⋮----
+# Operational alert delivery is advisory and must never stop workers.
 ⋮----
 worked = process_one(queue, store, worker_id)
 ````
@@ -28498,6 +28891,294 @@ def test_watchdog_invalid_threshold_fails_closed(monkeypatch)
 }
 ````
 
+## File: docs/observability/grafana-dashboard.json
+````json
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "graphTooltip": 1,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"colorMode": "value", "graphMode": "area", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_campaigns_stored", "legendFormat": "campaigns", "refId": "A"}
+      ],
+      "title": "Stored campaigns",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0},
+      "id": 2,
+      "options": {"colorMode": "value", "graphMode": "area", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_jobs_stored", "legendFormat": "jobs", "refId": "A"}
+      ],
+      "title": "Stored queue jobs",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0},
+      "id": 3,
+      "options": {"colorMode": "value", "graphMode": "area", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_outbox_pending", "legendFormat": "pending", "refId": "A"}
+      ],
+      "title": "Pending API outbox intents",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 1}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 6, "w": 6, "x": 18, "y": 0},
+      "id": 4,
+      "options": {"colorMode": "value", "graphMode": "none", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_campaign_audit_invalid_chains", "legendFormat": "invalid chains", "refId": "A"}
+      ],
+      "title": "Invalid campaign audit chains",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {"defaults": {"min": 0, "unit": "s"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 6},
+      "id": 5,
+      "options": {"legend": {"calcs": ["lastNotNull"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "none"}},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_queue_oldest_queued_age_seconds", "legendFormat": "oldest queued", "refId": "A"},
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_queue_oldest_running_lease_age_seconds", "legendFormat": "oldest running lease", "refId": "B"}
+      ],
+      "title": "Queue and lease ages",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {"defaults": {"min": 0, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 6},
+      "id": 6,
+      "options": {"legend": {"calcs": ["lastNotNull"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "none"}},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_jobs_by_status", "legendFormat": "{{status}}", "refId": "A"}
+      ],
+      "title": "Jobs by status",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {"defaults": {"min": 0, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 14},
+      "id": 7,
+      "options": {"legend": {"calcs": ["lastNotNull"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "none"}},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_outbox_pending_by_kind", "legendFormat": "{{kind}}", "refId": "A"}
+      ],
+      "title": "Pending outbox intents by kind",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {"defaults": {"min": 0, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 14},
+      "id": 8,
+      "options": {"legend": {"calcs": ["lastNotNull"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "none"}},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_worker_watchdog_issues", "legendFormat": "{{severity}}", "refId": "A"}
+      ],
+      "title": "Worker watchdog issues",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {"options": {"0": {"text": "UNHEALTHY"}, "1": {"text": "OK"}}, "type": "value"}
+          ],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 22},
+      "id": 9,
+      "options": {"colorMode": "value", "graphMode": "none", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_worker_watchdog_healthy", "legendFormat": "watchdog", "refId": "A"}
+      ],
+      "title": "Worker watchdog",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 1}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 22},
+      "id": 10,
+      "options": {"colorMode": "value", "graphMode": "none", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [
+        {"datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}, "expr": "xbow_queue_recovery_issues{severity=\"critical\"}", "legendFormat": "critical issues", "refId": "A"}
+      ],
+      "title": "Queue recovery critical issues",
+      "type": "stat"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["xbow-perso", "operational"],
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "hide": 0,
+        "includeAll": false,
+        "label": "Prometheus",
+        "multi": false,
+        "name": "DS_PROMETHEUS",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      }
+    ]
+  },
+  "time": {"from": "now-6h", "to": "now"},
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "xbow-perso operational",
+  "uid": "xbow-perso-operational",
+  "version": 1
+}
+````
+
+## File: docs/observability/prometheus-alerts.yml
+````yaml
+groups:
+  - name: xbow-perso-operational
+    interval: 30s
+    rules:
+      - alert: XbowMetricsAbsent
+        expr: absent(xbow_campaigns_stored)
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso metrics are not being scraped"
+          description: "No xbow_campaigns_stored series was returned for 10 minutes."
+
+      - alert: XbowQueueStalled
+        expr: xbow_queue_oldest_queued_age_seconds > 300
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso oldest queued job exceeds 300s"
+          description: "Default threshold matches XBOW_ALERT_QUEUE_AGE_SECONDS=300; update the rule if thresholds were customized."
+
+      - alert: XbowRunningLeaseStale
+        expr: xbow_queue_oldest_running_lease_age_seconds > 900
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso oldest running job lease exceeds 900s"
+          description: "Default threshold matches XBOW_ALERT_RUNNING_LEASE_AGE_SECONDS=900; update the rule if thresholds were customized."
+
+      - alert: XbowFailedJobs
+        expr: xbow_jobs_by_status{status="failed"} >= 1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso reports failed jobs"
+          description: "Default threshold matches XBOW_ALERT_FAILED_JOBS=1; update the rule if thresholds were customized."
+
+      - alert: XbowQueueBacklog
+        expr: xbow_jobs_by_status{status="queued"} >= 20
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "xbow-perso queued jobs reach 20"
+          description: "Default threshold matches XBOW_ALERT_QUEUED_JOBS=20; update the rule if thresholds were customized."
+
+      - alert: XbowOutboxBacklog
+        expr: xbow_outbox_pending >= 20
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "xbow-perso pending API outbox intents reach 20"
+          description: "Default threshold matches XBOW_ALERT_PENDING_OUTBOX=20; update the rule if thresholds were customized."
+
+      - alert: XbowOutboxStalled
+        expr: xbow_outbox_oldest_pending_age_seconds > 300
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso oldest pending API outbox intent exceeds 300s"
+          description: "Default threshold matches XBOW_ALERT_OUTBOX_AGE_SECONDS=300; update the rule if thresholds were customized."
+
+      - alert: XbowAuditChainInvalid
+        expr: xbow_campaign_audit_invalid_chains > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso detects an invalid campaign audit chain"
+          description: "Investigate the sealed campaign audit chain immediately; do not retry or broaden campaigns."
+
+      - alert: XbowQueueRecoveryCritical
+        expr: xbow_queue_recovery_issues{severity="critical"} > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso queue recovery reports critical consistency issues"
+          description: "Pause execution work and inspect the bounded queue recovery snapshot."
+
+      - alert: XbowWorkerWatchdogError
+        expr: xbow_worker_watchdog_issues{severity="error"} > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "xbow-perso worker watchdog reports errors"
+          description: "Watchdog status is error; inspect stale leases and worker health."
+
+      - alert: XbowWorkerWatchdogWarning
+        expr: xbow_worker_watchdog_issues{severity="warning"} > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "xbow-perso worker watchdog reports warnings"
+          description: "Inspect queue age, failed jobs, or worker liveness."
+````
+
 ## File: frontend/app.js
 ````javascript
 const $=id
@@ -31180,14 +31861,50 @@ services:
       XBOW_MAX_JOB_PAYLOAD_BYTES: ${XBOW_MAX_JOB_PAYLOAD_BYTES:-65536}
       XBOW_MAX_OBSERVATION_BYTES: ${XBOW_MAX_OBSERVATION_BYTES:-65536}
       XBOW_MAX_CAMPAIGN_DOCUMENT_BYTES: ${XBOW_MAX_CAMPAIGN_DOCUMENT_BYTES:-2097152}
+      XBOW_MAX_ARTIFACT_BYTES: ${XBOW_MAX_ARTIFACT_BYTES:-10485760}
+      XBOW_JOB_LEASE_SECONDS: ${XBOW_JOB_LEASE_SECONDS:-21600}
+      XBOW_MAX_STRIX_JSON_BYTES: ${XBOW_MAX_STRIX_JSON_BYTES:-5242880}
+      XBOW_MAX_STRIX_RUN_JSON_BYTES: ${XBOW_MAX_STRIX_RUN_JSON_BYTES:-262144}
+      XBOW_WORKER_HEARTBEAT_ROOT: ${XBOW_WORKER_HEARTBEAT_ROOT:-/data/worker-heartbeats}
+      XBOW_WORKER_HEARTBEAT_MAX_AGE_SECONDS: ${XBOW_WORKER_HEARTBEAT_MAX_AGE_SECONDS:-30}
       XBOW_ALERT_QUEUE_AGE_SECONDS: ${XBOW_ALERT_QUEUE_AGE_SECONDS:-300}
       XBOW_ALERT_PENDING_OUTBOX: ${XBOW_ALERT_PENDING_OUTBOX:-20}
       XBOW_ALERT_OUTBOX_AGE_SECONDS: ${XBOW_ALERT_OUTBOX_AGE_SECONDS:-300}
+      XBOW_ALERT_FAILED_JOBS: ${XBOW_ALERT_FAILED_JOBS:-1}
+      XBOW_ALERT_QUEUED_JOBS: ${XBOW_ALERT_QUEUED_JOBS:-20}
+      XBOW_ALERT_RUNNING_JOBS: ${XBOW_ALERT_RUNNING_JOBS:-20}
+      XBOW_ALERT_RUNNING_LEASE_AGE_SECONDS: ${XBOW_ALERT_RUNNING_LEASE_AGE_SECONDS:-900}
+      XBOW_WATCHDOG_MAX_QUEUE_AGE_SECONDS: ${XBOW_WATCHDOG_MAX_QUEUE_AGE_SECONDS:-600}
+      XBOW_WATCHDOG_MAX_RUNNING_LEASE_AGE_SECONDS: ${XBOW_WATCHDOG_MAX_RUNNING_LEASE_AGE_SECONDS:-21600}
+      XBOW_WATCHDOG_MAX_FAILED_JOBS: ${XBOW_WATCHDOG_MAX_FAILED_JOBS:-5}
+      XBOW_API_RATE_LIMIT_ENABLED: ${XBOW_API_RATE_LIMIT_ENABLED:-false}
+      XBOW_API_RATE_LIMIT_BACKEND: ${XBOW_API_RATE_LIMIT_BACKEND:-memory}
+      XBOW_API_RATE_LIMIT_REQUESTS: ${XBOW_API_RATE_LIMIT_REQUESTS:-120}
+      XBOW_API_RATE_LIMIT_WINDOW_SECONDS: ${XBOW_API_RATE_LIMIT_WINDOW_SECONDS:-60}
+      XBOW_API_RATE_LIMIT_MAX_KEYS: ${XBOW_API_RATE_LIMIT_MAX_KEYS:-10000}
+      XBOW_API_RATE_LIMIT_REDIS_URL: ${XBOW_API_RATE_LIMIT_REDIS_URL:-}
+      XBOW_API_RATE_LIMIT_REDIS_PREFIX: ${XBOW_API_RATE_LIMIT_REDIS_PREFIX:-xbow:ratelimit}
+      XBOW_DEPLOYMENT_ENV: ${XBOW_DEPLOYMENT_ENV:-development}
+      XBOW_BACKEND_IMAGE: ${XBOW_BACKEND_IMAGE:-}
+      XBOW_FRONTEND_IMAGE: ${XBOW_FRONTEND_IMAGE:-}
+      XBOW_TRUSTED_PROXY_CIDRS: ${XBOW_TRUSTED_PROXY_CIDRS:-}
       XBOW_ALERT_WEBHOOK_URL: ${XBOW_ALERT_WEBHOOK_URL:-}
+      XBOW_ALERT_WEBHOOK_STYLE: ${XBOW_ALERT_WEBHOOK_STYLE:-generic}
       XBOW_ALERT_WEBHOOK_TIMEOUT_SECONDS: ${XBOW_ALERT_WEBHOOK_TIMEOUT_SECONDS:-5}
       XBOW_ALERT_WEBHOOK_HMAC_KEY: ${XBOW_ALERT_WEBHOOK_HMAC_KEY:-}
       XBOW_HACKERONE_API_USERNAME: ${XBOW_HACKERONE_API_USERNAME:-}
       XBOW_HACKERONE_API_TOKEN: ${XBOW_HACKERONE_API_TOKEN:-}
+      XBOW_HACKERONE_TIMEOUT_SECONDS: ${XBOW_HACKERONE_TIMEOUT_SECONDS:-10}
+      XBOW_HACKERONE_MAX_RESPONSE_BYTES: ${XBOW_HACKERONE_MAX_RESPONSE_BYTES:-2097152}
+      XBOW_ENABLE_HACKERONE_SUBMISSION: ${XBOW_ENABLE_HACKERONE_SUBMISSION:-false}
+      XBOW_ENABLE_HACKERONE_REPORT_SYNC: ${XBOW_ENABLE_HACKERONE_REPORT_SYNC:-false}
+      XBOW_HACKERONE_REPORT_SYNC_INTERVAL_SECONDS: ${XBOW_HACKERONE_REPORT_SYNC_INTERVAL_SECONDS:-60}
+      XBOW_HACKERONE_REPORT_SYNC_MAX_CAMPAIGNS: ${XBOW_HACKERONE_REPORT_SYNC_MAX_CAMPAIGNS:-100}
+      XBOW_ENABLE_HACKERONE_CATALOG_MONITOR: ${XBOW_ENABLE_HACKERONE_CATALOG_MONITOR:-true}
+      XBOW_HACKERONE_CATALOG_POLL_SECONDS: ${XBOW_HACKERONE_CATALOG_POLL_SECONDS:-900}
+      XBOW_ENABLE_HACKERONE_INTELLIGENCE: ${XBOW_ENABLE_HACKERONE_INTELLIGENCE:-true}
+      XBOW_HACKERONE_INTEL_POLL_SECONDS: ${XBOW_HACKERONE_INTEL_POLL_SECONDS:-21600}
+      XBOW_HACKERONE_INTEL_MAX_PAGES: ${XBOW_HACKERONE_INTEL_MAX_PAGES:-2}
       XBOW_ENABLE_GITHUB_LEARNING_SYNC: ${XBOW_ENABLE_GITHUB_LEARNING_SYNC:-true}
       XBOW_GITHUB_LEARNING_REPO: ${XBOW_GITHUB_LEARNING_REPO:-dbrckk/xbow-perso}
       XBOW_GITHUB_LEARNING_TOKEN: ${XBOW_GITHUB_LEARNING_TOKEN:-}
@@ -31199,8 +31916,39 @@ services:
       XBOW_VAULT_MASTER_KEY_FILE: ${XBOW_VAULT_MASTER_KEY_FILE:-}
       XBOW_ENABLE_ACTIVE_SCANS: ${XBOW_ENABLE_ACTIVE_SCANS:-false}
       XBOW_ENABLE_RECON: ${XBOW_ENABLE_RECON:-false}
+      XBOW_RECON_DISCOVERY_DOCUMENTS: ${XBOW_RECON_DISCOVERY_DOCUMENTS:-false}
+      XBOW_RECON_MAX_REQUESTS: ${XBOW_RECON_MAX_REQUESTS:-40}
+      XBOW_RECON_MAX_DEPTH: ${XBOW_RECON_MAX_DEPTH:-2}
+      XBOW_RECON_MAX_RPS: ${XBOW_RECON_MAX_RPS:-2.0}
+      XBOW_RECON_MAX_WALL_SECONDS: ${XBOW_RECON_MAX_WALL_SECONDS:-120}
+      XBOW_RECON_TIMEOUT_SECONDS: ${XBOW_RECON_TIMEOUT_SECONDS:-10}
+      XBOW_RECON_MAX_BYTES: ${XBOW_RECON_MAX_BYTES:-262144}
       XBOW_ENABLE_EXTERNAL_RECON: ${XBOW_ENABLE_EXTERNAL_RECON:-false}
+      XBOW_EXTERNAL_RECON_MAX_OUTPUT_BYTES: ${XBOW_EXTERNAL_RECON_MAX_OUTPUT_BYTES:-1048576}
+      XBOW_ENABLE_HTTP_VALIDATION: ${XBOW_ENABLE_HTTP_VALIDATION:-false}
+      XBOW_ENABLE_DIFFERENTIAL_VALIDATION: ${XBOW_ENABLE_DIFFERENTIAL_VALIDATION:-false}
+      XBOW_ENABLE_REPEAT_DIFFERENTIAL_VALIDATION: ${XBOW_ENABLE_REPEAT_DIFFERENTIAL_VALIDATION:-false}
+      XBOW_VALIDATION_TIMEOUT_SECONDS: ${XBOW_VALIDATION_TIMEOUT_SECONDS:-10}
+      XBOW_VALIDATION_MAX_BYTES: ${XBOW_VALIDATION_MAX_BYTES:-262144}
+      XBOW_VALIDATION_PREVIEW_CHARS: ${XBOW_VALIDATION_PREVIEW_CHARS:-4096}
+      XBOW_VALIDATION_MAX_PARAMETERS: ${XBOW_VALIDATION_MAX_PARAMETERS:-5}
+      XBOW_VALIDATION_MAX_REQUESTS: ${XBOW_VALIDATION_MAX_REQUESTS:-8}
       XBOW_ENABLE_BROWSER_AUTOMATION: ${XBOW_ENABLE_BROWSER_AUTOMATION:-false}
+      XBOW_BROWSER_MAX_RENDERED_BYTES: ${XBOW_BROWSER_MAX_RENDERED_BYTES:-2097152}
+      XBOW_BROWSER_MAX_SCREENSHOT_BYTES: ${XBOW_BROWSER_MAX_SCREENSHOT_BYTES:-8388608}
+      XBOW_TARGET_MEMORY_MAX_CAMPAIGNS: ${XBOW_TARGET_MEMORY_MAX_CAMPAIGNS:-50}
+      XBOW_TARGET_MEMORY_MAX_NODES: ${XBOW_TARGET_MEMORY_MAX_NODES:-5000}
+      XBOW_PLANNER_MAX_OBSERVATIONS: ${XBOW_PLANNER_MAX_OBSERVATIONS:-5000}
+      XBOW_PLANNER_MAX_ENDPOINTS: ${XBOW_PLANNER_MAX_ENDPOINTS:-1500}
+      XBOW_PLANNER_MAX_FINDINGS: ${XBOW_PLANNER_MAX_FINDINGS:-250}
+      XBOW_PLANNER_MAX_ACTIONS: ${XBOW_PLANNER_MAX_ACTIONS:-50}
+      XBOW_PLANNER_MAX_SCANS: ${XBOW_PLANNER_MAX_SCANS:-3}
+      XBOW_PLANNER_MAX_VALIDATIONS: ${XBOW_PLANNER_MAX_VALIDATIONS:-25}
+      XBOW_PLANNER_MAX_VALIDATION_BATCH: ${XBOW_PLANNER_MAX_VALIDATION_BATCH:-10}
+      XBOW_PLANNER_MAX_REPORTS: ${XBOW_PLANNER_MAX_REPORTS:-5}
+      XBOW_PLANNER_MAX_INFLIGHT_JOBS: ${XBOW_PLANNER_MAX_INFLIGHT_JOBS:-12}
+      XBOW_PLANNER_MAX_FAILED_JOBS: ${XBOW_PLANNER_MAX_FAILED_JOBS:-5}
+      XBOW_CAMPAIGN_MAX_RUNTIME_SECONDS: ${XBOW_CAMPAIGN_MAX_RUNTIME_SECONDS:-21600}
       XBOW_SCAN_ENGINES: ${XBOW_SCAN_ENGINES:-nuclei}
       XBOW_ENABLE_SCANNER_WORKER: ${XBOW_ENABLE_SCANNER_WORKER:-false}
       XBOW_ENABLE_NUCLEI: ${XBOW_ENABLE_NUCLEI:-false}
@@ -31213,7 +31961,13 @@ services:
       XBOW_ENABLE_PENTAGI_STATUS_WORKER: ${XBOW_ENABLE_PENTAGI_STATUS_WORKER:-false}
       XBOW_PENTAGI_BASE_URL: ${XBOW_PENTAGI_BASE_URL:-}
       XBOW_PENTAGI_MODEL_PROVIDER: ${XBOW_PENTAGI_MODEL_PROVIDER:-}
+      XBOW_PENTAGI_API_TOKEN: ${XBOW_PENTAGI_API_TOKEN:-}
+      XBOW_PENTAGI_TIMEOUT_SECONDS: ${XBOW_PENTAGI_TIMEOUT_SECONDS:-10}
+      XBOW_PENTAGI_MAX_RESPONSE_BYTES: ${XBOW_PENTAGI_MAX_RESPONSE_BYTES:-1048576}
       XBOW_PENTAGI_MAX_ADMISSION_RPS: ${XBOW_PENTAGI_MAX_ADMISSION_RPS:-2.0}
+      XBOW_PENTAGI_STATUS_POLL_SECONDS: ${XBOW_PENTAGI_STATUS_POLL_SECONDS:-10}
+      XBOW_PENTAGI_STATUS_MAX_SECONDS: ${XBOW_PENTAGI_STATUS_MAX_SECONDS:-3600}
+      XBOW_PENTAGI_STATUS_WORKER_IDLE_SECONDS: ${XBOW_PENTAGI_STATUS_WORKER_IDLE_SECONDS:-1}
     volumes:
       - xbow-data:/data
     read_only: true
@@ -31248,23 +32002,43 @@ services:
       XBOW_ENABLE_ACTIVE_SCANS: ${XBOW_ENABLE_ACTIVE_SCANS:-false}
       XBOW_ENABLE_HTTP_VALIDATION: ${XBOW_ENABLE_HTTP_VALIDATION:-false}
       XBOW_ENABLE_DIFFERENTIAL_VALIDATION: ${XBOW_ENABLE_DIFFERENTIAL_VALIDATION:-false}
+      XBOW_ENABLE_REPEAT_DIFFERENTIAL_VALIDATION: ${XBOW_ENABLE_REPEAT_DIFFERENTIAL_VALIDATION:-false}
       XBOW_ENABLE_BROWSER_AUTOMATION: ${XBOW_ENABLE_BROWSER_AUTOMATION:-false}
+      XBOW_BROWSER_MAX_RENDERED_BYTES: ${XBOW_BROWSER_MAX_RENDERED_BYTES:-2097152}
+      XBOW_BROWSER_MAX_SCREENSHOT_BYTES: ${XBOW_BROWSER_MAX_SCREENSHOT_BYTES:-8388608}
       XBOW_ENABLE_RECON: ${XBOW_ENABLE_RECON:-false}
-      XBOW_ENABLE_EXTERNAL_RECON: ${XBOW_ENABLE_EXTERNAL_RECON:-false}
+      XBOW_RECON_DISCOVERY_DOCUMENTS: ${XBOW_RECON_DISCOVERY_DOCUMENTS:-false}
       XBOW_RECON_MAX_REQUESTS: ${XBOW_RECON_MAX_REQUESTS:-40}
       XBOW_RECON_MAX_DEPTH: ${XBOW_RECON_MAX_DEPTH:-2}
       XBOW_RECON_MAX_RPS: ${XBOW_RECON_MAX_RPS:-2.0}
       XBOW_RECON_MAX_WALL_SECONDS: ${XBOW_RECON_MAX_WALL_SECONDS:-120}
+      XBOW_RECON_TIMEOUT_SECONDS: ${XBOW_RECON_TIMEOUT_SECONDS:-10}
+      XBOW_RECON_MAX_BYTES: ${XBOW_RECON_MAX_BYTES:-262144}
+      XBOW_ENABLE_EXTERNAL_RECON: ${XBOW_ENABLE_EXTERNAL_RECON:-false}
       XBOW_EXTERNAL_RECON_MAX_OUTPUT_BYTES: ${XBOW_EXTERNAL_RECON_MAX_OUTPUT_BYTES:-1048576}
+      XBOW_VALIDATION_TIMEOUT_SECONDS: ${XBOW_VALIDATION_TIMEOUT_SECONDS:-10}
+      XBOW_VALIDATION_MAX_BYTES: ${XBOW_VALIDATION_MAX_BYTES:-262144}
       XBOW_VALIDATION_PREVIEW_CHARS: ${XBOW_VALIDATION_PREVIEW_CHARS:-4096}
+      XBOW_VALIDATION_MAX_PARAMETERS: ${XBOW_VALIDATION_MAX_PARAMETERS:-5}
+      XBOW_VALIDATION_MAX_REQUESTS: ${XBOW_VALIDATION_MAX_REQUESTS:-8}
       WORKER_TIMEOUT_SECONDS: ${WORKER_TIMEOUT_SECONDS:-7200}
       XBOW_JOB_LEASE_SECONDS: ${XBOW_JOB_LEASE_SECONDS:-21600}
+      XBOW_MAX_ARTIFACT_BYTES: ${XBOW_MAX_ARTIFACT_BYTES:-10485760}
+      XBOW_MAX_CAMPAIGN_DOCUMENT_BYTES: ${XBOW_MAX_CAMPAIGN_DOCUMENT_BYTES:-2097152}
+      XBOW_MAX_OBSERVATION_BYTES: ${XBOW_MAX_OBSERVATION_BYTES:-65536}
       XBOW_MAX_STRIX_JSON_BYTES: ${XBOW_MAX_STRIX_JSON_BYTES:-5242880}
+      XBOW_MAX_STRIX_RUN_JSON_BYTES: ${XBOW_MAX_STRIX_RUN_JSON_BYTES:-262144}
+      XBOW_MAX_NUCLEI_JSONL_BYTES: ${XBOW_MAX_NUCLEI_JSONL_BYTES:-10485760}
       XBOW_MAX_AUTONOMOUS_RPS: ${XBOW_MAX_AUTONOMOUS_RPS:-2.0}
       XBOW_MAX_JOB_PAYLOAD_BYTES: ${XBOW_MAX_JOB_PAYLOAD_BYTES:-65536}
+      XBOW_TARGET_MEMORY_MAX_CAMPAIGNS: ${XBOW_TARGET_MEMORY_MAX_CAMPAIGNS:-50}
+      XBOW_TARGET_MEMORY_MAX_NODES: ${XBOW_TARGET_MEMORY_MAX_NODES:-5000}
       XBOW_DB_PATH: /data/xbow.sqlite3
       XBOW_ARTIFACT_ROOT: /data/artifacts
       XBOW_STRIX_RUN_ROOT: /data/strix_runs
+      XBOW_NUCLEI_RUN_ROOT: /data/nuclei_runs
+      XBOW_WORKER_HEARTBEAT_ROOT: ${XBOW_WORKER_HEARTBEAT_ROOT:-/data/worker-heartbeats}
+      XBOW_WORKER_HEARTBEAT_MAX_AGE_SECONDS: ${XBOW_WORKER_HEARTBEAT_MAX_AGE_SECONDS:-30}
       XBOW_WORKER_POLL_SECONDS: ${XBOW_WORKER_POLL_SECONDS:-1}
       XBOW_WORKER_ROLE: general
       XBOW_ENABLE_HACKERONE_CATALOG_MONITOR: ${XBOW_ENABLE_HACKERONE_CATALOG_MONITOR:-true}
@@ -31272,11 +32046,36 @@ services:
       XBOW_ENABLE_HACKERONE_INTELLIGENCE: ${XBOW_ENABLE_HACKERONE_INTELLIGENCE:-true}
       XBOW_HACKERONE_INTEL_POLL_SECONDS: ${XBOW_HACKERONE_INTEL_POLL_SECONDS:-21600}
       XBOW_HACKERONE_INTEL_MAX_PAGES: ${XBOW_HACKERONE_INTEL_MAX_PAGES:-2}
+      XBOW_HACKERONE_API_USERNAME: ${XBOW_HACKERONE_API_USERNAME:-}
+      XBOW_HACKERONE_API_TOKEN: ${XBOW_HACKERONE_API_TOKEN:-}
+      XBOW_HACKERONE_TIMEOUT_SECONDS: ${XBOW_HACKERONE_TIMEOUT_SECONDS:-10}
+      XBOW_HACKERONE_MAX_RESPONSE_BYTES: ${XBOW_HACKERONE_MAX_RESPONSE_BYTES:-2097152}
+      XBOW_HACKERONE_FEASIBILITY_POLL_SECONDS: ${XBOW_HACKERONE_FEASIBILITY_POLL_SECONDS:-300}
+      XBOW_HACKERONE_FEASIBILITY_BATCH_SIZE: ${XBOW_HACKERONE_FEASIBILITY_BATCH_SIZE:-4}
+      XBOW_HACKERONE_FEASIBILITY_INITIAL_BATCH_SIZE: ${XBOW_HACKERONE_FEASIBILITY_INITIAL_BATCH_SIZE:-12}
       XBOW_ENABLE_GITHUB_LEARNING_SYNC: ${XBOW_ENABLE_GITHUB_LEARNING_SYNC:-true}
       XBOW_GITHUB_LEARNING_REPO: ${XBOW_GITHUB_LEARNING_REPO:-dbrckk/xbow-perso}
       XBOW_GITHUB_LEARNING_TOKEN: ${XBOW_GITHUB_LEARNING_TOKEN:-}
       XBOW_GITHUB_LEARNING_TIMEOUT_SECONDS: ${XBOW_GITHUB_LEARNING_TIMEOUT_SECONDS:-10}
+      XBOW_AUDIT_HMAC_KEY: ${XBOW_AUDIT_HMAC_KEY:-}
+      XBOW_ALERT_FAILED_JOBS: ${XBOW_ALERT_FAILED_JOBS:-1}
+      XBOW_ALERT_QUEUED_JOBS: ${XBOW_ALERT_QUEUED_JOBS:-20}
+      XBOW_ALERT_RUNNING_JOBS: ${XBOW_ALERT_RUNNING_JOBS:-20}
+      XBOW_ALERT_RUNNING_LEASE_AGE_SECONDS: ${XBOW_ALERT_RUNNING_LEASE_AGE_SECONDS:-900}
+      XBOW_ALERT_QUEUE_AGE_SECONDS: ${XBOW_ALERT_QUEUE_AGE_SECONDS:-300}
+      XBOW_ALERT_PENDING_OUTBOX: ${XBOW_ALERT_PENDING_OUTBOX:-20}
+      XBOW_ALERT_OUTBOX_AGE_SECONDS: ${XBOW_ALERT_OUTBOX_AGE_SECONDS:-300}
+      XBOW_ALERT_WEBHOOK_URL: ${XBOW_ALERT_WEBHOOK_URL:-}
+      XBOW_ALERT_WEBHOOK_STYLE: ${XBOW_ALERT_WEBHOOK_STYLE:-generic}
+      XBOW_ALERT_WEBHOOK_TIMEOUT_SECONDS: ${XBOW_ALERT_WEBHOOK_TIMEOUT_SECONDS:-5}
+      XBOW_ALERT_WEBHOOK_HMAC_KEY: ${XBOW_ALERT_WEBHOOK_HMAC_KEY:-}
+      XBOW_ALERT_DELIVERY_INTERVAL_SECONDS: ${XBOW_ALERT_DELIVERY_INTERVAL_SECONDS:-0}
+      XBOW_ALERT_DELIVERY_COOLDOWN_SECONDS: ${XBOW_ALERT_DELIVERY_COOLDOWN_SECONDS:-900}
+      XBOW_WATCHDOG_MAX_QUEUE_AGE_SECONDS: ${XBOW_WATCHDOG_MAX_QUEUE_AGE_SECONDS:-600}
+      XBOW_WATCHDOG_MAX_RUNNING_LEASE_AGE_SECONDS: ${XBOW_WATCHDOG_MAX_RUNNING_LEASE_AGE_SECONDS:-21600}
+      XBOW_WATCHDOG_MAX_FAILED_JOBS: ${XBOW_WATCHDOG_MAX_FAILED_JOBS:-5}
       XBOW_SCAN_ENGINES: ${XBOW_SCAN_ENGINES:-nuclei}
+      XBOW_PLANNER_LOCK_SECONDS: ${XBOW_PLANNER_LOCK_SECONDS:-30}
       XBOW_PLANNER_MAX_OBSERVATIONS: ${XBOW_PLANNER_MAX_OBSERVATIONS:-5000}
       XBOW_PLANNER_MAX_ENDPOINTS: ${XBOW_PLANNER_MAX_ENDPOINTS:-1500}
       XBOW_PLANNER_MAX_FINDINGS: ${XBOW_PLANNER_MAX_FINDINGS:-250}
@@ -31342,6 +32141,8 @@ services:
       XBOW_STRIX_RUNNER_ADMISSION_HMAC_KEY: ${XBOW_STRIX_RUNNER_ADMISSION_HMAC_KEY:-}
     expose:
       - "8092"
+    volumes:
+      - strix-runner-replay:/var/lib/strix-runner
     read_only: true
     tmpfs:
       - /tmp:size=64m,noexec,nosuid,nodev
@@ -31395,10 +32196,34 @@ services:
       XBOW_MAX_AUTONOMOUS_RPS: ${XBOW_MAX_AUTONOMOUS_RPS:-2.0}
       WORKER_TIMEOUT_SECONDS: ${WORKER_TIMEOUT_SECONDS:-7200}
       XBOW_JOB_LEASE_SECONDS: ${XBOW_JOB_LEASE_SECONDS:-21600}
+      XBOW_AUDIT_HMAC_KEY: ${XBOW_AUDIT_HMAC_KEY:-}
+      XBOW_MAX_ARTIFACT_BYTES: ${XBOW_MAX_ARTIFACT_BYTES:-10485760}
+      XBOW_MAX_CAMPAIGN_DOCUMENT_BYTES: ${XBOW_MAX_CAMPAIGN_DOCUMENT_BYTES:-2097152}
+      XBOW_MAX_OBSERVATION_BYTES: ${XBOW_MAX_OBSERVATION_BYTES:-65536}
+      XBOW_MAX_STRIX_JSON_BYTES: ${XBOW_MAX_STRIX_JSON_BYTES:-5242880}
+      XBOW_MAX_STRIX_RUN_JSON_BYTES: ${XBOW_MAX_STRIX_RUN_JSON_BYTES:-262144}
+      XBOW_MAX_NUCLEI_JSONL_BYTES: ${XBOW_MAX_NUCLEI_JSONL_BYTES:-10485760}
       XBOW_DB_PATH: /data/xbow.sqlite3
       XBOW_ARTIFACT_ROOT: /data/artifacts
       XBOW_STRIX_RUN_ROOT: /data/strix_runs
       XBOW_NUCLEI_RUN_ROOT: /data/nuclei_runs
+      XBOW_WORKER_HEARTBEAT_ROOT: ${XBOW_WORKER_HEARTBEAT_ROOT:-/data/worker-heartbeats}
+      XBOW_WORKER_HEARTBEAT_MAX_AGE_SECONDS: ${XBOW_WORKER_HEARTBEAT_MAX_AGE_SECONDS:-30}
+      XBOW_WORKER_POLL_SECONDS: ${XBOW_WORKER_POLL_SECONDS:-1}
+      XBOW_PLANNER_LOCK_SECONDS: ${XBOW_PLANNER_LOCK_SECONDS:-30}
+      XBOW_PLANNER_MAX_OBSERVATIONS: ${XBOW_PLANNER_MAX_OBSERVATIONS:-5000}
+      XBOW_PLANNER_MAX_ENDPOINTS: ${XBOW_PLANNER_MAX_ENDPOINTS:-1500}
+      XBOW_PLANNER_MAX_FINDINGS: ${XBOW_PLANNER_MAX_FINDINGS:-250}
+      XBOW_PLANNER_MAX_ACTIONS: ${XBOW_PLANNER_MAX_ACTIONS:-50}
+      XBOW_PLANNER_MAX_SCANS: ${XBOW_PLANNER_MAX_SCANS:-3}
+      XBOW_PLANNER_MAX_VALIDATIONS: ${XBOW_PLANNER_MAX_VALIDATIONS:-25}
+      XBOW_PLANNER_MAX_VALIDATION_BATCH: ${XBOW_PLANNER_MAX_VALIDATION_BATCH:-10}
+      XBOW_PLANNER_MAX_REPORTS: ${XBOW_PLANNER_MAX_REPORTS:-5}
+      XBOW_PLANNER_MAX_INFLIGHT_JOBS: ${XBOW_PLANNER_MAX_INFLIGHT_JOBS:-12}
+      XBOW_PLANNER_MAX_FAILED_JOBS: ${XBOW_PLANNER_MAX_FAILED_JOBS:-5}
+      XBOW_CAMPAIGN_MAX_RUNTIME_SECONDS: ${XBOW_CAMPAIGN_MAX_RUNTIME_SECONDS:-21600}
+      XBOW_TARGET_MEMORY_MAX_CAMPAIGNS: ${XBOW_TARGET_MEMORY_MAX_CAMPAIGNS:-50}
+      XBOW_TARGET_MEMORY_MAX_NODES: ${XBOW_TARGET_MEMORY_MAX_NODES:-5000}
       STRIX_LLM: ${STRIX_LLM:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
       PERPLEXITY_API_KEY: ${PERPLEXITY_API_KEY:-}
@@ -31448,6 +32273,7 @@ services:
     environment:
       XBOW_STRIX_BROKER_HMAC_KEY: ${XBOW_STRIX_BROKER_HMAC_KEY:-}
       XBOW_STRIX_RUNNER_ADMISSION_HMAC_KEY: ${XBOW_STRIX_RUNNER_ADMISSION_HMAC_KEY:-}
+      XBOW_STRIX_RUNNER_RPC_HMAC_KEY: ${XBOW_STRIX_RUNNER_RPC_HMAC_KEY:-}
       XBOW_STRIX_BROKER_ENABLE_READONLY_EGRESS: ${XBOW_STRIX_BROKER_ENABLE_READONLY_EGRESS:-false}
       XBOW_STRIX_EGRESS_URL: http://strix-egress:8091/v1/fetch
       XBOW_STRIX_BROKER_EGRESS_TIMEOUT_SECONDS: ${XBOW_STRIX_BROKER_EGRESS_TIMEOUT_SECONDS:-15}
@@ -31542,6 +32368,8 @@ services:
       XBOW_ENABLE_PENTAGI: ${XBOW_ENABLE_PENTAGI:-false}
       XBOW_ENABLE_PENTAGI_WORKER: ${XBOW_ENABLE_PENTAGI_WORKER:-false}
       XBOW_ENABLE_PENTAGI_TRANSPORT: ${XBOW_ENABLE_PENTAGI_TRANSPORT:-false}
+      XBOW_PENTAGI_BASE_URL: ${XBOW_PENTAGI_BASE_URL:-}
+      XBOW_PENTAGI_MODEL_PROVIDER: ${XBOW_PENTAGI_MODEL_PROVIDER:-}
       XBOW_PENTAGI_API_TOKEN: ${XBOW_PENTAGI_API_TOKEN:-}
       XBOW_PENTAGI_TIMEOUT_SECONDS: ${XBOW_PENTAGI_TIMEOUT_SECONDS:-10}
       XBOW_PENTAGI_MAX_RESPONSE_BYTES: ${XBOW_PENTAGI_MAX_RESPONSE_BYTES:-1048576}
@@ -31580,6 +32408,8 @@ services:
     environment:
       XBOW_ENABLE_PENTAGI: ${XBOW_ENABLE_PENTAGI:-false}
       XBOW_ENABLE_PENTAGI_STATUS_WORKER: ${XBOW_ENABLE_PENTAGI_STATUS_WORKER:-false}
+      XBOW_PENTAGI_BASE_URL: ${XBOW_PENTAGI_BASE_URL:-}
+      XBOW_PENTAGI_MODEL_PROVIDER: ${XBOW_PENTAGI_MODEL_PROVIDER:-}
       XBOW_PENTAGI_API_TOKEN: ${XBOW_PENTAGI_API_TOKEN:-}
       XBOW_PENTAGI_TIMEOUT_SECONDS: ${XBOW_PENTAGI_TIMEOUT_SECONDS:-10}
       XBOW_PENTAGI_MAX_RESPONSE_BYTES: ${XBOW_PENTAGI_MAX_RESPONSE_BYTES:-1048576}
@@ -31625,6 +32455,7 @@ services:
       XBOW_HACKERONE_API_TOKEN: ${XBOW_HACKERONE_API_TOKEN:-}
       XBOW_HACKERONE_TIMEOUT_SECONDS: ${XBOW_HACKERONE_TIMEOUT_SECONDS:-10}
       XBOW_HACKERONE_MAX_RESPONSE_BYTES: ${XBOW_HACKERONE_MAX_RESPONSE_BYTES:-2097152}
+      XBOW_AUDIT_HMAC_KEY: ${XBOW_AUDIT_HMAC_KEY:-}
       XBOW_DB_PATH: /data/xbow.sqlite3
       XBOW_ARTIFACT_ROOT: /data/artifacts
       XBOW_VAULT_ENABLED: ${XBOW_VAULT_ENABLED:-false}
@@ -31669,6 +32500,7 @@ services:
 
 volumes:
   xbow-data:
+  strix-runner-replay:
 
 networks:
   control:
@@ -31818,7 +32650,7 @@ When `XBOW_VAULT_ENABLED=true`, store the same values as vault entries `hackeron
 
 Safe launch workflow:
 
-1. authenticate to the xbow-perso control plane with `XBOW_API_TOKEN` (and TOTP when enabled);
+1. authenticate to the xbow-perso control plane with `XBOW_API_TOKEN`;
 2. select and load a HackerOne program in the Control Center, or keep using the manual StructuredScope importer;
 3. review the loaded policy and scope; the UI never infers permission to automate scanning from free-form policy text;
 4. explicitly confirm Safe Harbor/authorization, automated scanning permission, the exact program request-rate ceiling and any account/restriction requirements;
@@ -32116,13 +32948,41 @@ PYTHONPATH=backend python -m app.dr_cli verify \
 
 The manifest stores only filenames, sizes, and SHA-256 hashes; it never embeds backup contents or decrypted secrets. When `XBOW_AUDIT_HMAC_KEY` (or the `audit_hmac_key` vault entry) is available, the manifest is also authenticated with HMAC-SHA256 so manifest rewriting is detectable.
 
+## Operational alert delivery
+
+`GET /api/alerts` evaluates the aggregate thresholds (`XBOW_ALERT_*`) against the same read-only snapshot as `/api/metrics`. `POST /api/alerts/deliver` sends the redacted aggregate alerts to the server-configured `XBOW_ALERT_WEBHOOK_URL` (HTTPS only, no redirects, bounded timeout, optional `X-Xbow-Signature-SHA256` HMAC over the exact request body).
+
+`XBOW_ALERT_WEBHOOK_STYLE` adapts the body to the receiving webhook: `generic` (default, redacted JSON payload), `slack` (`{"text": ...}`), `discord` (`{"content": ..., "allowed_mentions": {"parse": []}}`) or `ntfy` (plain-text body with `Title`, `Priority` and `Tags` headers). Message text contains only alert codes, severities, values and thresholds — never targets, payloads or secrets. Delivery can be triggered explicitly (`POST /api/alerts/deliver`) or periodically by the general worker when `XBOW_ALERT_DELIVERY_INTERVAL_SECONDS` is non-zero (30–3600 s, default `0` = disabled). An identical active alert set is suppressed for `XBOW_ALERT_DELIVERY_COOLDOWN_SECONDS` (60–86400 s, default `900`); a changed alert set or an elapsed cooldown delivers again. Delivery state is in-memory only: a worker restart can resend once, and delivery failures never stop campaign execution.
+
+## Prometheus metrics
+
+`GET /api/metrics/prometheus` exposes the same aggregate, read-only operational snapshot as `GET /api/metrics` in the Prometheus text exposition format (`text/plain; version=0.0.4`).
+
+The route lives under `/api/` and therefore requires the regular control-plane bearer token, for example with a `credentials_file` in the scrape configuration. Only aggregate counters, ages and health flags are exported: campaigns by state, jobs by status, queue ages, pending outbox intents, invalid or legacy audit chains, bounded queue-recovery issues and worker-watchdog issues. Target names, job identifiers, payloads, outbox identities and secrets are never included.
+
+```yaml
+scrape_configs:
+  - job_name: xbow-perso
+    scheme: http
+    metrics_path: /api/metrics/prometheus
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/xbow_api_token
+    static_configs:
+      - targets: ["xbow-host:8080"]
+```
+
+Every scrape recomputes the aggregate snapshot over stored campaigns, including audit-chain verification, exactly like `GET /api/metrics`; keep the scrape interval compatible with the stored campaign volume or cache/aggregate externally. Alert thresholds (`XBOW_ALERT_*`, `XBOW_WATCHDOG_*`) remain enforced through `/api/alerts`; the Prometheus series expose the underlying measurements for PromQL alert rules.
+
+Ready-to-adapt monitoring assets are provided in `docs/observability/`: `prometheus-alerts.yml` (PromQL rules aligned with the default `XBOW_ALERT_*` thresholds) and `grafana-dashboard.json` (operational dashboard for the exported `xbow_*` series). Both use aggregate series only; review the rule thresholds whenever `XBOW_ALERT_*` values are customized.
+
 ## Safety model
 
 A campaign must include written authorization metadata, allowed targets and prohibited actions. Requests outside the declared scope are rejected by the API before reaching a worker. This is an engineering control, not a substitute for the rules of the bug bounty program.
 
 ## Roadmap
 
-Implemented foundations include PostgreSQL storage, Redis-backed queues, encrypted secret vault, recon graph/target memory, evidence artifacts, audit receipts, TLS deployment hardening, HackerOne program import, and TOTP-backed control-plane authentication.
+Implemented foundations include PostgreSQL storage, Redis-backed queues, encrypted secret vault, recon graph/target memory, evidence artifacts, audit receipts, TLS deployment hardening, HackerOne program import, and bearer-token control-plane authentication.
 
 Remaining major work:
 
@@ -32132,7 +32992,7 @@ Remaining major work:
 - Playwright browser worker hardening and authenticated-flow UX
 - stronger CVSS/CWE normalization and report metadata assistance
 - WebAuthn/passkeys and multi-user roles
-- Prometheus/Grafana observability and alert routing
+- Grafana dashboards and multi-channel alert routing (Prometheus exposition is available at `/api/metrics/prometheus`)
 - signed/pinned production image release workflow
 
 

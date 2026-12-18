@@ -61,16 +61,29 @@
       "in_degree": 5,
       "out_degree": 1
     },
+    "backend/app/alert_automation.py": {
+      "dependencies": [
+        "backend/app/alert_delivery.py",
+        "backend/app/metrics.py",
+        "backend/app/operational_alerts.py"
+      ],
+      "dependents": [
+        "backend/app/worker_service.py"
+      ],
+      "in_degree": 1,
+      "out_degree": 3
+    },
     "backend/app/alert_delivery.py": {
       "dependencies": [
         "backend/app/secret_vault.py",
         "backend/tests/test_alert_delivery.py"
       ],
       "dependents": [
+        "backend/app/alert_automation.py",
         "backend/app/operational_alerts.py",
         "backend/tests/test_alert_delivery.py"
       ],
-      "in_degree": 2,
+      "in_degree": 3,
       "out_degree": 2
     },
     "backend/app/api_outbox.py": {
@@ -1724,9 +1737,12 @@
         "backend/app/main.py",
         "backend/app/queue_recovery.py",
         "backend/app/worker_watchdog.py",
-        "backend/tests/test_hackerone_prelaunch.py"
+        "backend/tests/test_alert_delivery.py",
+        "backend/tests/test_hackerone_prelaunch.py",
+        "backend/tests/test_queue_recovery.py"
       ],
       "dependents": [
+        "backend/app/alert_automation.py",
         "backend/app/control_plane_health.py",
         "backend/app/main.py",
         "backend/app/operational_alerts.py",
@@ -1735,8 +1751,8 @@
         "backend/tests/test_queue_age_metrics.py",
         "backend/tests/test_watchdog_observability.py"
       ],
-      "in_degree": 7,
-      "out_degree": 7
+      "in_degree": 8,
+      "out_degree": 9
     },
     "backend/app/no_finding_recovery.py": {
       "dependencies": [
@@ -2057,12 +2073,13 @@
         "backend/app/metrics.py"
       ],
       "dependents": [
+        "backend/app/alert_automation.py",
         "backend/app/control_plane_health.py",
         "backend/app/main.py",
         "backend/tests/test_operational_alerts.py",
         "backend/tests/test_queue_age_metrics.py"
       ],
-      "in_degree": 4,
+      "in_degree": 5,
       "out_degree": 3
     },
     "backend/app/operational_slo.py": {
@@ -3202,6 +3219,19 @@
       "in_degree": 3,
       "out_degree": 2
     },
+    "backend/app/strix_broker_inert_transfer.py": {
+      "dependencies": [
+        "backend/app/strix_execution_contract.py",
+        "backend/app/strix_manifest_admission.py",
+        "backend/app/strix_runner_manifest_ticket.py",
+        "backend/app/strix_runner_rpc.py",
+        "backend/tests/test_alert_delivery.py",
+        "backend/tests/test_hackerone_prelaunch.py"
+      ],
+      "dependents": [],
+      "in_degree": 0,
+      "out_degree": 6
+    },
     "backend/app/strix_broker_models.py": {
       "dependencies": [
         "backend/app/strix_execution_contract.py"
@@ -3267,6 +3297,7 @@
         "backend/app/runtime_capabilities.py",
         "backend/app/scanner_worker.py",
         "backend/app/strix_broker.py",
+        "backend/app/strix_broker_inert_transfer.py",
         "backend/app/strix_broker_models.py",
         "backend/app/strix_command_admission.py",
         "backend/app/strix_egress_transport.py",
@@ -3277,7 +3308,7 @@
         "backend/tests/test_strix_egress_transport.py",
         "backend/tests/test_strix_execution_contract.py"
       ],
-      "in_degree": 12,
+      "in_degree": 13,
       "out_degree": 4
     },
     "backend/app/strix_manifest_admission.py": {
@@ -3287,10 +3318,11 @@
       ],
       "dependents": [
         "backend/app/runtime_capabilities.py",
+        "backend/app/strix_broker_inert_transfer.py",
         "backend/app/strix_remote_session.py",
         "backend/tests/test_strix_manifest_admission.py"
       ],
-      "in_degree": 3,
+      "in_degree": 4,
       "out_degree": 2
     },
     "backend/app/strix_parser.py": {
@@ -3456,12 +3488,13 @@
       "dependents": [
         "backend/app/runtime_capabilities.py",
         "backend/app/strix_broker.py",
+        "backend/app/strix_broker_inert_transfer.py",
         "backend/app/strix_runner_rpc.py",
         "backend/tests/test_strix_broker.py",
         "backend/tests/test_strix_runner_manifest_ticket.py",
         "backend/tests/test_strix_runner_rpc.py"
       ],
-      "in_degree": 6,
+      "in_degree": 7,
       "out_degree": 0
     },
     "backend/app/strix_runner_rpc.py": {
@@ -3469,14 +3502,16 @@
         "backend/app/strix_runner_attestation.py",
         "backend/app/strix_runner_exec_ticket.py",
         "backend/app/strix_runner_manifest_ticket.py",
+        "backend/tests/test_alert_delivery.py",
         "backend/tests/test_hackerone_prelaunch.py"
       ],
       "dependents": [
         "backend/app/runtime_capabilities.py",
+        "backend/app/strix_broker_inert_transfer.py",
         "backend/tests/test_strix_runner_rpc.py"
       ],
-      "in_degree": 2,
-      "out_degree": 4
+      "in_degree": 3,
+      "out_degree": 5
     },
     "backend/app/submission_api.py": {
       "dependencies": [
@@ -3730,6 +3765,7 @@
     },
     "backend/app/worker_service.py": {
       "dependencies": [
+        "backend/app/alert_automation.py",
         "backend/app/browser.py",
         "backend/app/campaign_audit.py",
         "backend/app/evidence_quality.py",
@@ -3769,7 +3805,7 @@
         "backend/tests/test_worker_state.py"
       ],
       "in_degree": 8,
-      "out_degree": 27
+      "out_degree": 28
     },
     "backend/app/worker_watchdog.py": {
       "dependencies": [],
@@ -3840,6 +3876,7 @@
         "backend/app/high_value_intelligence.py",
         "backend/app/knowledge_memory.py",
         "backend/app/main.py",
+        "backend/app/metrics.py",
         "backend/app/openapi_testgen.py",
         "backend/app/passive_response_intelligence.py",
         "backend/app/pentagi_flow_status.py",
@@ -3847,7 +3884,9 @@
         "backend/app/pentagi_worker_service.py",
         "backend/app/recon_worker.py",
         "backend/app/strix_broker_client.py",
+        "backend/app/strix_broker_inert_transfer.py",
         "backend/app/strix_egress_transport.py",
+        "backend/app/strix_runner_rpc.py",
         "backend/app/validator.py",
         "backend/tests/test_auth.py",
         "backend/tests/test_finding_review_metadata.py",
@@ -3878,7 +3917,7 @@
         "frontend/hackerone.js",
         "frontend/simple.js"
       ],
-      "in_degree": 50,
+      "in_degree": 53,
       "out_degree": 2
     },
     "backend/tests/test_api_idempotency.py": {
@@ -4769,6 +4808,7 @@
         "backend/app/simple_portfolio.py",
         "backend/app/storage_core.py",
         "backend/app/strix_backend_hook.py",
+        "backend/app/strix_broker_inert_transfer.py",
         "backend/app/strix_manifest_admission.py",
         "backend/app/strix_remote_session.py",
         "backend/app/strix_runner_rpc.py",
@@ -4798,7 +4838,7 @@
         "frontend/app.js",
         "frontend/hackerone.js"
       ],
-      "in_degree": 53,
+      "in_degree": 54,
       "out_degree": 2
     },
     "backend/tests/test_hackerone_remote_binding.py": {
@@ -5823,6 +5863,7 @@
       "dependents": [
         "backend/app/api_rate_limit.py",
         "backend/app/browser.py",
+        "backend/app/metrics.py",
         "backend/app/production_migration.py",
         "backend/app/queue_backend.py",
         "backend/app/queue_recovery.py",
@@ -5852,7 +5893,7 @@
         "backend/tests/test_strix_runner_attestation.py",
         "backend/tests/test_strix_runner_rpc.py"
       ],
-      "in_degree": 30,
+      "in_degree": 31,
       "out_degree": 3
     },
     "backend/tests/test_readiness.py": {

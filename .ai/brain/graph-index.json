@@ -834,6 +834,7 @@
         "backend/app/simple_portfolio.py",
         "backend/app/storage_core.py",
         "backend/app/strix_backend_hook.py",
+        "backend/app/strix_broker_inert_transfer.py",
         "backend/app/strix_manifest_admission.py",
         "backend/app/strix_remote_session.py",
         "backend/app/strix_runner_rpc.py",
@@ -863,9 +864,73 @@
         "frontend/app.js",
         "frontend/hackerone.js"
       ],
-      "in_degree": 53,
+      "in_degree": 54,
       "out_degree": 2,
       "path": "backend/tests/test_hackerone_prelaunch.py"
+    },
+    {
+      "dependencies": [
+        "backend/app/alert_delivery.py",
+        "frontend/app.js"
+      ],
+      "dependents": [
+        "backend/app/alert_delivery.py",
+        "backend/app/api_rate_limit.py",
+        "backend/app/browser.py",
+        "backend/app/github_learning_sync.py",
+        "backend/app/hackerone_api.py",
+        "backend/app/hackerone_client.py",
+        "backend/app/hackerone_feasibility.py",
+        "backend/app/hackerone_intelligence.py",
+        "backend/app/hackerone_needs_info.py",
+        "backend/app/hackerone_report_tracking.py",
+        "backend/app/high_value_intelligence.py",
+        "backend/app/knowledge_memory.py",
+        "backend/app/main.py",
+        "backend/app/metrics.py",
+        "backend/app/openapi_testgen.py",
+        "backend/app/passive_response_intelligence.py",
+        "backend/app/pentagi_flow_status.py",
+        "backend/app/pentagi_transport.py",
+        "backend/app/pentagi_worker_service.py",
+        "backend/app/recon_worker.py",
+        "backend/app/strix_broker_client.py",
+        "backend/app/strix_broker_inert_transfer.py",
+        "backend/app/strix_egress_transport.py",
+        "backend/app/strix_runner_rpc.py",
+        "backend/app/validator.py",
+        "backend/tests/test_auth.py",
+        "backend/tests/test_finding_review_metadata.py",
+        "backend/tests/test_hackerone_batch_api.py",
+        "backend/tests/test_hackerone_client.py",
+        "backend/tests/test_hackerone_control_center_api.py",
+        "backend/tests/test_hackerone_feasibility.py",
+        "backend/tests/test_hackerone_launch_api.py",
+        "backend/tests/test_hackerone_needs_info.py",
+        "backend/tests/test_hackerone_remote_binding.py",
+        "backend/tests/test_hackerone_report_sync_worker.py",
+        "backend/tests/test_hackerone_review_profiles.py",
+        "backend/tests/test_hackerone_reviewed_batch_api.py",
+        "backend/tests/test_hackerone_scope_preview_api.py",
+        "backend/tests/test_incident_http_api.py",
+        "backend/tests/test_observer_health_http.py",
+        "backend/tests/test_pentagi_flow_status.py",
+        "backend/tests/test_pentagi_transport.py",
+        "backend/tests/test_recon_swarm.py",
+        "backend/tests/test_recon_worker.py",
+        "backend/tests/test_report_approval_api.py",
+        "backend/tests/test_scanner_observation_chain.py",
+        "backend/tests/test_strix_broker_client.py",
+        "backend/tests/test_strix_egress_transport.py",
+        "backend/tests/test_technology_fingerprint_intelligence.py",
+        "backend/tests/test_validator.py",
+        "frontend/app.js",
+        "frontend/hackerone.js",
+        "frontend/simple.js"
+      ],
+      "in_degree": 53,
+      "out_degree": 2,
+      "path": "backend/tests/test_alert_delivery.py"
     },
     {
       "dependencies": [
@@ -928,67 +993,6 @@
       "in_degree": 12,
       "out_degree": 41,
       "path": "backend/app/orchestrator.py"
-    },
-    {
-      "dependencies": [
-        "backend/app/alert_delivery.py",
-        "frontend/app.js"
-      ],
-      "dependents": [
-        "backend/app/alert_delivery.py",
-        "backend/app/api_rate_limit.py",
-        "backend/app/browser.py",
-        "backend/app/github_learning_sync.py",
-        "backend/app/hackerone_api.py",
-        "backend/app/hackerone_client.py",
-        "backend/app/hackerone_feasibility.py",
-        "backend/app/hackerone_intelligence.py",
-        "backend/app/hackerone_needs_info.py",
-        "backend/app/hackerone_report_tracking.py",
-        "backend/app/high_value_intelligence.py",
-        "backend/app/knowledge_memory.py",
-        "backend/app/main.py",
-        "backend/app/openapi_testgen.py",
-        "backend/app/passive_response_intelligence.py",
-        "backend/app/pentagi_flow_status.py",
-        "backend/app/pentagi_transport.py",
-        "backend/app/pentagi_worker_service.py",
-        "backend/app/recon_worker.py",
-        "backend/app/strix_broker_client.py",
-        "backend/app/strix_egress_transport.py",
-        "backend/app/validator.py",
-        "backend/tests/test_auth.py",
-        "backend/tests/test_finding_review_metadata.py",
-        "backend/tests/test_hackerone_batch_api.py",
-        "backend/tests/test_hackerone_client.py",
-        "backend/tests/test_hackerone_control_center_api.py",
-        "backend/tests/test_hackerone_feasibility.py",
-        "backend/tests/test_hackerone_launch_api.py",
-        "backend/tests/test_hackerone_needs_info.py",
-        "backend/tests/test_hackerone_remote_binding.py",
-        "backend/tests/test_hackerone_report_sync_worker.py",
-        "backend/tests/test_hackerone_review_profiles.py",
-        "backend/tests/test_hackerone_reviewed_batch_api.py",
-        "backend/tests/test_hackerone_scope_preview_api.py",
-        "backend/tests/test_incident_http_api.py",
-        "backend/tests/test_observer_health_http.py",
-        "backend/tests/test_pentagi_flow_status.py",
-        "backend/tests/test_pentagi_transport.py",
-        "backend/tests/test_recon_swarm.py",
-        "backend/tests/test_recon_worker.py",
-        "backend/tests/test_report_approval_api.py",
-        "backend/tests/test_scanner_observation_chain.py",
-        "backend/tests/test_strix_broker_client.py",
-        "backend/tests/test_strix_egress_transport.py",
-        "backend/tests/test_technology_fingerprint_intelligence.py",
-        "backend/tests/test_validator.py",
-        "frontend/app.js",
-        "frontend/hackerone.js",
-        "frontend/simple.js"
-      ],
-      "in_degree": 50,
-      "out_degree": 2,
-      "path": "backend/tests/test_alert_delivery.py"
     },
     {
       "dependencies": [
@@ -1096,6 +1100,7 @@
     },
     {
       "dependencies": [
+        "backend/app/alert_automation.py",
         "backend/app/browser.py",
         "backend/app/campaign_audit.py",
         "backend/app/evidence_quality.py",
@@ -1135,7 +1140,7 @@
         "backend/tests/test_worker_state.py"
       ],
       "in_degree": 8,
-      "out_degree": 27,
+      "out_degree": 28,
       "path": "backend/app/worker_service.py"
     },
     {
@@ -1147,6 +1152,7 @@
       "dependents": [
         "backend/app/api_rate_limit.py",
         "backend/app/browser.py",
+        "backend/app/metrics.py",
         "backend/app/production_migration.py",
         "backend/app/queue_backend.py",
         "backend/app/queue_recovery.py",
@@ -1176,7 +1182,7 @@
         "backend/tests/test_strix_runner_attestation.py",
         "backend/tests/test_strix_runner_rpc.py"
       ],
-      "in_degree": 30,
+      "in_degree": 31,
       "out_degree": 3,
       "path": "backend/tests/test_queue_recovery.py"
     },
@@ -1466,6 +1472,58 @@
     },
     {
       "dependencies": [
+        "backend/app/job_provenance.py",
+        "backend/app/main.py",
+        "backend/app/scope_policy.py",
+        "backend/app/secret_vault.py"
+      ],
+      "dependents": [
+        "backend/app/runtime_capabilities.py",
+        "backend/app/scanner_worker.py",
+        "backend/app/strix_broker.py",
+        "backend/app/strix_broker_inert_transfer.py",
+        "backend/app/strix_broker_models.py",
+        "backend/app/strix_command_admission.py",
+        "backend/app/strix_egress_transport.py",
+        "backend/tests/test_strix_broker.py",
+        "backend/tests/test_strix_broker_client.py",
+        "backend/tests/test_strix_command_admission.py",
+        "backend/tests/test_strix_egress.py",
+        "backend/tests/test_strix_egress_transport.py",
+        "backend/tests/test_strix_execution_contract.py"
+      ],
+      "in_degree": 13,
+      "out_degree": 4,
+      "path": "backend/app/strix_execution_contract.py"
+    },
+    {
+      "dependencies": [
+        "backend/app/api_outbox.py",
+        "backend/app/campaign_audit.py",
+        "backend/app/jobqueue.py",
+        "backend/app/main.py",
+        "backend/app/queue_recovery.py",
+        "backend/app/worker_watchdog.py",
+        "backend/tests/test_alert_delivery.py",
+        "backend/tests/test_hackerone_prelaunch.py",
+        "backend/tests/test_queue_recovery.py"
+      ],
+      "dependents": [
+        "backend/app/alert_automation.py",
+        "backend/app/control_plane_health.py",
+        "backend/app/main.py",
+        "backend/app/operational_alerts.py",
+        "backend/app/readiness.py",
+        "backend/tests/test_metrics.py",
+        "backend/tests/test_queue_age_metrics.py",
+        "backend/tests/test_watchdog_observability.py"
+      ],
+      "in_degree": 8,
+      "out_degree": 9,
+      "path": "backend/app/metrics.py"
+    },
+    {
+      "dependencies": [
         "backend/app/main.py"
       ],
       "dependents": [
@@ -1513,31 +1571,6 @@
       "in_degree": 13,
       "out_degree": 3,
       "path": "backend/app/job_provenance.py"
-    },
-    {
-      "dependencies": [
-        "backend/app/job_provenance.py",
-        "backend/app/main.py",
-        "backend/app/scope_policy.py",
-        "backend/app/secret_vault.py"
-      ],
-      "dependents": [
-        "backend/app/runtime_capabilities.py",
-        "backend/app/scanner_worker.py",
-        "backend/app/strix_broker.py",
-        "backend/app/strix_broker_models.py",
-        "backend/app/strix_command_admission.py",
-        "backend/app/strix_egress_transport.py",
-        "backend/tests/test_strix_broker.py",
-        "backend/tests/test_strix_broker_client.py",
-        "backend/tests/test_strix_command_admission.py",
-        "backend/tests/test_strix_egress.py",
-        "backend/tests/test_strix_egress_transport.py",
-        "backend/tests/test_strix_execution_contract.py"
-      ],
-      "in_degree": 12,
-      "out_degree": 4,
-      "path": "backend/app/strix_execution_contract.py"
     },
     {
       "dependencies": [
@@ -1679,29 +1712,6 @@
       "in_degree": 10,
       "out_degree": 4,
       "path": "backend/app/evidence_chain.py"
-    },
-    {
-      "dependencies": [
-        "backend/app/api_outbox.py",
-        "backend/app/campaign_audit.py",
-        "backend/app/jobqueue.py",
-        "backend/app/main.py",
-        "backend/app/queue_recovery.py",
-        "backend/app/worker_watchdog.py",
-        "backend/tests/test_hackerone_prelaunch.py"
-      ],
-      "dependents": [
-        "backend/app/control_plane_health.py",
-        "backend/app/main.py",
-        "backend/app/operational_alerts.py",
-        "backend/app/readiness.py",
-        "backend/tests/test_metrics.py",
-        "backend/tests/test_queue_age_metrics.py",
-        "backend/tests/test_watchdog_observability.py"
-      ],
-      "in_degree": 7,
-      "out_degree": 7,
-      "path": "backend/app/metrics.py"
     },
     {
       "dependencies": [
@@ -2385,8 +2395,8 @@
       "path": "backend/app/hackerone_feasibility.py"
     }
   ],
-  "edge_count": 2219,
+  "edge_count": 2235,
   "generated_by": "dbrckk/repo-brain-v7-graph",
-  "node_count": 484,
+  "node_count": 486,
   "schema_version": 1
 }

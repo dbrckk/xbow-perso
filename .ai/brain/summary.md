@@ -1,15 +1,15 @@
 # Repo Brain
 
 - Index mode: incremental
-- Files indexed: 489
-- Files reparsed this run: 5
-- Symbols: 5266
-- Internal import edges: 1532
-- Impacted files: 15
-- Selected tests: 7
+- Files indexed: 491
+- Files reparsed this run: 8
+- Symbols: 5307
+- Internal import edges: 1540
+- Impacted files: 25
+- Selected tests: 18
 
 ## Languages
-- python: 485 files
+- python: 487 files
 - javascript: 4 files
 
 ## Highest-density symbol files
@@ -19,6 +19,7 @@
 - backend/tests/test_coverage.py: 88 symbols
 - backend/tests/test_openapi_testgen.py: 71 symbols
 - backend/app/hackerone_api.py: 62 symbols
+- backend/app/strix_runner_rpc.py: 55 symbols
 - backend/tests/test_frontend_auth_proxy.py: 50 symbols
 - frontend/simple.js: 50 symbols
 - backend/tests/test_strix_runner_rpc.py: 46 symbols
@@ -26,7 +27,6 @@
 - backend/app/storage_core.py: 44 symbols
 - backend/tests/test_learning_memory.py: 42 symbols
 - backend/tests/test_technology_fingerprint_intelligence.py: 41 symbols
-- backend/app/strix_runner_rpc.py: 39 symbols
 - backend/tests/test_storage.py: 38 symbols
 - backend/tests/test_strix_egress_transport.py: 35 symbols
 - backend/app/recon_worker.py: 34 symbols
@@ -43,10 +43,10 @@
 ## ast-grep enrichment
 - ast-grep outline: available
 - AST index mode: incremental
-- AST files reparsed this run: 5
-- outline files retained: 487
-- top-level items retained: 7079
-- direct members retained: 1803
+- AST files reparsed this run: 8
+- outline files retained: 489
+- top-level items retained: 7163
+- direct members retained: 1838
 - symbol shards: 26
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard
 

@@ -43,6 +43,7 @@ app/
   adaptive_cycle.py
   affected_version_range.py
   agent_registry.py
+  alert_automation.py
   alert_delivery.py
   api_outbox.py
   api_rate_limit.py
@@ -207,6 +208,7 @@ app/
   storage.py
   strix_backend_hook.py
   strix_broker_client.py
+  strix_broker_inert_transfer.py
   strix_broker_models.py
   strix_broker.py
   strix_command_admission.py
@@ -847,6 +849,56 @@ def agent_by_name(name: str) -> AgentProfile
 matches = [agent for agent in AGENTS if agent.name == name]
 ```
 
+## File: app/alert_automation.py
+```python
+_DEFAULT_INTERVAL_SECONDS = 0
+_DEFAULT_COOLDOWN_SECONDS = 900
+_MIN_ENABLED_INTERVAL_SECONDS = 30
+_MAX_INTERVAL_SECONDS = 3600
+_MIN_COOLDOWN_SECONDS = 60
+_MAX_COOLDOWN_SECONDS = 86400
+⋮----
+def _bounded_env(name: str, default: int, minimum: int, maximum: int) -> int
+⋮----
+raw = os.getenv(name, str(default)).strip()
+⋮----
+value = int(raw)
+⋮----
+def alert_delivery_interval_seconds() -> int
+⋮----
+value = _bounded_env(
+⋮----
+def alert_delivery_cooldown_seconds() -> int
+⋮----
+def _alert_fingerprint(alerts: dict[str, Any]) -> tuple[tuple[str, str, int, int], ...]
+⋮----
+items = alerts.get("alerts")
+⋮----
+entries: list[tuple[str, str, int, int]] = []
+⋮----
+value = int(item.get("value") or 0)
+threshold = int(item.get("threshold") or 0)
+⋮----
+"""Deliver aggregate alerts on a bounded cadence with in-memory cooldown."""
+current = time.monotonic() if now is None else float(now)
+interval = alert_delivery_interval_seconds()
+⋮----
+last_check = state.get("last_check")
+⋮----
+# Record the attempt before any heavy computation or outbound call so an
+# exception cannot cause a tight retry loop on the next worker cycle.
+⋮----
+metrics = build_operational_metrics(queue, store)
+alerts = build_operational_alerts(metrics)
+⋮----
+fingerprint = _alert_fingerprint(alerts)
+cooldown = alert_delivery_cooldown_seconds()
+last_delivery = state.get("last_delivery")
+⋮----
+result = deliver_alerts(alerts)
+delivered = bool(result.get("delivered"))
+```
+
 ## File: app/alert_delivery.py
 ```python
 class AlertDeliveryError(RuntimeError)
@@ -881,12 +933,38 @@ secret = get_secret("alert_webhook_hmac_key")
 ⋮----
 secret = inline
 ⋮----
+_ALERT_STYLES = ("generic", "slack", "discord", "ntfy")
+_DISCORD_CONTENT_LIMIT = 2000
+⋮----
+def _webhook_style() -> str
+⋮----
+raw = os.getenv("XBOW_ALERT_WEBHOOK_STYLE", "generic").strip().lower()
+style = raw or "generic"
+⋮----
+def _alert_message(payload: dict) -> str
+⋮----
+alerts = payload.get("alerts") or []
+lines = [f"xbow-perso: {len(alerts)} active alert(s)"]
+⋮----
+def _delivery_body(payload: dict, style: str) -> tuple[bytes, dict[str, str]]
+⋮----
+body = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+⋮----
+message = _alert_message(payload)
+⋮----
+body = json.dumps({"text": message}, sort_keys=True, separators=(",", ":"))
+⋮----
+body = json.dumps(
+⋮----
+critical = any(
+⋮----
 def deliver_alerts(alerts: dict) -> dict
 ⋮----
 payload = _redacted_payload(alerts)
 ⋮----
 url = _webhook_url()
-body = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+style = _webhook_style()
+⋮----
 headers = {
 signature = _signature(body)
 ⋮----
@@ -7861,8 +7939,45 @@ watchdog = build_worker_watchdog(metrics)
 ⋮----
 watchdog = {
 ⋮----
+_PROMETHEUS_METRICS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
+_PROMETHEUS_LABEL_VALUE_LIMIT = 128
+⋮----
+def _prometheus_label_value(value: Any) -> str
+⋮----
+"""Escape and bound a label value for Prometheus text exposition."""
+text = str(value).replace("\r", " ").replace("\n", " ")
+⋮----
+text = text[:_PROMETHEUS_LABEL_VALUE_LIMIT]
+⋮----
+def _prometheus_number(value: Any) -> str | None
+⋮----
+number = _prometheus_number(value)
+⋮----
+rendered_labels = ",".join(
+⋮----
+rendered = [sample for sample in samples if sample is not None]
+⋮----
+def render_operational_metrics_prometheus(metrics: dict[str, Any]) -> str
+⋮----
+"""Render the aggregate operational snapshot as Prometheus text exposition."""
+lines: list[str] = []
+⋮----
+storage = metrics.get("queue_storage")
+⋮----
+watchdog = metrics.get("worker_watchdog")
+⋮----
+status = str(watchdog.get("status") or "unknown")
+⋮----
+issue_severities: Counter[str] = Counter()
+raw_issues = watchdog.get("issues")
+⋮----
 @router.get("/api/metrics")
 def operational_metrics()
+⋮----
+@router.get("/api/metrics/prometheus")
+def operational_metrics_prometheus()
+⋮----
+metrics = build_operational_metrics(queue(), storage())
 ```
 
 ## File: app/no_finding_recovery.py
@@ -13185,6 +13300,135 @@ status = int(exc.code)
 decoded = json.loads(raw.decode("utf-8"))
 ```
 
+## File: app/strix_broker_inert_transfer.py
+```python
+"""Broker-only verification of inert Strix manifest bytes over isolated RPC.
+
+This is not a scanner dispatcher. No public route exposes this orchestration.
+No materialization, host file access or target networking is performed.
+"""
+⋮----
+_RUNNER_BASE = "http://strix-runner:8092"
+_MAX_REPLY_BYTES = 8192
+_MAX_INLINE_FILE_BYTES = 1024 * 1024
+_MAX_TOTAL_BYTES = 4 * 1024 * 1024
+_SESSION_ID_RE = re.compile(r"^prepared-[0-9a-f]{32}$")
+_PLAN_KEYS = (
+_ALLOWED_PATHS = frozenset({
+⋮----
+class StrixInertTransferError(RuntimeError)
+⋮----
+"""A fail-closed, deliberately non-executing broker transfer error."""
+⋮----
+class StrixInertTransportUncertain(StrixInertTransferError)
+⋮----
+"""The runner may have processed an RPC before the reply was lost."""
+⋮----
+@dataclass(frozen=True)
+class InertManifestVerificationReceipt
+⋮----
+contract_hash: str
+manifest_digest: str
+verified_inline_files: int
+verified_inline_bytes: int
+session_released: bool = True
+manifest_materialized: bool = False
+active_execution_enabled: bool = False
+⋮----
+class _NoRedirect(urllib.request.HTTPRedirectHandler)
+⋮----
+def redirect_request(self, req, fp, code, msg, headers, newurl)
+⋮----
+def _keys() -> tuple[str, str, str]
+⋮----
+verification = os.environ.get("XBOW_STRIX_BROKER_HMAC_KEY", "")
+admission = os.environ.get("XBOW_STRIX_RUNNER_ADMISSION_HMAC_KEY", "")
+transport = os.environ.get("XBOW_STRIX_RUNNER_RPC_HMAC_KEY", "")
+⋮----
+length = len(transport.encode("utf-8"))
+⋮----
+body = json.dumps(
+⋮----
+timestamp = int(time.time())
+nonce = secrets.token_hex(16)
+signature = sign_runner_rpc_request(
+request = urllib.request.Request(
+opener = urllib.request.build_opener(
+⋮----
+data = response.read(_MAX_REPLY_BYTES + 1)
+code = response.status
+signatures = response.headers.get_all(
+⋮----
+result = json.loads(data.decode("utf-8"))
+⋮----
+def _canonical_plan(files: Mapping[str, bytes]) -> tuple[str, Any]
+⋮----
+total = 0
+entries: dict[str, Any] = {}
+⋮----
+manifest = SimpleNamespace(
+⋮----
+plan = build_strix_manifest_admission_plan(manifest)
+⋮----
+metadata = plan.to_dict()
+canonical = json.dumps(
+⋮----
+"""Verify signed session and requested path of metadata-only status."""
+snapshot = _post_runner(
+⋮----
+"""Verify all inline file bytes against a broker-signed plan and release.
+
+    No automatic retries: a lost response can mean the runner consumed a
+    one-shot ticket or chunk. Any ambiguity fails closed; a prepared session
+    is released best-effort or naturally expires after 900 seconds.
+    """
+⋮----
+request_id = "inert-" + secrets.token_hex(16)
+descriptor = {
+⋮----
+ticket = build_strix_runner_manifest_ticket(
+⋮----
+# Never re-send an ambiguous preparation ticket. A transport error may
+# have occurred after the runner atomically consumed it. The read-only
+# lookup uses the same request identity and cannot extend the session.
+⋮----
+prepared = _post_runner(
+⋮----
+session_id = prepared.get("session_id")
+⋮----
+base = {
+⋮----
+receipt = _post_runner(
+⋮----
+# A plan may have been received despite a missing RPC reply.
+# Never send the one-shot plan again: inspect signed state once.
+snapshot = _verification_snapshot(
+⋮----
+ordered_entries = [entry for entry in plan.entries if entry.kind == "file"]
+⋮----
+data = files[entry.path]
+offsets = range(0, len(data), RUNNER_RPC_MAX_FILE_CHUNK_BYTES)
+# A prefix digest makes lost-response reconciliation exact:
+# a later offset alone cannot prove which bytes were accepted.
+sent_prefix = hashlib.sha256()
+⋮----
+chunk = data[offset:offset + RUNNER_RPC_MAX_FILE_CHUNK_BYTES]
+final = offset + len(chunk) == len(data)
+⋮----
+response = _post_runner(
+⋮----
+# No mutation replays: one authenticated status query must
+# independently prove the exact submitted content prefix.
+response = _verification_snapshot(
+⋮----
+release_id = "release-" + secrets.token_hex(16)
+⋮----
+released = _post_runner(
+⋮----
+# Session absence (404) is not proof of explicit release.
+# Require a matching ephemeral release receipt, not a retry.
+```
+
 ## File: app/strix_broker_models.py
 ```python
 class BrokerContractDocument(BaseModel)
@@ -14603,6 +14847,9 @@ RUNNER_RPC_MAX_SECRET_BYTES = 4096
 RUNNER_RPC_PREPARED_SESSION_TTL_SECONDS = 900
 RUNNER_RPC_MAX_PREPARED_SESSIONS = 128
 RUNNER_RPC_MAX_PREPARATION_TICKETS = 1024
+RUNNER_RPC_MAX_RELEASE_RECEIPTS = 1024
+RUNNER_RPC_REPLAY_DB_PATH = "/var/lib/strix-runner/preparation-replay.sqlite3"
+RUNNER_RPC_MAX_FILE_CHUNK_BYTES = 64 * 1024
 ⋮----
 _MUTATION_PATHS = {
 _NONCE_RE = re.compile(r"^[0-9a-f]{32}$")
@@ -14617,18 +14864,63 @@ status: int
 json_body: dict[str, Any]
 headers: dict[str, str] = field(default_factory=dict)
 ⋮----
+@dataclass
+class _InertFileProof
+⋮----
+expected_digest: str
+expected_bytes: int
+received_bytes: int = 0
+hash_state: Any = field(default_factory=hashlib.sha256)
+verified: bool = False
+failed: bool = False
+⋮----
 @dataclass(frozen=True)
 class _PreparedSession
 ⋮----
 session_id: str
+preparation_request_id: str
 contract_hash: str
 manifest_digest: str
 expires_at: float
+entry_count: int
+inline_file_count: int
+local_dir_count: int
+inline_file_bytes: int
+environment_value_bytes: int
+plan_verified: bool = False
+file_proofs: dict[str, _InertFileProof] = field(default_factory=dict)
+⋮----
+@dataclass(frozen=True)
+class _ReleasedSession
+⋮----
+release_request_id: str
+⋮----
+class _DurablePreparationReplay
+⋮----
+"""Durable, bounded, transactional replay journal containing no manifest data."""
+⋮----
+def __init__(self, path: str) -> None
+⋮----
+def ready(self) -> bool
+⋮----
+# Called under _prepared_lock; BEGIN IMMEDIATE serializes DB writers.
+cursor = self._conn.cursor()
+⋮----
+prior = cursor.execute(
+⋮----
+outcome = "replayed"
+⋮----
+outcome = "capacity"
+⋮----
+outcome = "consumed"
 ⋮----
 class RunnerRpcService
 ⋮----
 # Inert metadata only: no files, subprocesses, ports or target network.
 # State is process-local and expires even if the broker never releases it.
+⋮----
+# Bounded, ephemeral receipts for lost release responses. Never
+# persist session identities, upload data, or extend session TTLs.
 ⋮----
 normalized_method = str(method).upper()
 normalized_headers = {
@@ -14653,15 +14945,69 @@ now = time.monotonic()
 ⋮----
 ticket_id = (ticket.contract_hash, ticket.request_id)
 ⋮----
+outcome = self._replay_store.consume(
+⋮----
 session_id = f"prepared-{secrets.token_hex(16)}"
 ⋮----
 expires_at = now + RUNNER_RPC_PREPARED_SESSION_TTL_SECONDS
 ⋮----
 # Ticket replay stays rejected even if the session is released.
 ⋮----
-def _release_session(self, payload: dict[str, Any]) -> RunnerRpcResponse
+def _preparation_status(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+"""Recover a live inert session after a lost prepare response.
+
+        Does not consume a ticket, issue a new ticket, or refresh the TTL.
+        The caller must know the fresh preparation request id as well as the
+        exact signed contract and manifest digests.
+        """
+⋮----
+def _receive_plan(self, payload: dict[str, Any]) -> RunnerRpcResponse
 ⋮----
 item = self._prepared_sessions.get(payload["session_id"])
+⋮----
+verified_bytes = verify_canonical_manifest_plan(
+⋮----
+# Only signed metadata is retained. Actual file bytes never survive
+# beyond the current authenticated request.
+plan = json.loads(payload["plan_json"])
+file_proofs = {
+⋮----
+def _verification_status(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+"""Attest only the accepted byte prefix; no raw content leaves memory."""
+⋮----
+path = payload["file_path"]
+proof = None
+⋮----
+proof = item.file_proofs.get(path)
+⋮----
+verified_files = sum(p.verified for p in item.file_proofs.values())
+⋮----
+def _receive_file_chunk(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+"""Inert, ordered, digest-verified byte transfer; never materialize."""
+⋮----
+proof = item.file_proofs.get(payload["file_path"])
+⋮----
+content = _decode_inert_chunk(payload["chunk_base64"])
+⋮----
+next_bytes = proof.received_bytes + len(content)
+⋮----
+is_last = payload["final"]
+⋮----
+verified_files = sum(record.verified for record in item.file_proofs.values())
+⋮----
+def _release_session(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+# A lost receipt can then fail closed; resource release itself
+# must never be blocked by a saturated evidence cache.
+⋮----
+def _release_status(self, payload: dict[str, Any]) -> RunnerRpcResponse
+⋮----
+"""Prove an exact release, not mere absence or natural expiry."""
+⋮----
+item = self._released_sessions.get(payload["session_id"])
 ⋮----
 timestamp_raw = headers.get("x-xbow-runner-timestamp")
 nonce = headers.get("x-xbow-runner-nonce")
@@ -14685,6 +15031,9 @@ secret_bytes = _runner_rpc_secret_bytes(secret)
 body_digest = hashlib.sha256(body).hexdigest()
 canonical = "\n".join(
 ⋮----
+"""Authenticate exact response bytes and status for a single signed RPC."""
+fields = (
+⋮----
 def configure_runner_rpc_socket(connection: Any) -> None
 ⋮----
 def _error(status: int, code: str) -> RunnerRpcResponse
@@ -14698,6 +15047,44 @@ def _valid_port(value: object) -> bool
 def _exact_keys(payload: dict[str, Any], expected: set[str]) -> bool
 ⋮----
 def _valid_common(payload: dict[str, Any]) -> bool
+⋮----
+_PLAN_SCHEMA = "strix-manifest-admission-v1"
+_PLAN_MAX_BYTES = 256 * 1024
+_PLAN_KEYS = {
+_PLAN_ENTRY_KEYS = {
+_PLAN_ENV_KEYS = {"key", "value_bytes", "value_sha256"}
+_PLAN_ENV_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,127}$")
+⋮----
+def _plan_count(value: object, upper: int) -> bool
+⋮----
+def _plan_path(value: object) -> bool
+⋮----
+"""Check exact received canonical metadata bytes; never load file contents."""
+⋮----
+raw = plan_json.encode("utf-8")
+⋮----
+plan = json.loads(raw)
+canonical = json.dumps(
+⋮----
+entries = plan["entries"]
+env = plan["environment"]
+⋮----
+paths: set[str] = set()
+⋮----
+path = item["path"]
+⋮----
+parts = path.split("/")
+⋮----
+env_keys: set[str] = set()
+env_bytes = 0
+⋮----
+key = item["key"]
+⋮----
+def _decode_inert_chunk(encoded: str) -> bytes
+⋮----
+"""Decode canonical Base64 with a strict pre-allocation size bound."""
+⋮----
+content = base64.b64decode(encoded, validate=True)
 ⋮----
 def _validate_operation_payload(path: str, payload: dict[str, Any]) -> bool
 ⋮----
@@ -14745,8 +15132,6 @@ length = int(length_raw or "0")
 body = self.rfile.read(length)
 ⋮----
 result = service.handle(
-⋮----
-def _write(self, result: RunnerRpcResponse) -> None
 ⋮----
 payload = json.dumps(
 ⋮----
@@ -16318,6 +16703,8 @@ coordinator = heartbeat_role == "general"
 ⋮----
 # Invalid role/configuration still fails closed in the normal claim path.
 ⋮----
+alert_state: dict[str, Any] = {}
+⋮----
 # Read-only catalog monitoring must never take down execution workers.
 ⋮----
 # Public Hacktivity learning is advisory and must never stop workers.
@@ -16327,6 +16714,8 @@ coordinator = heartbeat_role == "general"
 # Batch scheduling must fail closed without taking down the worker.
 ⋮----
 # Learning sync is advisory and must never stop campaign execution.
+⋮----
+# Operational alert delivery is advisory and must never stop workers.
 ⋮----
 worked = process_one(queue, store, worker_id)
 ```

@@ -104,33 +104,30 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-10-26T10:17:05Z
+Generated: 2026-12-18T18:08:10Z
 
 ### Git
 - Branch: `main`
-- Head: `e1b738923bc4`
-- Commit date: 2026-10-26T06:16:55-04:00
-- Commit: security(strix): expire broker-signed manifest admission tickets (#674)
-- Tracked files: 692
+- Head: `bb9d1f5a0650`
+- Commit date: 2026-12-18T18:07:50Z
+- Commit: docs(state): record operational observability rollout and next priority
+- Tracked files: 696
 
 ### Recently changed files
+- `.env.example`
+- `.gitignore`
+- `README.md`
+- `backend/app/alert_automation.py`
+- `backend/app/alert_delivery.py`
+- `backend/app/metrics.py`
+- `backend/app/worker_service.py`
+- `docker-compose.yml`
+- `docs/observability/grafana-dashboard.json`
+- `docs/observability/prometheus-alerts.yml`
 - `.github/workflows/ci.yml`
-- `backend/app/strix_broker_models.py`
-- `backend/app/strix_runner_manifest_ticket.py`
+- `backend/app/strix_broker_inert_transfer.py`
 - `backend/app/strix_runner_rpc.py`
-- `backend/tests/test_runtime_capabilities.py`
-- `backend/tests/test_strix_runner_rpc.py`
 - `docs/strix-inert-session-lifecycle.md`
-- `backend/Dockerfile`
-- `backend/Dockerfile.scanner`
-- `backend/Dockerfile.strix-python-runtime`
-- `backend/Dockerfile.strix-runner`
-- `backend/app/strix_manifest_admission.py`
-- `docker-compose.distributed.yml`
-- `docker-compose.tls.yml`
-- `frontend/Dockerfile`
-- `backend/app/strix_python_bootstrap_runtime.py`
-- `docs/strix-python-runtime.md`
 
 ### Project signals
 - `pyproject.toml`
