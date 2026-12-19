@@ -53,6 +53,14 @@ Status: active
   sessions; the durable replay journal rejects symlinked paths/ancestors and is
   created `0600` as a regular file before SQLite opens it; unexpected RPC
   handler exceptions fail closed as a detail-free 500.
+- Fault-injection integration checks passed on 2026-12-19: prepared session
+  capacity 128 → 503 then freed by expiry/release, durable ticket capacity
+  1,024 → 503 then pruned, nonce cache saturation → 503 with 30s window prune,
+  late release receipt recovered inside its 120s window then 404, replay
+  journal symlink/0600/restart checks, handler exception → hidden 500.
+  Local full pytest: 2,720 passed, 19 skipped; only 4 Redis integration errors
+  without a local Redis. Ruff and compileall pass. Hosted CI, security,
+  supply-chain and Repository standards all SUCCESS on a323ec7.
 - Live isolated Docker integration confirms 128 inline files accepted,
   129 rejected, tampered prefix refusal, lost-response recovery and failure
   on a release that never reached the runner.
