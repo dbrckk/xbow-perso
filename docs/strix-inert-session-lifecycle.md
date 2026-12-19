@@ -39,7 +39,9 @@ Preparation admission:
   journal on the dedicated `strix-runner-replay` named Docker volume.
   New preparations fail closed if the journal is unavailable or invalid.
   The journal stores only contract hashes, request IDs and expirations;
-  it never contains manifest bytes, host paths or credentials.
+  it never contains manifest bytes, host paths or credentials. The journal
+  path is rejected if it or any ancestor is a symlink, is created `0600`
+  before SQLite opens it and must be a regular file.
 - The journal is bounded to 1,024 live ticket identities, removes expired
   records and uses synchronous SQLite transactions with a 4 MiB page cap.
 - Released or expired sessions cannot be released again.
@@ -137,8 +139,12 @@ For an ambiguous release response, the broker queries a bounded,
 process-local release receipt by the **exact original release request ID**,
 session ID, contract hash and manifest digest. A missing session or a
 natural TTL expiry is **not** evidence that an explicit release succeeded.
-Release receipts expire at the original session TTL, require the runner's
+Release receipts keep a bounded 120-second minimum proof window after the
+release (or the original session TTL if longer), require the runner's
 existing HMAC transport authentication, and never retain file contents.
+A late release just before the session TTL therefore remains recoverable
+without extending any live session, and the cache stays capped at 1,024
+entries with fail-closed eviction.
 An unproven release cannot produce a success result. A process restart can
 erase this intentionally ephemeral evidence; the caller must then fail
 closed. No code enables additional scanning or target traffic.

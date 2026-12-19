@@ -45,6 +45,7 @@ RUNNER_RPC_MAX_CONCURRENT_CONNECTIONS = 16
 RUNNER_RPC_MIN_SECRET_BYTES = 32
 RUNNER_RPC_MAX_SECRET_BYTES = 4096
 RUNNER_RPC_PREPARED_SESSION_TTL_SECONDS = 900
+RUNNER_RPC_RELEASE_RECEIPT_MIN_TTL_SECONDS = 120
 RUNNER_RPC_MAX_PREPARED_SESSIONS = 128
 RUNNER_RPC_MAX_PREPARATION_TICKETS = 1024
 RUNNER_RPC_MAX_RELEASE_RECEIPTS = 1024
@@ -116,8 +117,30 @@ class _DurablePreparationReplay:
     """Durable, bounded, transactional replay journal containing no manifest data."""
 
     def __init__(self, path: str) -> None:
-        if path != ":memory:" and (not os.path.isabs(path) or os.path.islink(path)):
-            raise ValueError("unsafe runner replay database path")
+        if path != ":memory:":
+            if not os.path.isabs(path):
+                raise ValueError("unsafe runner replay database path")
+            # Reject symlinks on the file and every existing ancestor so a
+            # writable directory cannot redirect the journal outside the
+            # private volume.
+            probe = path
+            while True:
+                if os.path.islink(probe):
+                    raise ValueError("unsafe runner replay database path")
+                parent = os.path.dirname(probe)
+                if parent == probe:
+                    break
+                probe = parent
+            parent = os.path.dirname(path)
+            if not os.path.isdir(parent):
+                raise ValueError("unsafe runner replay database path")
+            # Create the journal with owner-only permissions before SQLite
+            # opens it, then reject anything that is not a regular file.
+            descriptor = os.open(path, os.O_CREAT | os.O_WRONLY, 0o600)
+            os.close(descriptor)
+            if os.path.islink(path) or not os.path.isfile(path):
+                raise ValueError("unsafe runner replay database path")
+            os.chmod(path, 0o600)
         self._conn = sqlite3.connect(
             path, timeout=2.0, isolation_level=None, check_same_thread=False
         )
@@ -689,12 +712,18 @@ class RunnerRpcService:
                 # A lost receipt can then fail closed; resource release itself
                 # must never be blocked by a saturated evidence cache.
                 self._released_sessions.popitem(last=False)
+            # Keep a short minimum proof window even when the release arrives
+            # right before the original session TTL, so a lost release response
+            # stays recoverable without ever extending a live session.
             self._released_sessions[item.session_id] = _ReleasedSession(
                 session_id=item.session_id,
                 release_request_id=payload["request_id"],
                 contract_hash=item.contract_hash,
                 manifest_digest=item.manifest_digest,
-                expires_at=item.expires_at,
+                expires_at=max(
+                    item.expires_at,
+                    now + RUNNER_RPC_RELEASE_RECEIPT_MIN_TTL_SECONDS,
+                ),
             )
         return RunnerRpcResponse(
             status=200,
@@ -1326,6 +1355,8 @@ class BoundedThreadingHTTPServer(ThreadingHTTPServer):
         try:
             super().process_request(request, client_address)
         except BaseException:
+            with contextlib.suppress(Exception):
+                self.shutdown_request(request)
             self._request_slots.release()
             raise
 
@@ -1418,12 +1449,15 @@ class _RunnerRpcHttpHandler(BaseHTTPRequestHandler):
                 return
 
         self._cancel_read_deadline()
-        result = service.handle(
-            method=self.command,
-            path=self.path,
-            headers={key: value for key, value in self.headers.items()},
-            body=body,
-        )
+        try:
+            result = service.handle(
+                method=self.command,
+                path=self.path,
+                headers={key: value for key, value in self.headers.items()},
+                body=body,
+            )
+        except Exception:  # noqa: BLE001 - fail closed without leaking details
+            result = _error(500, "internal_error")
         self._write(
             result,
             request_body=body,

@@ -48,6 +48,11 @@ Status: active
 - The broker reconciles ambiguous plan/chunk/release responses only through
   matching read-only proofs; it never blindly resends a mutation, accepts a
   mismatched prefix, or reports success on a missing release confirmation.
+- Release receipts now keep a bounded 120-second minimum proof window after a
+  late release (original session TTL when longer) without extending live
+  sessions; the durable replay journal rejects symlinked paths/ancestors and is
+  created `0600` as a regular file before SQLite opens it; unexpected RPC
+  handler exceptions fail closed as a detail-free 500.
 - Live isolated Docker integration confirms 128 inline files accepted,
   129 rejected, tampered prefix refusal, lost-response recovery and failure
   on a release that never reached the runner.
