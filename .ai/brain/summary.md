@@ -5,8 +5,8 @@
 - Files reparsed this run: 1
 - Symbols: 5173
 - Internal import edges: 1288
-- Impacted files: 9
-- Selected tests: 4
+- Impacted files: 4
+- Selected tests: 1
 
 ## Languages
 - python: 489 files
@@ -45,7 +45,7 @@
 - AST index mode: incremental
 - AST files reparsed this run: 1
 - outline files retained: 490
-- top-level items retained: 7176
+- top-level items retained: 7177
 - direct members retained: 1838
 - symbol shards: 26
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard

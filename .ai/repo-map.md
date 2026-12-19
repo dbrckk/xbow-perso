@@ -15533,6 +15533,7 @@ RUNNER_RPC_MAX_CONCURRENT_CONNECTIONS = 16
 RUNNER_RPC_MIN_SECRET_BYTES = 32
 RUNNER_RPC_MAX_SECRET_BYTES = 4096
 RUNNER_RPC_PREPARED_SESSION_TTL_SECONDS = 900
+RUNNER_RPC_RELEASE_RECEIPT_MIN_TTL_SECONDS = 120
 RUNNER_RPC_MAX_PREPARED_SESSIONS = 128
 RUNNER_RPC_MAX_PREPARATION_TICKETS = 1024
 RUNNER_RPC_MAX_RELEASE_RECEIPTS = 1024
@@ -15588,6 +15589,20 @@ class _DurablePreparationReplay
 """Durable, bounded, transactional replay journal containing no manifest data."""
 ⋮----
 def __init__(self, path: str) -> None
+⋮----
+# Reject symlinks on the file and every existing ancestor so a
+# writable directory cannot redirect the journal outside the
+# private volume.
+probe = path
+⋮----
+parent = os.path.dirname(probe)
+⋮----
+probe = parent
+parent = os.path.dirname(path)
+⋮----
+# Create the journal with owner-only permissions before SQLite
+# opens it, then reject anything that is not a regular file.
+descriptor = os.open(path, os.O_CREAT | os.O_WRONLY, 0o600)
 ⋮----
 def ready(self) -> bool
 ⋮----
@@ -15690,6 +15705,10 @@ def _release_session(self, payload: dict[str, Any]) -> RunnerRpcResponse
 ⋮----
 # A lost receipt can then fail closed; resource release itself
 # must never be blocked by a saturated evidence cache.
+⋮----
+# Keep a short minimum proof window even when the release arrives
+# right before the original session TTL, so a lost release response
+# stays recoverable without ever extending a live session.
 ⋮----
 def _release_status(self, payload: dict[str, Any]) -> RunnerRpcResponse
 ⋮----
@@ -15820,6 +15839,8 @@ length = int(length_raw or "0")
 body = self.rfile.read(length)
 ⋮----
 result = service.handle(
+except Exception:  # noqa: BLE001 - fail closed without leaking details
+result = _error(500, "internal_error")
 ⋮----
 payload = json.dumps(
 ⋮----

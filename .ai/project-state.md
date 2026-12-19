@@ -119,16 +119,18 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-18T21:31:13Z
+Generated: 2026-12-19T02:46:00Z
 
 ### Git
 - Branch: `main`
-- Head: `9bf451836dd7`
-- Commit date: 2026-12-18T21:30:57Z
-- Commit: docs(state): record final observability cleanup and verification pass
+- Head: `a323ec7b905c`
+- Commit date: 2026-12-19T02:45:34Z
+- Commit: fix(strix-runner): harden bounded replay, receipts and fail-closed RPC handling
 - Tracked files: 698
 
 ### Recently changed files
+- `backend/app/strix_runner_rpc.py`
+- `docs/strix-inert-session-lifecycle.md`
 - `README.md`
 - `backend/app/metrics.py`
 - `docs/observability/grafana-dashboard.json`
@@ -143,10 +145,6 @@ Generated: 2026-12-18T21:31:13Z
 - `backend/app/pentagi_worker_service.py`
 - `backend/app/worker_service.py`
 - `backend/app/dr_cli.py`
-- `.gitignore`
-- `backend/app/alert_automation.py`
-- `backend/app/alert_delivery.py`
-- `docs/observability/prometheus-alerts.yml`
 
 ### Project signals
 - `pyproject.toml`

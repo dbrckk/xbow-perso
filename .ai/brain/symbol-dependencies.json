@@ -5,28 +5,37 @@
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
   "symbols": {
-    "MetricsCacheConfigError": {
+    "RunnerRpcResponse": {
       "source": {
-        "file": "backend/app/metrics.py",
-        "start": 23,
-        "end": 24
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 75,
+        "end": 78
       },
       "symbol_dependencies": [],
       "dependency_count": 0
     },
-    "metrics_cache_seconds": {
+    "_InertFileProof": {
       "source": {
-        "file": "backend/app/metrics.py",
-        "start": 31,
-        "end": 43
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 82,
+        "end": 88
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_PreparedSession": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 92,
+        "end": 104
       },
       "symbol_dependencies": [
         {
-          "symbol": "MetricsCacheConfigError",
+          "symbol": "_InertFileProof",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 23,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 82,
               "kind": "class",
               "language": "python"
             }
@@ -36,19 +45,28 @@
       ],
       "dependency_count": 1
     },
-    "operational_metrics_snapshot": {
+    "_ReleasedSession": {
       "source": {
-        "file": "backend/app/metrics.py",
-        "start": 46,
-        "end": 70
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 108,
+        "end": 113
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_DurablePreparationReplay": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 116,
+        "end": 212
       },
       "symbol_dependencies": [
         {
-          "symbol": "build_operational_metrics",
+          "symbol": "__init__",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 101,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 119,
               "kind": "function",
               "language": "python"
             }
@@ -56,23 +74,23 @@
           "relation": "same_file"
         },
         {
-          "symbol": "get",
+          "symbol": "consume",
           "definitions": [
             {
-              "file": "backend/app/jobqueue.py",
-              "line": 182,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 176,
               "kind": "function",
               "language": "python"
             }
           ],
-          "relation": "imported_module"
+          "relation": "same_file"
         },
         {
-          "symbol": "metrics_cache_seconds",
+          "symbol": "ready",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 31,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 170,
               "kind": "function",
               "language": "python"
             }
@@ -82,19 +100,19 @@
       ],
       "dependency_count": 3
     },
-    "_operational_metrics_for_response": {
+    "__init__": {
       "source": {
-        "file": "backend/app/metrics.py",
-        "start": 73,
-        "end": 82
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 119,
+        "end": 239
       },
       "symbol_dependencies": [
         {
-          "symbol": "MetricsCacheConfigError",
+          "symbol": "RunnerRpcService",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 23,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 215,
               "kind": "class",
               "language": "python"
             }
@@ -102,11 +120,23 @@
           "relation": "same_file"
         },
         {
-          "symbol": "operational_metrics_snapshot",
+          "symbol": "_PreparedSession",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 46,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 92,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_runner_rpc_secret_bytes",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 835,
               "kind": "function",
               "language": "python"
             }
@@ -114,11 +144,35 @@
           "relation": "same_file"
         },
         {
-          "symbol": "queue",
+          "symbol": "consume",
           "definitions": [
             {
-              "file": "backend/app/main.py",
-              "line": 57,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 176,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "ready",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 170,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "validate_strix_runner_exec_ticket_secret",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_exec_ticket.py",
+              "line": 108,
               "kind": "function",
               "language": "python"
             }
@@ -126,42 +180,820 @@
           "relation": "imported_module"
         },
         {
-          "symbol": "storage",
+          "symbol": "validate_strix_runner_manifest_ticket_secret",
           "definitions": [
             {
-              "file": "backend/app/main.py",
-              "line": 53,
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 83,
               "kind": "function",
               "language": "python"
             }
           ],
           "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 7
+    },
+    "ready": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 170,
+        "end": 174
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "consume": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 176,
+        "end": 212
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "RunnerRpcService": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 215,
+        "end": 832
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "StrixRunnerExecTicketError",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_exec_ticket.py",
+              "line": 65,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "StrixRunnerManifestTicketError",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 31,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "_DurablePreparationReplay",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 116,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_InertFileProof",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 82,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_PreparedSession",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 92,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_ReleasedSession",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 108,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "__init__",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 119,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_authenticate",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 773,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_decode_inert_chunk",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1106,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_preparation_status",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 480,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prepare_session",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 402,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prune_nonces",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 826,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prune_prepared_sessions",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 384,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_receive_file_chunk",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 629,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_receive_plan",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 522,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_release_session",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 697,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_release_status",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 739,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_runner_rpc_secret_bytes",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 835,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_validate_operation_payload",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1124,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_verification_status",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 578,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "consume",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 176,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "handle",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 251,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "ready",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 170,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "sign_runner_rpc_request",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 846,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "validate_strix_runner_exec_ticket_secret",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_exec_ticket.py",
+              "line": 108,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "validate_strix_runner_manifest_ticket_secret",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 83,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "verify_canonical_manifest_plan",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 981,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "verify_strix_runner_exec_ticket",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_exec_ticket.py",
+              "line": 288,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "verify_strix_runner_manifest_ticket",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 305,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 31
+    },
+    "handle": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 251,
+        "end": 382
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "StrixRunnerExecTicketError",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_exec_ticket.py",
+              "line": 65,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "StrixRunnerManifestTicketError",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 31,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "_authenticate",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 773,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_preparation_status",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 480,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prepare_session",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 402,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_receive_file_chunk",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 629,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_receive_plan",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 522,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_release_session",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 697,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_release_status",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 739,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_validate_operation_payload",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1124,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_verification_status",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 578,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "ready",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 170,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "verify_strix_runner_exec_ticket",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_exec_ticket.py",
+              "line": 288,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "verify_strix_runner_manifest_ticket",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 305,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 16
+    },
+    "_prune_prepared_sessions": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 384,
+        "end": 400
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_prepare_session": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 402,
+        "end": 478
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "StrixRunnerManifestTicketError",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 31,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "_PreparedSession",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 92,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prune_prepared_sessions",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 384,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "consume",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 176,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "verify_strix_runner_manifest_ticket",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 305,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 7
+    },
+    "_preparation_status": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 480,
+        "end": 520
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prune_prepared_sessions",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 384,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "consume",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 176,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
         }
       ],
       "dependency_count": 4
     },
-    "_age_seconds": {
+    "_receive_plan": {
       "source": {
-        "file": "backend/app/metrics.py",
-        "start": 85,
-        "end": 98
-      },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
-    "build_operational_metrics": {
-      "source": {
-        "file": "backend/app/metrics.py",
-        "start": 101,
-        "end": 210
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 522,
+        "end": 576
       },
       "symbol_dependencies": [
         {
-          "symbol": "_age_seconds",
+          "symbol": "RunnerRpcResponse",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 85,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_InertFileProof",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 82,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
               "kind": "function",
               "language": "python"
             }
@@ -169,183 +1001,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_job_lease_seconds",
+          "symbol": "_prune_prepared_sessions",
           "definitions": [
             {
-              "file": "backend/app/jobqueue.py",
-              "line": 30,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "analyze_queue_recovery",
-          "definitions": [
-            {
-              "file": "backend/app/queue_recovery.py",
-              "line": 36,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "build_worker_watchdog",
-          "definitions": [
-            {
-              "file": "backend/app/worker_watchdog.py",
-              "line": 18,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "emergency_stop_active",
-          "definitions": [
-            {
-              "file": "backend/app/execution_controls.py",
-              "line": 36,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "emergency_stop_state",
-          "definitions": [
-            {
-              "file": "backend/app/execution_controls.py",
-              "line": 9,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "get",
-          "definitions": [
-            {
-              "file": "backend/app/jobqueue.py",
-              "line": 182,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "list_campaigns",
-          "definitions": [
-            {
-              "file": "backend/app/main.py",
-              "line": 561,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "outbox_snapshot",
-          "definitions": [
-            {
-              "file": "backend/app/api_outbox.py",
-              "line": 124,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "recovery_snapshot",
-          "definitions": [
-            {
-              "file": "backend/app/jobqueue.py",
-              "line": 204,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "stats",
-          "definitions": [
-            {
-              "file": "backend/app/jobqueue.py",
-              "line": 216,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "storage",
-          "definitions": [
-            {
-              "file": "backend/app/main.py",
-              "line": 53,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "verify_campaign_event_chain",
-          "definitions": [
-            {
-              "file": "backend/app/campaign_audit.py",
-              "line": 42,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 13
-    },
-    "_prometheus_label_value": {
-      "source": {
-        "file": "backend/app/metrics.py",
-        "start": 217,
-        "end": 222
-      },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
-    "_prometheus_number": {
-      "source": {
-        "file": "backend/app/metrics.py",
-        "start": 225,
-        "end": 236
-      },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
-    "_prometheus_sample": {
-      "source": {
-        "file": "backend/app/metrics.py",
-        "start": 239,
-        "end": 252
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "_prometheus_label_value",
-          "definitions": [
-            {
-              "file": "backend/app/metrics.py",
-              "line": 217,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 384,
               "kind": "function",
               "language": "python"
             }
@@ -353,11 +1013,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_prometheus_number",
+          "symbol": "verify_canonical_manifest_plan",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 225,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 981,
               "kind": "function",
               "language": "python"
             }
@@ -365,30 +1025,305 @@
           "relation": "same_file"
         }
       ],
-      "dependency_count": 2
+      "dependency_count": 5
     },
-    "_append_prometheus_family": {
+    "_verification_status": {
       "source": {
-        "file": "backend/app/metrics.py",
-        "start": 255,
-        "end": 266
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 578,
+        "end": 627
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prune_prepared_sessions",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 384,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "_receive_file_chunk": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 629,
+        "end": 695
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_decode_inert_chunk",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1106,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prune_prepared_sessions",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 384,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 4
+    },
+    "_release_session": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 697,
+        "end": 737
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_ReleasedSession",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 108,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prune_prepared_sessions",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 384,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 4
+    },
+    "_release_status": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 739,
+        "end": 771
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prune_prepared_sessions",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 384,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "_authenticate": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 773,
+        "end": 824
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_prune_nonces",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 826,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "sign_runner_rpc_request",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 846,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 4
+    },
+    "_prune_nonces": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 826,
+        "end": 832
       },
       "symbol_dependencies": [],
       "dependency_count": 0
     },
-    "_labelled_metric_samples": {
+    "_runner_rpc_secret_bytes": {
       "source": {
-        "file": "backend/app/metrics.py",
-        "start": 269,
-        "end": 279
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 835,
+        "end": 843
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "sign_runner_rpc_request": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 846,
+        "end": 871
       },
       "symbol_dependencies": [
         {
-          "symbol": "_prometheus_sample",
+          "symbol": "_runner_rpc_secret_bytes",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 239,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 835,
               "kind": "function",
               "language": "python"
             }
@@ -398,137 +1333,19 @@
       ],
       "dependency_count": 1
     },
-    "render_operational_metrics_prometheus": {
+    "sign_runner_rpc_response": {
       "source": {
-        "file": "backend/app/metrics.py",
-        "start": 282,
-        "end": 525
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 874,
+        "end": 900
       },
       "symbol_dependencies": [
         {
-          "symbol": "Queue",
+          "symbol": "_runner_rpc_secret_bytes",
           "definitions": [
             {
-              "file": "backend/tests/test_metrics.py",
-              "line": 8,
-              "kind": "class",
-              "language": "python"
-            },
-            {
-              "file": "backend/tests/test_queue_age_metrics.py",
-              "line": 7,
-              "kind": "class",
-              "language": "python"
-            },
-            {
-              "file": "backend/tests/test_watchdog_observability.py",
-              "line": 5,
-              "kind": "class",
-              "language": "python"
-            }
-          ],
-          "relation": "class_like"
-        },
-        {
-          "symbol": "_append_prometheus_family",
-          "definitions": [
-            {
-              "file": "backend/app/metrics.py",
-              "line": 255,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_labelled_metric_samples",
-          "definitions": [
-            {
-              "file": "backend/app/metrics.py",
-              "line": 269,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_prometheus_sample",
-          "definitions": [
-            {
-              "file": "backend/app/metrics.py",
-              "line": 239,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "emergency_stop_active",
-          "definitions": [
-            {
-              "file": "backend/app/execution_controls.py",
-              "line": 36,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "get",
-          "definitions": [
-            {
-              "file": "backend/app/jobqueue.py",
-              "line": 182,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "queue",
-          "definitions": [
-            {
-              "file": "backend/app/main.py",
-              "line": 57,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "storage",
-          "definitions": [
-            {
-              "file": "backend/app/main.py",
-              "line": 53,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 8
-    },
-    "operational_metrics": {
-      "source": {
-        "file": "backend/app/metrics.py",
-        "start": 529,
-        "end": 530
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "_operational_metrics_for_response",
-          "definitions": [
-            {
-              "file": "backend/app/metrics.py",
-              "line": 73,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 835,
               "kind": "function",
               "language": "python"
             }
@@ -538,11 +1355,331 @@
       ],
       "dependency_count": 1
     },
-    "operational_metrics_prometheus": {
+    "configure_runner_rpc_socket": {
       "source": {
-        "file": "backend/app/metrics.py",
-        "start": 534,
-        "end": 539
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 903,
+        "end": 904
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_error": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 907,
+        "end": 915
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "_valid_id": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 918,
+        "end": 919
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_valid_digest": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 922,
+        "end": 923
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_valid_port": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 926,
+        "end": 931
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_exact_keys": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 934,
+        "end": 935
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_valid_common": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 938,
+        "end": 942
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_valid_id",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 918,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "_plan_count": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 962,
+        "end": 963
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_plan_path": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 966,
+        "end": 978
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "verify_canonical_manifest_plan": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 981,
+        "end": 1103
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_plan_count",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 962,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_plan_path",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 966,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_valid_digest",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 922,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "_decode_inert_chunk": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1106,
+        "end": 1121
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_validate_operation_payload": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1124,
+        "end": 1330
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_exact_keys",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 934,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_plan_count",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 962,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_plan_path",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 966,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_valid_common",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 938,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_valid_digest",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 922,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_valid_id",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 918,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_valid_port",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 926,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 7
+    },
+    "BoundedThreadingHTTPServer": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1333,
+        "end": 1371
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "__init__",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 119,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "process_request",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1347,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "process_request_thread",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1363,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "process_request": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1347,
+        "end": 1361
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "process_request_thread": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1363,
+        "end": 1371
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_RunnerRpcHttpHandler": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1374,
+        "end": 1509
       },
       "symbol_dependencies": [
         {
@@ -558,11 +1695,35 @@
           "relation": "class_like"
         },
         {
-          "symbol": "_operational_metrics_for_response",
+          "symbol": "RunnerRpcResponse",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 73,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "RunnerRpcService",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 215,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_cancel_read_deadline",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1400,
               "kind": "function",
               "language": "python"
             }
@@ -570,11 +1731,201 @@
           "relation": "same_file"
         },
         {
-          "symbol": "render_operational_metrics_prometheus",
+          "symbol": "_dispatch",
           "definitions": [
             {
-              "file": "backend/app/metrics.py",
-              "line": 282,
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1417,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_expire_read_deadline",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1407,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_start_read_deadline",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1391,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_write",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1473,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "configure_runner_rpc_socket",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 903,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "do_GET",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1411,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "do_POST",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1414,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finish",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1387,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "handle",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 251,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "log_message",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1508,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "setup",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1377,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "sign_runner_rpc_response",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 874,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 17
+    },
+    "setup": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1377,
+        "end": 1385
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_cancel_read_deadline",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1400,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_start_read_deadline",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1391,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "configure_runner_rpc_socket",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 903,
               "kind": "function",
               "language": "python"
             }
@@ -583,6 +1934,421 @@
         }
       ],
       "dependency_count": 3
+    },
+    "finish": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1387,
+        "end": 1389
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_cancel_read_deadline",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1400,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "_start_read_deadline": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1391,
+        "end": 1398
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_expire_read_deadline",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1407,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "_cancel_read_deadline": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1400,
+        "end": 1405
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_expire_read_deadline": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1407,
+        "end": 1409
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "do_GET": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1411,
+        "end": 1412
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_dispatch",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1417,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "do_POST": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1414,
+        "end": 1415
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_dispatch",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1417,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "_dispatch": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1417,
+        "end": 1471
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "RunnerRpcService",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 215,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_cancel_read_deadline",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1400,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_error",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 907,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_write",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1473,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "handle",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 251,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 5
+    },
+    "_write": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1473,
+        "end": 1506
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "Response",
+          "definitions": [
+            {
+              "file": "backend/tests/test_alert_delivery.py",
+              "line": 9,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "RunnerRpcResponse",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 75,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "sign_runner_rpc_response",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 874,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "log_message": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1508,
+        "end": 1509
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_rpc_secret_from_env": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1512,
+        "end": 1520
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_runner_rpc_secret_bytes",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 835,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "_admission_secret_from_env": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1523,
+        "end": 1532
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "StrixRunnerExecTicketError",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_exec_ticket.py",
+              "line": 65,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "StrixRunnerManifestTicketError",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 31,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "validate_strix_runner_exec_ticket_secret",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_exec_ticket.py",
+              "line": 108,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "validate_strix_runner_manifest_ticket_secret",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_manifest_ticket.py",
+              "line": 83,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 4
+    },
+    "serve": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1535,
+        "end": 1552
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "BoundedThreadingHTTPServer",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1333,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "RunnerRpcService",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 215,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_RunnerRpcHttpHandler",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1374,
+              "kind": "class",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_admission_secret_from_env",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1523,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_rpc_secret_from_env",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1512,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "attest_strix_runner",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_attestation.py",
+              "line": 121,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 6
+    },
+    "_main": {
+      "source": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "start": 1555,
+        "end": 1562
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "serve",
+          "definitions": [
+            {
+              "file": "backend/app/strix_runner_rpc.py",
+              "line": 1535,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
     }
   }
 }

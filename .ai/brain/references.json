@@ -5,759 +5,4920 @@
   "semantic": false,
   "note": "Occurrences are lexical word matches; verify source/LSP/compiler data before relying on them.",
   "symbols": {
-    "MetricsCacheConfigError": {
+    "RunnerRpcResponse": {
       "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 23,
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 75,
         "kind": "class",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "backend/app/metrics.py",
-          "line": 23,
-          "preview": "class MetricsCacheConfigError(ValueError):",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 75,
+          "preview": "class RunnerRpcResponse:",
           "definition_candidate": true
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 36,
-          "preview": "raise MetricsCacheConfigError(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 258,
+          "preview": ") -> RunnerRpcResponse:",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 40,
-          "preview": "raise MetricsCacheConfigError(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 266,
+          "preview": "return RunnerRpcResponse(",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 78,
-          "preview": "except MetricsCacheConfigError as exc:",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 4
-    },
-    "metrics_cache_seconds": {
-      "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 31,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "backend/app/metrics.py",
-          "line": 31,
-          "preview": "def metrics_cache_seconds() -> int:",
-          "definition_candidate": true
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 53,
-          "preview": "ttl = metrics_cache_seconds()",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "operational_metrics_snapshot": {
-      "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 46,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "backend/app/metrics.py",
-          "line": 46,
-          "preview": "def operational_metrics_snapshot(",
-          "definition_candidate": true
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 77,
-          "preview": "return operational_metrics_snapshot(queue(), storage())",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "_operational_metrics_for_response": {
-      "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 73,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "backend/app/metrics.py",
-          "line": 73,
-          "preview": "def _operational_metrics_for_response() -> dict[str, Any]:",
-          "definition_candidate": true
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 530,
-          "preview": "return _operational_metrics_for_response()",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 285,
+          "preview": "return RunnerRpcResponse(",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 535,
-          "preview": "metrics = _operational_metrics_for_response()",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 3
-    },
-    "_age_seconds": {
-      "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 85,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "backend/app/metrics.py",
-          "line": 85,
-          "preview": "def _age_seconds(value: Any, *, now: datetime | None = None) -> int | None:",
-          "definition_candidate": true
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 107,
-          "preview": "oldest_queued_age_seconds = _age_seconds(queue_stats.get(\"oldest_queued_at\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 108,
-          "preview": "oldest_running_lease_age_seconds = _age_seconds(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 133,
-          "preview": "age = _age_seconds(snapshot.get(\"oldest_pending_at\"))",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 4
-    },
-    "build_operational_metrics": {
-      "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 101,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "backend/app/alert_automation.py",
-          "line": 8,
-          "preview": "from .metrics import build_operational_metrics",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/alert_automation.py",
-          "line": 98,
-          "preview": "metrics = build_operational_metrics(queue, store)",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/control_plane_health.py",
-          "line": 7,
-          "preview": "from .metrics import build_operational_metrics",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/control_plane_health.py",
-          "line": 192,
-          "preview": "metrics = build_operational_metrics(queue(), storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 55,
-          "preview": "return build_operational_metrics(queue_backend, storage_backend)",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 66,
-          "preview": "snapshot = build_operational_metrics(queue_backend, storage_backend)",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 101,
-          "preview": "def build_operational_metrics(queue_backend, storage_backend) -> dict[str, Any]:",
-          "definition_candidate": true
-        },
-        {
-          "file": "backend/app/operational_alerts.py",
-          "line": 9,
-          "preview": "from .metrics import build_operational_metrics",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/operational_alerts.py",
-          "line": 174,
-          "preview": "metrics = build_operational_metrics(queue(), storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/operational_alerts.py",
-          "line": 182,
-          "preview": "metrics = build_operational_metrics(queue(), storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/readiness.py",
-          "line": 9,
-          "preview": "from .metrics import build_operational_metrics",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/readiness.py",
-          "line": 54,
-          "preview": "build_operational_metrics(queue_backend=JobQueue(), storage_backend=store)",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_metrics.py",
-          "line": 5,
-          "preview": "from app.metrics import build_operational_metrics",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_metrics.py",
-          "line": 31,
-          "preview": "result = build_operational_metrics(Queue(), Storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_metrics.py",
-          "line": 86,
-          "preview": "result = build_operational_metrics(Queue(), AuditStorage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_metrics.py",
-          "line": 124,
-          "preview": "result = build_operational_metrics(queue, Storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_metrics.py",
-          "line": 150,
-          "preview": "result = build_operational_metrics(queue, Storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_queue_age_metrics.py",
-          "line": 3,
-          "preview": "from app.metrics import build_operational_metrics",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_queue_age_metrics.py",
-          "line": 29,
-          "preview": "metrics = build_operational_metrics(Queue(oldest), Storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_queue_age_metrics.py",
-          "line": 37,
-          "preview": "metrics = build_operational_metrics(Queue(\"not-a-date\"), Storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_queue_age_metrics.py",
-          "line": 64,
-          "preview": "metrics = build_operational_metrics(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_queue_age_metrics.py",
-          "line": 108,
-          "preview": "metrics = build_operational_metrics(Queue(None), OutboxStorage(requested_at))",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_queue_age_metrics.py",
-          "line": 177,
-          "preview": "metrics = build_operational_metrics(Queue(None, running), Storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_queue_age_metrics.py",
-          "line": 183,
-          "preview": "metrics = build_operational_metrics(Queue(None, \"not-a-date\"), Storage())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_readiness.py",
-          "line": 37,
-          "preview": "\"build_operational_metrics\",",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_watchdog_observability.py",
-          "line": 1,
-          "preview": "from app.metrics import build_operational_metrics",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_watchdog_observability.py",
-          "line": 37,
-          "preview": "result = build_operational_metrics(Queue(), Store())",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/tests/test_watchdog_observability.py",
-          "line": 47,
-          "preview": "result = build_operational_metrics(Queue(), Store())",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 28
-    },
-    "_prometheus_label_value": {
-      "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 217,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "backend/app/metrics.py",
-          "line": 217,
-          "preview": "def _prometheus_label_value(value: Any) -> str:",
-          "definition_candidate": true
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 250,
-          "preview": "f'{key}=\"{_prometheus_label_value(labels[key])}\"' for key in sorted(labels)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "_prometheus_number": {
-      "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 225,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "backend/app/metrics.py",
-          "line": 225,
-          "preview": "def _prometheus_number(value: Any) -> str | None:",
-          "definition_candidate": true
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 244,
-          "preview": "number = _prometheus_number(value)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "_prometheus_sample": {
-      "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 239,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "backend/app/metrics.py",
-          "line": 239,
-          "preview": "def _prometheus_sample(",
-          "definition_candidate": true
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 277,
-          "preview": "_prometheus_sample(name, values[key], {label_key: key})",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 290,
-          "preview": "[_prometheus_sample(\"xbow_campaigns_stored\", metrics.get(\"campaigns_total\"))],",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 306,
-          "preview": "[_prometheus_sample(\"xbow_jobs_stored\", metrics.get(\"jobs_total\"))],",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 324,
-          "preview": "[_prometheus_sample(\"xbow_queue_storage_info\", 1, {\"storage\": storage})],",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 331,
-          "preview": "_prometheus_sample(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 342,
-          "preview": "_prometheus_sample(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 353,
-          "preview": "_prometheus_sample(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 363,
-          "preview": "[_prometheus_sample(\"xbow_outbox_pending\", metrics.get(\"pending_outbox_total\"))],",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 380,
-          "preview": "_prometheus_sample(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 391,
-          "preview": "_prometheus_sample(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
+          "file": "backend/app/strix_runner_rpc.py",
           "line": 402,
-          "preview": "_prometheus_sample(",
+          "preview": "def _prepare_session(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 413,
-          "preview": "_prometheus_sample(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 466,
+          "preview": "return RunnerRpcResponse(",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 424,
-          "preview": "_prometheus_sample(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 480,
+          "preview": "def _preparation_status(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 435,
-          "preview": "_prometheus_sample(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 507,
+          "preview": "return RunnerRpcResponse(",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 446,
-          "preview": "_prometheus_sample(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 522,
+          "preview": "def _receive_plan(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 457,
-          "preview": "_prometheus_sample(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 564,
+          "preview": "return RunnerRpcResponse(",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 462,
-          "preview": "_prometheus_sample(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 578,
+          "preview": "def _verification_status(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 474,
-          "preview": "_prometheus_sample(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 603,
+          "preview": "return RunnerRpcResponse(",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 488,
-          "preview": "[_prometheus_sample(\"xbow_worker_watchdog_healthy\", status == \"ok\")],",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 629,
+          "preview": "def _receive_file_chunk(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 503,
-          "preview": "_prometheus_sample(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 678,
+          "preview": "return RunnerRpcResponse(",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 514,
-          "preview": "_prometheus_sample(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 697,
+          "preview": "def _release_session(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 728,
+          "preview": "return RunnerRpcResponse(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 739,
+          "preview": "def _release_status(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 759,
+          "preview": "return RunnerRpcResponse(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 780,
+          "preview": ") -> RunnerRpcResponse | None:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 907,
+          "preview": "def _error(status: int, code: str) -> RunnerRpcResponse:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 908,
+          "preview": "return RunnerRpcResponse(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1475,
+          "preview": "result: RunnerRpcResponse,",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 22
     },
-    "_append_prometheus_family": {
+    "_InertFileProof": {
       "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 255,
-        "kind": "function",
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 82,
+        "kind": "class",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "backend/app/metrics.py",
-          "line": 255,
-          "preview": "def _append_prometheus_family(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 82,
+          "preview": "class _InertFileProof:",
           "definition_candidate": true
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 286,
-          "preview": "_append_prometheus_family(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 104,
+          "preview": "file_proofs: dict[str, _InertFileProof] = field(default_factory=dict)",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 292,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 302,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 308,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 320,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 326,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 337,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 348,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 359,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 365,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 375,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 386,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 397,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 408,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 419,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 430,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 441,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 452,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 469,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 484,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 498,
-          "preview": "_append_prometheus_family(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 509,
-          "preview": "_append_prometheus_family(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 555,
+          "preview": "entry[\"path\"]: _InertFileProof(",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 23
+      "occurrence_count": 3
     },
-    "_labelled_metric_samples": {
+    "_PreparedSession": {
       "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 269,
-        "kind": "function",
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 92,
+        "kind": "class",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "backend/app/metrics.py",
-          "line": 269,
-          "preview": "def _labelled_metric_samples(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 92,
+          "preview": "class _PreparedSession:",
           "definition_candidate": true
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 296,
-          "preview": "_labelled_metric_samples(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 238,
+          "preview": "self._prepared_sessions: dict[str, _PreparedSession] = {}",
           "definition_candidate": false
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 312,
-          "preview": "_labelled_metric_samples(",
-          "definition_candidate": false
-        },
-        {
-          "file": "backend/app/metrics.py",
-          "line": 369,
-          "preview": "_labelled_metric_samples(",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 451,
+          "preview": "self._prepared_sessions[session_id] = _PreparedSession(",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 4
+      "occurrence_count": 3
     },
-    "render_operational_metrics_prometheus": {
+    "_ReleasedSession": {
       "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 282,
-        "kind": "function",
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 108,
+        "kind": "class",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "backend/app/metrics.py",
-          "line": 282,
-          "preview": "def render_operational_metrics_prometheus(metrics: dict[str, Any]) -> str:",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 108,
+          "preview": "class _ReleasedSession:",
           "definition_candidate": true
         },
         {
-          "file": "backend/app/metrics.py",
-          "line": 537,
-          "preview": "content=render_operational_metrics_prometheus(metrics),",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 241,
+          "preview": "self._released_sessions: OrderedDict[str, _ReleasedSession] = OrderedDict()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 718,
+          "preview": "self._released_sessions[item.session_id] = _ReleasedSession(",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 3
+    },
+    "_DurablePreparationReplay": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 116,
+        "kind": "class",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 116,
+          "preview": "class _DurablePreparationReplay:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 247,
+          "preview": "_DurablePreparationReplay(replay_db_path)",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 2
     },
-    "operational_metrics": {
+    "__init__": {
       "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 529,
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 119,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "backend/app/metrics.py",
+          "file": "backend/app/api_rate_limit.py",
+          "line": 65,
+          "preview": "def __init__(self) -> None:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/api_rate_limit.py",
+          "line": 119,
+          "preview": "def __init__(self, url: str, prefix: str = \"xbow:ratelimit\") -> None:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/auth.py",
+          "line": 13,
+          "preview": "def __init__(self, status_code: int, detail: str):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/auth.py",
+          "line": 14,
+          "preview": "super().__init__(detail)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_client.py",
+          "line": 25,
+          "preview": "def __init__(self, message: str, *, status_code: int | None = None):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_client.py",
+          "line": 26,
+          "preview": "super().__init__(message)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_client.py",
+          "line": 135,
+          "preview": "def __init__(self, credentials: HackerOneCredentials | None = None):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/incident_store.py",
+          "line": 19,
+          "preview": "def __init__(self, db_path: str):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/jobqueue.py",
+          "line": 70,
+          "preview": "def __init__(self, path: str | None = None):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/observation_graph.py",
+          "line": 52,
+          "preview": "def __init__(self) -> None:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/observer_lease.py",
+          "line": 10,
+          "preview": "def __init__(self, db_path: str):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/observer_runtime.py",
+          "line": 11,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/postgres_storage.py",
+          "line": 16,
+          "preview": "def __init__(self, connection):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/postgres_storage.py",
+          "line": 35,
+          "preview": "def __init__(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/recon_worker.py",
+          "line": 60,
+          "preview": "def __init__(self, base_url: str) -> None:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/recon_worker.py",
+          "line": 61,
+          "preview": "super().__init__(convert_charrefs=True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/redis_jobqueue.py",
+          "line": 26,
+          "preview": "def __init__(self, url: str | None = None):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/storage_core.py",
+          "line": 116,
+          "preview": "def __init__(self, db_path: str | None = None, artifact_root: str | None = None):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker_client.py",
+          "line": 17,
+          "preview": "def __init__(self, message: str, *, status_code: int = 502):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker_client.py",
+          "line": 19,
+          "preview": "super().__init__(message)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_egress_transport.py",
+          "line": 41,
+          "preview": "def __init__(self, retry_after_seconds: float):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_egress_transport.py",
+          "line": 43,
+          "preview": "super().__init__(\"Strix egress request rate exceeded\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_remote_session.py",
+          "line": 172,
+          "preview": "def __init__(self, descriptor: PreparedRemoteSessionDescriptor) -> None:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_remote_session.py",
+          "line": 261,
+          "preview": "def __init__(self, session: PreparedStrixRemoteSession) -> None:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 119,
+          "preview": "def __init__(self, path: str) -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 216,
+          "preview": "def __init__(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1334,
+          "preview": "def __init__(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1342,
+          "preview": "super().__init__(*args, **kwargs)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_alert_delivery.py",
+          "line": 20,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_api_rate_limit.py",
+          "line": 118,
+          "preview": "def __init__(self, replies):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_github_learning_sync.py",
+          "line": 7,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 10,
+          "preview": "def __init__(self, counts):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_catalog.py",
+          "line": 6,
+          "preview": "def __init__(self, programs):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_client.py",
+          "line": 25,
+          "preview": "def __init__(self, payload: bytes, *, status: int = 200, content_type: str = \"application/json\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_client.py",
+          "line": 44,
+          "preview": "def __init__(self, response):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_feasibility.py",
+          "line": 8,
+          "preview": "def __init__(self, catalog):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_intelligence.py",
+          "line": 63,
+          "preview": "def __init__(self, high_value, recent):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_remote_snapshot.py",
+          "line": 13,
+          "preview": "def __init__(self, *, policy=\"Policy v1\", extra_scope=None, exclusion_detail=\"Do not test status.example.com\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_report_sync_worker.py",
+          "line": 14,
+          "preview": "def __init__(self, responses):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_htb_lab.py",
+          "line": 23,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_incident_http_api.py",
+          "line": 16,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_metrics.py",
+          "line": 96,
+          "preview": "def __init__(self, jobs):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_flow_status.py",
+          "line": 16,
+          "preview": "def __init__(self, sock):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_flow_status.py",
+          "line": 21,
+          "preview": "def __init__(self, sock):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_flow_status.py",
+          "line": 26,
+          "preview": "def __init__(self, payload: bytes, content_type: str = \"application/json\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_flow_status.py",
+          "line": 44,
+          "preview": "def __init__(self, response):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_status_poller.py",
+          "line": 10,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_status_tracker.py",
+          "line": 13,
+          "preview": "def __init__(self, receipt_kind=\"pentagi_receipt\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_transport.py",
+          "line": 14,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_transport.py",
+          "line": 22,
+          "preview": "def __init__(self, sock):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_transport.py",
+          "line": 27,
+          "preview": "def __init__(self, sock):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_transport.py",
+          "line": 32,
+          "preview": "def __init__(self, payload: bytes, *, status: int = 200, content_type: str = \"application/json\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_transport.py",
+          "line": 51,
+          "preview": "def __init__(self, response):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_worker_service.py",
+          "line": 61,
+          "preview": "def __init__(self, campaign):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_worker_service.py",
+          "line": 212,
+          "preview": "def __init__(self, campaign):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_worker_service.py",
+          "line": 213,
+          "preview": "super().__init__(campaign)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_queue_age_metrics.py",
+          "line": 8,
+          "preview": "def __init__(self, oldest, running=None):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_queue_age_metrics.py",
+          "line": 73,
+          "preview": "def __init__(self, requested_at):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_readiness.py",
+          "line": 19,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_readiness.py",
+          "line": 24,
+          "preview": "def __init__(self, root: Path, *, healthy: bool = True):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_recon_worker.py",
+          "line": 8,
+          "preview": "def __init__(self, body: bytes, headers: dict[str, str], status: int = 200):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_recon_worker.py",
+          "line": 27,
+          "preview": "def __init__(self, response):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_recon_worker.py",
+          "line": 206,
+          "preview": "def __init__(self, routes):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_recon_worker.py",
+          "line": 527,
+          "preview": "def __init__(self, stdout: bytes, returncode: int = 0):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_jobqueue.py",
+          "line": 46,
+          "preview": "def __init__(self, dedupe_hash, dedupe_key, job_id, job_row):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_jobqueue.py",
+          "line": 106,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_jobqueue.py",
+          "line": 147,
+          "preview": "def __init__(self, rows):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_jobqueue.py",
+          "line": 169,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_broker_client.py",
+          "line": 17,
+          "preview": "def __init__(self, payload: bytes, *, status=200):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_broker_client.py",
+          "line": 36,
+          "preview": "def __init__(self, response):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_egress_transport.py",
+          "line": 25,
+          "preview": "def __init__(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_egress_transport.py",
+          "line": 51,
+          "preview": "def __init__(self, host, port=None, **kwargs):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_egress_transport.py",
+          "line": 71,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_attestation.py",
+          "line": 136,
+          "preview": "assert \"COPY app/__init__.py\" not in dockerfile",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 524,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 656,
+          "preview": "def __init__(self, interval, callback):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 671,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_surface_temporal.py",
+          "line": 7,
+          "preview": "def __init__(self, campaigns, observations):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_target_memory.py",
+          "line": 10,
+          "preview": "def __init__(self, campaigns, observations):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_validator.py",
+          "line": 47,
+          "preview": "def __init__(self, body: bytes, *, status: int = 200, content_type: str = \"text/plain\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_validator.py",
+          "line": 63,
+          "preview": "def __init__(self, *, baseline_body: bytes = b\"baseline\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_worker_roles.py",
+          "line": 5,
+          "preview": "def __init__(self):",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 82
+    },
+    "ready": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 170,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/agent_registry.py",
+          "line": 88,
+          "preview": "description=\"Correlates validated evidence and generates submission-ready reports.\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/decision_timeline.py",
+          "line": 92,
+          "preview": "surface_ready = by_signal.get(\"surface_enrichment.ready\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1238,
+          "preview": "campaign = Campaign(target=target, state=CampaignState.ready)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1292,
+          "preview": "statuses = (\"ready\", \"running\", \"done\", \"review\", \"blocked\", \"cancelled\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1297,
+          "preview": "if str(member.get(\"status\") or \"ready\") == status",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1526,
+          "preview": "batch_ready = batch.get(\"ready\") is True",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1574,
+          "preview": "\"status\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1579,
+          "preview": "ready = [item for item in members if item[\"status\"] == \"ready\"]",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1584,
+          "preview": "\"ready\": len(blocked) == 0 and len(ready) == len(members),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1598,
+          "preview": "\"ready\": len(ready),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1736,
+          "preview": "\"status\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 55,
+          "preview": "return \"ready\", \"remote_revalidation_unavailable\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 81,
+          "preview": "return \"ready\", \"remote_revalidation_unavailable\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 156,
+          "preview": "if exc.status_code == 409 and state in {\"ready\", \"failed\"}:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 157,
+          "preview": "return \"ready\", \"start_conflict_retry\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 166,
+          "preview": "\"ready\": 0,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 174,
+          "preview": "status = str(member.get(\"status\") or \"ready\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 181,
+          "preview": "statuses = {str(member.get(\"status\") or \"ready\") for member in members}",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 203,
+          "preview": "status = str(member.get(\"status\") or \"ready\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 222,
+          "preview": "if str(member.get(\"status\") or \"ready\") == \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 229,
+          "preview": "next_status == \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 243,
+          "preview": "if str(member.get(\"status\") or \"ready\") != \"ready\":",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 249,
+          "preview": "next_status == \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_discovery.py",
+          "line": 178,
+          "preview": "\"ready\": sum(1 for item in items if item[\"status\"] == \"READY\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_live_readiness.py",
+          "line": 83,
+          "preview": "\"action\": \"Corriger /api/ready avant tout test r\u00e9el.\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_live_readiness.py",
+          "line": 290,
+          "preview": "\"status\": \"ready\" if required_ok else \"blocked\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/htb_lab.py",
+          "line": 54,
+          "preview": "\"action\": \"Corriger /api/ready avant l\u2019entra\u00eenement HTB.\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/htb_lab.py",
+          "line": 134,
+          "preview": "\"status\": \"ready\" if not failed else \"blocked\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/htb_lab.py",
+          "line": 236,
+          "preview": "campaign = Campaign(target=target, state=CampaignState.ready)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 76,
+          "preview": "ready = \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 320,
+          "preview": "@app.get(\"/ready\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 321,
+          "preview": "def ready():",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 554,
+          "preview": "campaign = Campaign(target=target, state=CampaignState.ready)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 682,
+          "preview": "campaign.state in {CampaignState.ready, CampaignState.failed}",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 772,
+          "preview": "\"ready\": preview.ready,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 850,
+          "preview": "if campaign.state in {CampaignState.ready, CampaignState.failed}:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 879,
+          "preview": "CampaignState.ready,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 1241,
+          "preview": "CampaignState.ready,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/main.py",
+          "line": 1281,
+          "preview": "if campaign.state not in {CampaignState.ready, CampaignState.failed}:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/orchestrator.py",
+          "line": 129,
+          "preview": "\"ready\": score >= threshold,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/orchestrator.py",
+          "line": 279,
+          "preview": "sibling findings as validated, confirmed, or report-ready.",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/orchestrator.py",
+          "line": 579,
+          "preview": "\"ready\": surface.get(\"ready\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/orchestrator.py",
+          "line": 881,
+          "preview": "if action.kind == \"scan\" and not intelligence[\"surface_enrichment\"][\"ready\"]:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/pentagi_control.py",
+          "line": 22,
+          "preview": "def ready(self) -> bool:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/readiness.py",
+          "line": 26,
+          "preview": "with tempfile.NamedTemporaryFile(prefix=\".xbow-ready-\", dir=root, delete=True):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/red_team_decision.py",
+          "line": 208,
+          "preview": "reason=\"validated findings are ready for human report review\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/runtime_capabilities.py",
+          "line": 492,
+          "preview": "os.getenv(\"XBOW_PLAYWRIGHT_RUNTIME_MARKER\", \"/opt/xbow-playwright-ready\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/runtime_gap_analysis.py",
+          "line": 55,
+          "preview": "ready = [name for name in required if bool(runtime.get(name))]",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/runtime_gap_analysis.py",
+          "line": 70,
+          "preview": "\"runtime_ready\": ready,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/runtime_gap_analysis.py",
+          "line": 73,
+          "preview": "\"ready\" if not unavailable else (\"partial\" if ready else \"unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scanner_sandbox.py",
+          "line": 15,
+          "preview": "ready: bool",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scanner_sandbox.py",
+          "line": 165,
+          "preview": "ready=not reasons,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scanner_sandbox.py",
+          "line": 187,
+          "preview": "\"ready\": False,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scanner_sandbox.py",
+          "line": 207,
+          "preview": "if not admission.ready:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scanner_worker.py",
+          "line": 91,
+          "preview": "campaign.state = CampaignState.ready",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scanner_worker.py",
+          "line": 177,
+          "preview": "campaign.state = CampaignState.ready",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker.py",
+          "line": 135,
+          "preview": "\"ready\": bool(os.getenv(\"XBOW_STRIX_BROKER_HMAC_KEY\", \"\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker.py",
+          "line": 168,
+          "preview": "detail=\"Strix read-only egress is not ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker.py",
+          "line": 171,
+          "preview": "\"status\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker_client.py",
+          "line": 113,
+          "preview": "\"Strix egress service is not ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker_client.py",
+          "line": 124,
+          "preview": "\"status\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker_client.py",
+          "line": 140,
+          "preview": "\"Strix egress service is not ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_egress.py",
+          "line": 61,
+          "preview": "\"ready\": bool(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_egress.py",
+          "line": 80,
+          "preview": "\"status\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_attestation.py",
+          "line": 164,
+          "preview": "\"ready\": True,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 162,
+          "preview": "if not self.ready():",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 170,
+          "preview": "def ready(self) -> bool:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 283,
+          "preview": "if self._replay_store is None or not self._replay_store.ready():",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 288,
+          "preview": "\"status\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/submission_api.py",
+          "line": 69,
+          "preview": "\"report approval requires all confirmed findings to be report-ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/value_efficiency.py",
+          "line": 36,
+          "preview": "ready = set(str(item) for item in runtime_ready_categories)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/value_efficiency.py",
+          "line": 40,
+          "preview": "ready_count = sum(1 for item in focus if item in ready)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/vault_migration.py",
+          "line": 242,
+          "preview": "status = \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_api_idempotency.py",
+          "line": 217,
+          "preview": "state=CampaignState.ready,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_api_idempotency.py",
+          "line": 269,
+          "preview": "campaign.state = CampaignState.ready",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_api_idempotency.py",
+          "line": 634,
+          "preview": "campaign.state = CampaignState.ready",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_api_outbox.py",
+          "line": 331,
+          "preview": "campaign.state = CampaignState.ready",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_decision_timeline.py",
+          "line": 124,
+          "preview": "\"surface_enrichment\": {\"score\": 0.5, \"threshold\": 0.4, \"ready\": True},",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_distributed_concurrency.py",
+          "line": 33,
+          "preview": "\"state\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_distributed_concurrency.py",
+          "line": 219,
+          "preview": "\"state\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_distributed_concurrency.py",
+          "line": 350,
+          "preview": "\"state\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_frontend_auth_proxy.py",
+          "line": 13,
+          "preview": "for route in (\"/auth-status\", \"/live\", \"/ready\", \"/health\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_frontend_auth_proxy.py",
+          "line": 20,
+          "preview": "for route in (\"/auth-status\", \"/live\", \"/ready\", \"/health\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 68,
+          "preview": "store.save_campaign(_campaign(\"c2\", state=\"ready\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 74,
+          "preview": "{\"index\": 1, \"campaign_id\": \"c2\", \"handle\": \"two\", \"status\": \"ready\"},",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 148,
+          "preview": "store.save_campaign(_campaign(\"c1\", state=\"ready\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 152,
+          "preview": "[{\"index\": 0, \"campaign_id\": \"c1\", \"handle\": \"one\", \"status\": \"ready\"}],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 175,
+          "preview": "store.save_campaign(_campaign(\"c1\", state=\"ready\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 179,
+          "preview": "[{\"index\": 0, \"campaign_id\": \"c1\", \"handle\": \"one\", \"status\": \"ready\"}],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 206,
+          "preview": "assert first[\"members\"][0][\"status\"] == \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 211,
+          "preview": "assert waiting[\"members\"][0][\"status\"] == \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 222,
+          "preview": "store.save_campaign(_campaign(\"c1\", state=\"ready\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 223,
+          "preview": "store.save_campaign(_campaign(\"c2\", state=\"ready\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 228,
+          "preview": "{\"index\": 0, \"campaign_id\": \"c1\", \"handle\": \"one\", \"status\": \"ready\"},",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 229,
+          "preview": "{\"index\": 1, \"campaign_id\": \"c2\", \"handle\": \"two\", \"status\": \"ready\"},",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 256,
+          "preview": "store.save_campaign(_campaign(\"active-campaign\", state=\"ready\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch.py",
+          "line": 267,
+          "preview": "\"status\": \"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_batch_api.py",
+          "line": 111,
+          "preview": "assert [member[\"status\"] for member in batch[\"members\"]] == [\"running\", \"ready\"]",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_binding.py",
+          "line": 173,
+          "preview": "state=main.CampaignState.ready,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_discovery.py",
+          "line": 71,
+          "preview": "_program(\"ready\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_discovery.py",
+          "line": 73,
+          "preview": "review_profiles=[{\"handle\": \"ready\", \"snapshot_sha256\": \"same\"}],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_discovery.py",
+          "line": 75,
+          "preview": "verified_snapshots={\"ready\": \"same\"},",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_live_readiness.py",
+          "line": 102,
+          "preview": "assert result[\"status\"] == \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_prelaunch.py",
+          "line": 131,
+          "preview": "assert result[\"ready\"] is False",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_prelaunch.py",
+          "line": 132,
+          "preview": "assert result[\"summary\"] == {\"total\": 2, \"ready\": 1, \"blocked\": 1}",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_prelaunch.py",
+          "line": 157,
+          "preview": "\"ready\": False,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_prelaunch.py",
+          "line": 193,
+          "preview": "\"ready\": True,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_prelaunch.py",
+          "line": 194,
+          "preview": "\"members\": [{\"handle\": \"alpha\", \"status\": \"ready\"}],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_prelaunch.py",
+          "line": 332,
+          "preview": "assert result[\"ready\"] is False",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_prelaunch.py",
+          "line": 349,
+          "preview": "\"ready\": False,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_reviewed_batch_api.py",
+          "line": 139,
+          "preview": "\"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_scope_preview_api.py",
+          "line": 269,
+          "preview": "assert result[\"campaign\"][\"state\"] == \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_health.py",
+          "line": 36,
+          "preview": "result = main.ready()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_health.py",
+          "line": 46,
+          "preview": "result = main.ready()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_htb_lab.py",
+          "line": 595,
+          "preview": "assert result[\"state\"] == \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_htb_lab.py",
+          "line": 622,
+          "preview": "assert first[\"state\"] == \"ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_job_provenance_api_integration.py",
+          "line": 15,
+          "preview": "state=\"ready\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_job_provenance_integration.py",
+          "line": 69,
+          "preview": "marker = tmp_path / \"playwright-ready\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_job_provenance_integration.py",
+          "line": 70,
+          "preview": "marker.write_text(\"ready\", encoding=\"utf-8\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_knowledge_memory.py",
+          "line": 157,
+          "preview": "\"reason\": \"inventory ready\",",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 120
+    },
+    "consume": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 176,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 176,
+          "preview": "def consume(",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 435,
+          "preview": "outcome = self._replay_store.consume(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 483,
+          "preview": "Does not consume a ticket, issue a new ticket, or refresh the TTL.",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 3
+    },
+    "RunnerRpcService": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 215,
+        "kind": "class",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 215,
+          "preview": "class RunnerRpcService:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1419,
+          "preview": "if not isinstance(service, RunnerRpcService):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1540,
+          "preview": "service = RunnerRpcService(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 10,
+          "preview": "RunnerRpcService,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 49,
+          "preview": "return RunnerRpcService(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 148,
+          "preview": "def _request(service: RunnerRpcService, path: str, payload: dict):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 598,
+          "preview": "RunnerRpcService(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 629,
+          "preview": "service = RunnerRpcService(",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 8
+    },
+    "handle": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 251,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/cve_advisory_loader.py",
+          "line": 70,
+          "preview": "with os.fdopen(fd, \"rb\", closefd=False) as handle:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/cve_advisory_loader.py",
+          "line": 71,
+          "preview": "payload = handle.read(_MAX_CATALOG_BYTES + 1)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_manifest.py",
+          "line": 154,
+          "preview": "with path.open(\"rb\") as handle:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_manifest.py",
+          "line": 155,
+          "preview": "for chunk in iter(lambda: handle.read(1024 * 1024), b\"\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_manifest.py",
+          "line": 203,
+          "preview": "with tmp.open(\"x\", encoding=\"utf-8\") as handle:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_manifest.py",
+          "line": 206,
+          "preview": "handle.write(encoded)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_manifest.py",
+          "line": 207,
+          "preview": "handle.flush()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_manifest.py",
+          "line": 208,
+          "preview": "os.fsync(handle.fileno())",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_restore_preflight.py",
+          "line": 34,
+          "preview": "with path.open(\"rb\") as handle:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_restore_preflight.py",
+          "line": 35,
+          "preview": "prefix = handle.read(8192)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_restore_preflight.py",
+          "line": 57,
+          "preview": "with path.open(\"rb\") as handle:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/dr_restore_preflight.py",
+          "line": 58,
+          "preview": "header = handle.read(9)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/finding_intelligence.py",
+          "line": 647,
+          "preview": "handle = str(binding.get(\"handle\") or \"\").strip()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/finding_intelligence.py",
+          "line": 648,
+          "preview": "if handle:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/finding_intelligence.py",
+          "line": 649,
+          "preview": "program_handle = handle",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/github_learning_sync.py",
+          "line": 205,
+          "preview": "\"handle\": _safe_text(member.get(\"handle\"), 128),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/github_learning_sync.py",
+          "line": 257,
+          "preview": "f\"## {member.get('handle') or 'programme'}\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 148,
+          "preview": "for handle in value:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 149,
+          "preview": "if not isinstance(handle, str):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 150,
+          "preview": "raise ValueError(\"HackerOne program handle is invalid\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 151,
+          "preview": "candidate = handle.strip()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 154,
+          "preview": "or candidate != handle",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 158,
+          "preview": "raise ValueError(\"HackerOne program handle is invalid\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 269,
+          "preview": "\"handle\": snapshot.handle,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 366,
+          "preview": "handle = attributes.get(\"handle\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 368,
+          "preview": "if not isinstance(handle, str) or not handle or not isinstance(name, str) or not name:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 371,
+          "preview": "\"handle\": handle,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 496,
+          "preview": "\"\"\"Return the durable set of programmes the current web pipeline can handle.\"\"\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 548,
+          "preview": "handle = str(profile.get(\"handle\") or \"\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 549,
+          "preview": "if handle and handle not in handles:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 550,
+          "preview": "handles.append(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 554,
+          "preview": "for handle in handles:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 556,
+          "preview": "snapshot = fetch_hackerone_program_snapshot(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 559,
+          "preview": "verified[handle] = snapshot.snapshot_sha256",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 598,
+          "preview": "\"handles\": [str(item.get(\"handle\") or \"\") for item in selected if item.get(\"handle\")],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 659,
+          "preview": "if str(item.get(\"handle\") or \"\").lower() not in excluded_handles",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 703,
+          "preview": "def _snapshot_or_http(handle: str):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 705,
+          "preview": "return fetch_hackerone_program_snapshot(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 742,
+          "preview": "if str(item.get(\"handle\") or \"\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 745,
+          "preview": "handle = str(item.get(\"handle\") or \"\").strip().lower()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 746,
+          "preview": "if handle and handle not in candidate_order:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 747,
+          "preview": "candidate_order[handle] = len(candidate_order)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 759,
+          "preview": "str(item.get(\"handle\") or \"\").strip().lower(),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 767,
+          "preview": "and str(item.get(\"handle\") or \"\").strip().lower() not in accepted",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 768,
+          "preview": "and str(item.get(\"handle\") or \"\").strip().lower() not in rejected",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 777,
+          "preview": "str(item.get(\"handle\") or \"\").strip().lower(),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 784,
+          "preview": "handle = str(item.get(\"handle\") or \"\").strip().lower()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 786,
+          "preview": "checked_handles.add(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 788,
+          "preview": "rejected.add(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 789,
+          "preview": "rejection_reasons[handle] = [\"review_unavailable\"]",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 791,
+          "preview": "snapshots[handle] = snapshot",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 794,
+          "preview": "handle = str(item.get(\"handle\") or \"\").strip().lower()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 795,
+          "preview": "snapshot = snapshots.get(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 818,
+          "preview": "accepted[handle] = refreshed",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 819,
+          "preview": "draft_cache[handle] = draft",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 821,
+          "preview": "rejected.add(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 822,
+          "preview": "rejection_reasons[handle] = blockers or [reason]",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 824,
+          "preview": "rejected.add(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 825,
+          "preview": "rejection_reasons[handle] = [reason]",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 834,
+          "preview": "accepted[handle] = refreshed",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 842,
+          "preview": "accepted[handle] = refreshed",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 843,
+          "preview": "draft_cache[handle] = draft",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 845,
+          "preview": "rejected.add(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 846,
+          "preview": "rejection_reasons[handle] = blockers or [\"review_unavailable\"]",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 857,
+          "preview": "str(item.get(\"handle\") or \"\").strip().lower(),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 871,
+          "preview": "{\"handle\": handle, \"reasons\": rejection_reasons.get(handle, [])}",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 872,
+          "preview": "for handle in sorted(rejection_reasons)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 890,
+          "preview": "handles = [str(item.get(\"handle\") or \"\") for item in selected]",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 891,
+          "preview": "drafts = [draft_cache[handle] for handle in handles if handle in draft_cache]",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 917,
+          "preview": "{\"handle\": handle, \"reasons\": rejection_reasons.get(handle, [])}",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 918,
+          "preview": "for handle in sorted(rejection_reasons)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 968,
+          "preview": "\"handle\": str(member.get(\"handle\") or \"\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1070,
+          "preview": "@router.get(\"/api/imports/hackerone/programs/{handle}/review-draft\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1071,
+          "preview": "def get_hackerone_program_review_draft(handle: str):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1073,
+          "preview": "snapshot = fetch_hackerone_program_snapshot(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1081,
+          "preview": "\"handle\": handle,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1090,
+          "preview": "@router.get(\"/api/imports/hackerone/programs/{handle}/snapshot\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1091,
+          "preview": "def get_hackerone_program_snapshot(handle: str):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1093,
+          "preview": "snapshot = fetch_hackerone_program_snapshot(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1098,
+          "preview": "\"handle\": snapshot.handle,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1145,
+          "preview": "\"handle\": payload.remote_handle,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1207,
+          "preview": "or str(verified_remote_binding.get(\"handle\") or \"\") != expected_handle",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1324,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1334,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1338,
+          "preview": "profile_id = f\"{snapshot.handle}@{snapshot.snapshot_sha256}\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1346,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1351,
+          "preview": "str(profile.get(\"handle\") or \"\") != snapshot.handle",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1359,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1371,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1394,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1408,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1417,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1429,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1440,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1446,
+          "preview": "program_name = f\"H1 {snapshot.handle}\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1457,
+          "preview": "remote_handle=snapshot.handle,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1466,
+          "preview": "\"handles\": [snapshot.handle],",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1472,
+          "preview": "handle: str,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1476,
+          "preview": "snapshot = fetch_hackerone_program_snapshot(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1529,
+          "preview": "str(item.get(\"handle\") or \"program\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1558,
+          "preview": "for handle in payload.handles:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1560,
+          "preview": "prepared = _reviewed_campaign_input(handle, store)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1565,
+          "preview": "\"handle\": handle,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1573,
+          "preview": "\"handle\": handle,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1587,
+          "preview": "str(item.get(\"handle\") or \"\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1589,
+          "preview": "if str(item.get(\"handle\") or \"\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1592,
+          "preview": "str(item.get(\"handle\") or \"\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1594,
+          "preview": "if item.get(\"replaceable\") is True and str(item.get(\"handle\") or \"\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1641,
+          "preview": "for handle in payload.handles:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1643,
+          "preview": "prepared.append(_reviewed_campaign_input(handle, store))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1679,
+          "preview": "\"handle\": str(item.remote_handle),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1716,
+          "preview": "handle = str(campaign_payload.remote_handle or \"\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1718,
+          "preview": "verified_remote_bindings.get(handle)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1732,
+          "preview": "\"handle\": str(campaign_payload.remote_handle),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1885,
+          "preview": "and isinstance(binding.get(\"handle\"), str)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1886,
+          "preview": "and binding[\"handle\"].strip()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_api.py",
+          "line": 1888,
+          "preview": "return binding[\"handle\"].strip()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 63,
+          "preview": "handle = str(member.get(\"handle\") or \"\").strip()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 65,
+          "preview": "if not handle or not expected_sha:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_batch.py",
+          "line": 69,
+          "preview": "snapshot = fetch_hackerone_program_snapshot(handle)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 120
+    },
+    "_prune_prepared_sessions": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 384,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 384,
+          "preview": "def _prune_prepared_sessions(self, now: float) -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 427,
+          "preview": "self._prune_prepared_sessions(now)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 493,
+          "preview": "self._prune_prepared_sessions(now)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
           "line": 529,
-          "preview": "def operational_metrics():",
+          "preview": "self._prune_prepared_sessions(now)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 586,
+          "preview": "self._prune_prepared_sessions(now)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 637,
+          "preview": "self._prune_prepared_sessions(now)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 704,
+          "preview": "self._prune_prepared_sessions(now)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 747,
+          "preview": "self._prune_prepared_sessions(now)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 8
+    },
+    "_prepare_session": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 402,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 335,
+          "preview": "return self._prepare_session(payload)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 402,
+          "preview": "def _prepare_session(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_preparation_status": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 480,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 337,
+          "preview": "return self._preparation_status(payload)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 480,
+          "preview": "def _preparation_status(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_receive_plan": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 522,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 345,
+          "preview": "return self._receive_plan(payload)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 522,
+          "preview": "def _receive_plan(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_verification_status": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 578,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 339,
+          "preview": "return self._verification_status(payload)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 578,
+          "preview": "def _verification_status(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_receive_file_chunk": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 629,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 347,
+          "preview": "return self._receive_file_chunk(payload)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 629,
+          "preview": "def _receive_file_chunk(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_release_session": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 697,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 343,
+          "preview": "return self._release_session(payload)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 697,
+          "preview": "def _release_session(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_release_status": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 739,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 341,
+          "preview": "return self._release_status(payload)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 739,
+          "preview": "def _release_status(self, payload: dict[str, Any]) -> RunnerRpcResponse:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_authenticate": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 773,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 310,
+          "preview": "auth_error = self._authenticate(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 773,
+          "preview": "def _authenticate(",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_prune_nonces": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 826,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 817,
+          "preview": "self._prune_nonces(now)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 826,
+          "preview": "def _prune_nonces(self, now: float) -> None:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_runner_rpc_secret_bytes": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 835,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 226,
+          "preview": "_runner_rpc_secret_bytes(secret)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 835,
+          "preview": "def _runner_rpc_secret_bytes(secret: str) -> bytes:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 855,
+          "preview": "secret_bytes = _runner_rpc_secret_bytes(secret)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 897,
+          "preview": "_runner_rpc_secret_bytes(secret),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1517,
+          "preview": "_runner_rpc_secret_bytes(secret)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 5
+    },
+    "sign_runner_rpc_request": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 846,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_broker_inert_transfer.py",
+          "line": 41,
+          "preview": "sign_runner_rpc_request,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker_inert_transfer.py",
+          "line": 119,
+          "preview": "signature = sign_runner_rpc_request(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 805,
+          "preview": "expected = sign_runner_rpc_request(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 846,
+          "preview": "def sign_runner_rpc_request(",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 13,
+          "preview": "sign_runner_rpc_request,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 27,
+          "preview": "signature = sign_runner_rpc_request(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 421,
+          "preview": "signature = sign_runner_rpc_request(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 586,
+          "preview": "sign_runner_rpc_request(",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 8
+    },
+    "sign_runner_rpc_response": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 874,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_broker_inert_transfer.py",
+          "line": 42,
+          "preview": "sign_runner_rpc_response,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_broker_inert_transfer.py",
+          "line": 158,
+          "preview": "sign_runner_rpc_response(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 874,
+          "preview": "def sign_runner_rpc_response(",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1492,
+          "preview": "sign_runner_rpc_response(",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "configure_runner_rpc_socket": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 903,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 903,
+          "preview": "def configure_runner_rpc_socket(connection: Any) -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1378,
+          "preview": "configure_runner_rpc_socket(self.request)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 520,
+          "preview": "configure_runner_rpc_socket,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 532,
+          "preview": "configure_runner_rpc_socket(fake)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "_error": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 907,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 280,
+          "preview": "return _error(503, \"rpc_key_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 282,
+          "preview": "return _error(503, \"exec_admission_key_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 284,
+          "preview": "return _error(503, \"preparation_replay_store_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 306,
+          "preview": "return _error(404, \"not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 308,
+          "preview": "return _error(405, \"method_not_allowed\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 320,
+          "preview": "return _error(413, \"request_too_large\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 323,
+          "preview": "return _error(415, \"unsupported_media_type\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 328,
+          "preview": "return _error(400, \"invalid_request\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 330,
+          "preview": "return _error(400, \"invalid_request\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 332,
+          "preview": "return _error(400, \"invalid_request\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 351,
+          "preview": "return _error(503, \"manifest_admission_key_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 363,
+          "preview": "return _error(403, \"manifest_admission_rejected\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 367,
+          "preview": "return _error(503, \"exec_admission_key_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 378,
+          "preview": "return _error(403, \"exec_admission_rejected\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 381,
+          "preview": "return _error(503, \"active_execution_disabled\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 382,
+          "preview": "return _error(501, \"rpc_operation_not_implemented\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 404,
+          "preview": "return _error(409, \"inert_session_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 406,
+          "preview": "return _error(503, \"manifest_admission_key_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 408,
+          "preview": "return _error(503, \"preparation_replay_store_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 420,
+          "preview": "return _error(403, \"manifest_admission_rejected\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 424,
+          "preview": "return _error(503, \"clock_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 429,
+          "preview": "return _error(409, \"preparation_ticket_replayed\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 431,
+          "preview": "return _error(503, \"prepared_session_capacity_reached\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 433,
+          "preview": "return _error(503, \"preparation_ticket_capacity_reached\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 442,
+          "preview": "return _error(503, \"preparation_replay_store_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 444,
+          "preview": "return _error(409, \"preparation_ticket_replayed\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 446,
+          "preview": "return _error(503, \"preparation_ticket_capacity_reached\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 488,
+          "preview": "return _error(409, \"inert_session_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 491,
+          "preview": "return _error(503, \"clock_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 502,
+          "preview": "return _error(403, \"prepared_session_contract_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 506,
+          "preview": "return _error(403, \"manifest_digest_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 520,
+          "preview": "return _error(404, \"prepared_session_not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 524,
+          "preview": "return _error(409, \"inert_session_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 527,
+          "preview": "return _error(503, \"clock_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 532,
+          "preview": "return _error(404, \"prepared_session_not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 534,
+          "preview": "return _error(403, \"prepared_session_contract_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 536,
+          "preview": "return _error(403, \"manifest_digest_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 538,
+          "preview": "return _error(409, \"manifest_plan_already_verified\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 550,
+          "preview": "return _error(400, \"manifest_plan_rejected\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 581,
+          "preview": "return _error(409, \"inert_session_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 584,
+          "preview": "return _error(503, \"clock_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 589,
+          "preview": "return _error(404, \"prepared_session_not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 591,
+          "preview": "return _error(403, \"prepared_session_contract_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 593,
+          "preview": "return _error(403, \"manifest_digest_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 598,
+          "preview": "return _error(409, \"manifest_plan_not_verified\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 601,
+          "preview": "return _error(404, \"manifest_file_not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 632,
+          "preview": "return _error(409, \"inert_session_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 635,
+          "preview": "return _error(503, \"clock_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 640,
+          "preview": "return _error(404, \"prepared_session_not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 642,
+          "preview": "return _error(403, \"prepared_session_contract_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 644,
+          "preview": "return _error(403, \"manifest_digest_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 646,
+          "preview": "return _error(409, \"manifest_plan_not_verified\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 649,
+          "preview": "return _error(404, \"manifest_file_not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 651,
+          "preview": "return _error(403, \"manifest_file_digest_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 653,
+          "preview": "return _error(409, \"manifest_file_already_finalized\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 655,
+          "preview": "return _error(409, \"manifest_file_offset_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 659,
+          "preview": "return _error(400, \"manifest_file_chunk_invalid\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 662,
+          "preview": "return _error(413, \"manifest_file_size_exceeded\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 667,
+          "preview": "return _error(400, \"manifest_file_finalization_invalid\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 675,
+          "preview": "return _error(422, \"manifest_file_content_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 699,
+          "preview": "return _error(409, \"inert_session_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 702,
+          "preview": "return _error(503, \"clock_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 707,
+          "preview": "return _error(404, \"prepared_session_not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 709,
+          "preview": "return _error(403, \"prepared_session_contract_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 742,
+          "preview": "return _error(409, \"inert_session_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 745,
+          "preview": "return _error(503, \"clock_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 750,
+          "preview": "return _error(404, \"release_receipt_not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 752,
+          "preview": "return _error(403, \"prepared_session_contract_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 754,
+          "preview": "return _error(403, \"manifest_digest_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 758,
+          "preview": "return _error(404, \"release_receipt_not_found\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 782,
+          "preview": "return _error(503, \"rpc_key_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 788,
+          "preview": "return _error(401, \"authentication_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 793,
+          "preview": "return _error(401, \"authentication_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 795,
+          "preview": "return _error(401, \"authentication_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 797,
+          "preview": "return _error(401, \"authentication_required\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 801,
+          "preview": "return _error(503, \"clock_unavailable\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 803,
+          "preview": "return _error(401, \"timestamp_out_of_window\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 814,
+          "preview": "return _error(401, \"signature_mismatch\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 819,
+          "preview": "return _error(409, \"replay_detected\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 821,
+          "preview": "return _error(503, \"replay_cache_saturated\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 907,
+          "preview": "def _error(status: int, code: str) -> RunnerRpcResponse:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1421,
+          "preview": "self._write(_error(503, \"rpc_service_unavailable\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1428,
+          "preview": "self._write(_error(400, \"invalid_request\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1435,
+          "preview": "self._write(_error(400, \"invalid_request\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1439,
+          "preview": "self._write(_error(400, \"invalid_request\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1443,
+          "preview": "self._write(_error(413, \"request_too_large\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1448,
+          "preview": "self._write(_error(400, \"invalid_request\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1460,
+          "preview": "result = _error(500, \"internal_error\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 23,
+          "preview": "try{localStorage.setItem(TOKEN_KEY,$('token')?.value||'');}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 78,
+          "preview": "try{data=await response.json();}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 698,
+          "preview": "try{localStorage.setItem(ACTIVE_KEY,id);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 739,
+          "preview": "try{localStorage.setItem(ACTIVE_KEY,activeId);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 851,
+          "preview": "}catch(_error){",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 881,
+          "preview": "try{localStorage.removeItem(ACTIVE_KEY);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 883,
+          "preview": "try{localStorage.setItem(ACTIVE_KEY,activeBatchId);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 914,
+          "preview": "try{localStorage.removeItem(ACTIVE_KEY);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 974,
+          "preview": "try{localStorage.setItem(HTB_ACTIVE_KEY,campaignId);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1006,
+          "preview": "try{campaignId=String(localStorage.getItem(HTB_ACTIVE_KEY)||'');}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1045,
+          "preview": "try{localStorage.removeItem(HTB_ACTIVE_KEY);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1060,
+          "preview": "try{campaignId=String(localStorage.getItem(HTB_ACTIVE_KEY)||'');}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1072,
+          "preview": "try{localStorage.removeItem(HTB_ACTIVE_KEY);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1079,
+          "preview": "try{localStorage.removeItem(HTB_ACTIVE_KEY);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1094,
+          "preview": "try{campaignId=String(localStorage.getItem(HTB_ACTIVE_KEY)||'');}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1123,
+          "preview": "try{localStorage.removeItem(HTB_ACTIVE_KEY);}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1509,
+          "preview": "}catch(_error){",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1540,
+          "preview": "}catch(_error){",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1578,
+          "preview": "try{$('token').value=localStorage.getItem(TOKEN_KEY)||'';}catch(_error){}",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1601,
+          "preview": "}catch(_error){}",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 108
+    },
+    "_valid_id": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 918,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_command_admission.py",
+          "line": 123,
+          "preview": "def _valid_id(value: object, name: str) -> str:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_command_admission.py",
+          "line": 239,
+          "preview": "session_id = _valid_id(session_id, \"session id\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_command_admission.py",
+          "line": 240,
+          "preview": "request_id = _valid_id(request_id, \"request id\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 918,
+          "preview": "def _valid_id(value: object) -> bool:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 941,
+          "preview": "and _valid_id(payload.get(\"request_id\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1174,
+          "preview": "if not _valid_id(payload.get(\"session_id\")) or not isinstance(admission, dict):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1212,
+          "preview": "and _valid_id(payload.get(\"session_id\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1225,
+          "preview": "and _valid_id(payload.get(\"session_id\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1243,
+          "preview": "and _valid_id(payload.get(\"session_id\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1244,
+          "preview": "and _valid_id(payload.get(\"release_request_id\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1258,
+          "preview": "and _valid_id(payload.get(\"preparation_request_id\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1273,
+          "preview": "and _valid_id(payload.get(\"session_id\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1295,
+          "preview": "and _valid_id(payload.get(\"session_id\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1313,
+          "preview": "and _valid_id(payload.get(\"session_id\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1327,
+          "preview": "and _valid_id(payload.get(\"session_id\"))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 15
+    },
+    "_valid_digest": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 922,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 922,
+          "preview": "def _valid_digest(value: object) -> bool:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1007,
+          "preview": "not _valid_digest(manifest_digest)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1051,
+          "preview": "or not _valid_digest(item[\"content_sha256\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1065,
+          "preview": "or not _valid_digest(item[\"local_source_path_sha256\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1087,
+          "preview": "or not _valid_digest(item[\"value_sha256\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1152,
+          "preview": "or not _valid_digest(payload.get(\"manifest_digest\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1226,
+          "preview": "and _valid_digest(payload.get(\"contract_hash\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1227,
+          "preview": "and _valid_digest(payload.get(\"manifest_digest\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1245,
+          "preview": "and _valid_digest(payload.get(\"contract_hash\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1246,
+          "preview": "and _valid_digest(payload.get(\"manifest_digest\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1259,
+          "preview": "and _valid_digest(payload.get(\"contract_hash\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1260,
+          "preview": "and _valid_digest(payload.get(\"manifest_digest\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1274,
+          "preview": "and _valid_digest(payload.get(\"contract_hash\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1275,
+          "preview": "and _valid_digest(payload.get(\"manifest_digest\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1277,
+          "preview": "and _valid_digest(payload.get(\"content_sha256\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1296,
+          "preview": "and _valid_digest(payload.get(\"contract_hash\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1297,
+          "preview": "and _valid_digest(payload.get(\"manifest_digest\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1314,
+          "preview": "and _valid_digest(payload.get(\"contract_hash\"))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 18
+    },
+    "_valid_port": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 926,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 926,
+          "preview": "def _valid_port(value: object) -> bool:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1150,
+          "preview": "or any(not _valid_port(port) for port in ports)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1213,
+          "preview": "and _valid_port(payload.get(\"port\"))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 3
+    },
+    "_exact_keys": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 934,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 934,
+          "preview": "def _exact_keys(payload: dict[str, Any], expected: set[str]) -> bool:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1129,
+          "preview": "if not _exact_keys(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1159,
+          "preview": "if not _exact_keys(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1203,
+          "preview": "_exact_keys(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1218,
+          "preview": "_exact_keys(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1236,
+          "preview": "_exact_keys(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1251,
+          "preview": "_exact_keys(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1265,
+          "preview": "_exact_keys(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1288,
+          "preview": "_exact_keys(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1304,
+          "preview": "_exact_keys(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1319,
+          "preview": "_exact_keys(",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 11
+    },
+    "_valid_common": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 938,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 938,
+          "preview": "def _valid_common(payload: dict[str, Any]) -> bool:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1125,
+          "preview": "if not _valid_common(payload):",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_plan_count": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 962,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 962,
+          "preview": "def _plan_count(value: object, upper: int) -> bool:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1050,
+          "preview": "not _plan_count(item[\"content_bytes\"], 1024 * 1024)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1086,
+          "preview": "or not _plan_count(item[\"value_bytes\"], 4096)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1278,
+          "preview": "and _plan_count(payload.get(\"offset\"), 1024 * 1024)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "_plan_path": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 966,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 966,
+          "preview": "def _plan_path(value: object) -> bool:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1036,
+          "preview": "if not _plan_path(path) or path in paths:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1230,
+          "preview": "or _plan_path(payload.get(\"file_path\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1276,
+          "preview": "and _plan_path(payload.get(\"file_path\"))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "verify_canonical_manifest_plan": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 981,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 540,
+          "preview": "verified_bytes = verify_canonical_manifest_plan(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 981,
+          "preview": "def verify_canonical_manifest_plan(",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_decode_inert_chunk": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1106,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 657,
+          "preview": "content = _decode_inert_chunk(payload[\"chunk_base64\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1106,
+          "preview": "def _decode_inert_chunk(encoded: str) -> bytes:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_validate_operation_payload": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1124,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 331,
+          "preview": "if not _validate_operation_payload(path, payload):",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1124,
+          "preview": "def _validate_operation_payload(path: str, payload: dict[str, Any]) -> bool:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "BoundedThreadingHTTPServer": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1333,
+        "kind": "class",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1333,
+          "preview": "class BoundedThreadingHTTPServer(ThreadingHTTPServer):",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1546,
+          "preview": "server = BoundedThreadingHTTPServer(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 543,
+          "preview": "BoundedThreadingHTTPServer,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 546,
+          "preview": "server = object.__new__(BoundedThreadingHTTPServer)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 563,
+          "preview": "from app.strix_runner_rpc import BoundedThreadingHTTPServer",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 565,
+          "preview": "server = object.__new__(BoundedThreadingHTTPServer)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 6
+    },
+    "process_request": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1347,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1347,
+          "preview": "def process_request(",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1356,
+          "preview": "super().process_request(request, client_address)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 554,
+          "preview": "server.process_request(\"second-request\", (\"127.0.0.1\", 12345))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 3
+    },
+    "process_request_thread": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1363,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1363,
+          "preview": "def process_request_thread(",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1369,
+          "preview": "super().process_request_thread(request, client_address)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 573,
+          "preview": "\"app.strix_runner_rpc.ThreadingHTTPServer.process_request_thread\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 578,
+          "preview": "server.process_request_thread(\"request\", (\"127.0.0.1\", 12345))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "_RunnerRpcHttpHandler": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1374,
+        "kind": "class",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1374,
+          "preview": "class _RunnerRpcHttpHandler(BaseHTTPRequestHandler):",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1548,
+          "preview": "_RunnerRpcHttpHandler,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 650,
+          "preview": "_RunnerRpcHttpHandler,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 681,
+          "preview": "handler = object.__new__(_RunnerRpcHttpHandler)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 707,
+          "preview": "from app.strix_runner_rpc import _RunnerRpcHttpHandler",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 709,
+          "preview": "handler = object.__new__(_RunnerRpcHttpHandler)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 6
+    },
+    "setup": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1377,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/hackerone_live_readiness.py",
+          "line": 229,
+          "preview": "\"when\": \"setup\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/hackerone_live_readiness.py",
+          "line": 239,
+          "preview": "\"when\": \"setup\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1377,
+          "preview": "def setup(self) -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1382,
+          "preview": "super().setup()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_github_actions_runtime.py",
+          "line": 22,
+          "preview": "assert \"actions/setup-python@v5\" not in combined",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_github_actions_runtime.py",
+          "line": 23,
+          "preview": "assert \"actions/setup-node@v4\" not in combined",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_github_actions_runtime.py",
+          "line": 25,
+          "preview": "assert \"actions/setup-python@v7\" in combined",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_github_actions_runtime.py",
+          "line": 26,
+          "preview": "assert \"actions/setup-node@v7\" in combined",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 8
+    },
+    "finish": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1387,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/htb_lab.py",
+          "line": 610,
+          "preview": "@router.post(\"/api/labs/htb/campaigns/{campaign_id}/finish\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/jobqueue.py",
+          "line": 441,
+          "preview": "def finish(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/pentagi_status_worker_service.py",
+          "line": 66,
+          "preview": "finished = queue.finish(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/pentagi_status_worker_service.py",
+          "line": 90,
+          "preview": "queue.finish(job[\"id\"], worker_id, False, str(exc))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/pentagi_worker_service.py",
+          "line": 182,
+          "preview": "\"\"\"Claim, revalidate, submit once, and finish one PentAGI flow job.\"\"\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/pentagi_worker_service.py",
+          "line": 248,
+          "preview": "finished = queue.finish(job[\"id\"], worker_id, True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/pentagi_worker_service.py",
+          "line": 266,
+          "preview": "queue.finish(job[\"id\"], worker_id, False, str(exc))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/queue_backend.py",
+          "line": 26,
+          "preview": "def finish(self, job_id: str, worker_id: str, success: bool, error: str | None = None) -> dict | None: ...",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/redis_jobqueue.py",
+          "line": 577,
+          "preview": "def finish(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scan_result_integrity.py",
+          "line": 108,
+          "preview": "finish = parse(\"completed_at\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scan_result_integrity.py",
+          "line": 111,
+          "preview": "if \"completed_at\" in metadata and finish is None:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scan_result_integrity.py",
+          "line": 115,
+          "preview": "and finish is not None",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/scan_result_integrity.py",
+          "line": 116,
+          "preview": "and start > finish",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1387,
+          "preview": "def finish(self) -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1389,
+          "preview": "super().finish()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/worker_service.py",
+          "line": 607,
+          "preview": "finished = queue.finish(job[\"id\"], worker_id, False, f\"campaign state changed concurrently: {exc}\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/worker_service.py",
+          "line": 619,
+          "preview": "finished = queue.finish(job[\"id\"], worker_id, False, str(exc))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/worker_service.py",
+          "line": 623,
+          "preview": "finished = queue.finish(job[\"id\"], worker_id, False, str(exc))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/worker_service.py",
+          "line": 627,
+          "preview": "finished = queue.finish(job[\"id\"], worker_id, True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_api_outbox.py",
+          "line": 210,
+          "preview": "failed = jobs.finish(job[\"id\"], \"worker-terminal\", False, \"fixture failure\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_api_outbox.py",
+          "line": 342,
+          "preview": "completed = jobs.finish(job[\"id\"], \"worker-start\", True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_campaign_circuit_breaker.py",
+          "line": 119,
+          "preview": "queue.finish(claimed[\"id\"], \"fixture-worker\", False, \"fixture failure\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_frontend_auth_proxy.py",
+          "line": 250,
+          "preview": "assert \"/finish\" in script",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_frontend_auth_proxy.py",
+          "line": 302,
+          "preview": "assert \"/labs/htb/campaigns/'+encodeURIComponent(campaignId)+'/finish\" in script",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_nuclei_e2e.py",
+          "line": 120,
+          "preview": "queue.finish(recon_job[\"id\"], \"e2e-recon-fixture\", True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_hackerone_report_lifecycle_e2e.py",
+          "line": 143,
+          "preview": "queue.finish(recon_job[\"id\"], \"e2e-recon-fixture\", True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_htb_lab.py",
+          "line": 641,
+          "preview": "db = str(tmp_path / \"htb-finish.sqlite3\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_htb_lab.py",
+          "line": 680,
+          "preview": "assert \"/api/labs/htb/campaigns/{campaign_id}/finish\" in paths",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_jobqueue.py",
+          "line": 20,
+          "preview": "done = q.finish(created[\"id\"], \"worker-a\", True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_jobqueue.py",
+          "line": 31,
+          "preview": "requeued = q.finish(job[\"id\"], \"worker-a\", False, \"transient\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_jobqueue.py",
+          "line": 35,
+          "preview": "failed = q.finish(job[\"id\"], \"worker-b\", False, \"still broken\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_jobqueue.py",
+          "line": 108,
+          "preview": "q.finish(first[\"id\"], \"worker-a\", True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_jobqueue.py",
+          "line": 157,
+          "preview": "q.finish(job[\"id\"], \"worker-a\", True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_jobqueue.py",
+          "line": 175,
+          "preview": "assert q.finish(job[\"id\"], \"worker-a\", True) is None",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_jobqueue.py",
+          "line": 181,
+          "preview": "completed = q.finish(job[\"id\"], \"worker-b\", True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_jobqueue.py",
+          "line": 356,
+          "preview": "lambda value: q.finish(value, \"worker-a\", True),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_jobqueue.py",
+          "line": 447,
+          "preview": "requeued = q.finish(job[\"id\"], \"pentagi-worker\", False, \"transient\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_mobile_production_update_script.py",
+          "line": 85,
+          "preview": "assert \"Let the active batch finish or cancel it from the dashboard before arming the scanner.\" in script",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_mobile_production_update_script.py",
+          "line": 162,
+          "preview": "assert '\"/api/labs/htb/campaigns/{campaign_id}/finish\"' in script",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_orchestrator.py",
+          "line": 307,
+          "preview": "queue.finish(claimed[\"id\"], \"fixture-worker\", False, \"fixture failure\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_outbox_chaos.py",
+          "line": 240,
+          "preview": "failed = first.finish(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_pentagi_dispatch.py",
+          "line": 151,
+          "preview": "failed = queue.finish(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_planner_budget.py",
+          "line": 185,
+          "preview": "queue.finish(claimed[\"id\"], \"worker-1\", False, \"expected test failure\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_planner_budget.py",
+          "line": 232,
+          "preview": "queue.finish(claimed[\"id\"], \"worker-1\", False, \"expected test failure\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_chaos.py",
+          "line": 73,
+          "preview": "failed = first.finish(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_integration.py",
+          "line": 40,
+          "preview": "completed = redis_queue.finish(created[\"id\"], \"worker-a\", True)",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_integration.py",
+          "line": 79,
+          "preview": "assert redis_queue.finish(job[\"id\"], \"worker-b\", True) is None",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_integration.py",
+          "line": 92,
+          "preview": "requeued = redis_queue.finish(job[\"id\"], \"worker-a\", False, \"transient\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_integration.py",
+          "line": 100,
+          "preview": "failed = redis_queue.finish(job[\"id\"], \"worker-b\", False, \"persistent\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_jobqueue_integration.py",
+          "line": 223,
+          "preview": "assert redis_queue.finish(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_redis_jobqueue_integration.py",
+          "line": 234,
+          "preview": "completed = redis_queue.finish(",
+          "definition_candidate": false
+        },
+        {
+          "file": "frontend/simple.js",
+          "line": 1018,
+          "preview": "'/labs/htb/campaigns/'+encodeURIComponent(campaignId)+'/finish',",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 52
+    },
+    "_start_read_deadline": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1391,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1380,
+          "preview": "self._start_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1391,
+          "preview": "def _start_read_deadline(self) -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 685,
+          "preview": "handler._start_read_deadline()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 3
+    },
+    "_cancel_read_deadline": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1400,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1384,
+          "preview": "self._cancel_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1388,
+          "preview": "self._cancel_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1400,
+          "preview": "def _cancel_read_deadline(self) -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1420,
+          "preview": "self._cancel_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1427,
+          "preview": "self._cancel_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1434,
+          "preview": "self._cancel_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1438,
+          "preview": "self._cancel_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1442,
+          "preview": "self._cancel_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1447,
+          "preview": "self._cancel_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1451,
+          "preview": "self._cancel_read_deadline()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 697,
+          "preview": "handler._cancel_read_deadline()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 11
+    },
+    "_expire_read_deadline": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1407,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1394,
+          "preview": "self._expire_read_deadline,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1407,
+          "preview": "def _expire_read_deadline(self) -> None:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "do_GET": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1411,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1411,
+          "preview": "def do_GET(self) -> None:  # noqa: N802",
           "definition_candidate": true
         }
       ],
       "occurrence_count": 1
     },
-    "operational_metrics_prometheus": {
+    "do_POST": {
       "definition": {
-        "file": "backend/app/metrics.py",
-        "line": 534,
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1414,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "backend/app/metrics.py",
-          "line": 534,
-          "preview": "def operational_metrics_prometheus():",
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1414,
+          "preview": "def do_POST(self) -> None:  # noqa: N802",
           "definition_candidate": true
         }
       ],
       "occurrence_count": 1
+    },
+    "_dispatch": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1417,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1412,
+          "preview": "self._dispatch()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1415,
+          "preview": "self._dispatch()",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1417,
+          "preview": "def _dispatch(self) -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 722,
+          "preview": "handler._dispatch()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "_write": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1473,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1421,
+          "preview": "self._write(_error(503, \"rpc_service_unavailable\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1428,
+          "preview": "self._write(_error(400, \"invalid_request\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1435,
+          "preview": "self._write(_error(400, \"invalid_request\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1439,
+          "preview": "self._write(_error(400, \"invalid_request\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1443,
+          "preview": "self._write(_error(413, \"request_too_large\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1448,
+          "preview": "self._write(_error(400, \"invalid_request\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1461,
+          "preview": "self._write(",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1473,
+          "preview": "def _write(",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 720,
+          "preview": "handler._write = written.append",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 9
+    },
+    "log_message": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1508,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1508,
+          "preview": "def log_message(self, _format: str, *_args: object) -> None:",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 1
+    },
+    "_rpc_secret_from_env": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1512,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1512,
+          "preview": "def _rpc_secret_from_env() -> str | None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1541,
+          "preview": "secret=_rpc_secret_from_env(),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 12,
+          "preview": "_rpc_secret_from_env,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 613,
+          "preview": "_rpc_secret_from_env()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "_admission_secret_from_env": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1523,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1523,
+          "preview": "def _admission_secret_from_env() -> str | None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1542,
+          "preview": "admission_secret=_admission_secret_from_env(),",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 11,
+          "preview": "_admission_secret_from_env,",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/tests/test_strix_runner_rpc.py",
+          "line": 623,
+          "preview": "_admission_secret_from_env()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "serve": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1535,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1535,
+          "preview": "def serve() -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1557,
+          "preview": "parser.add_argument(\"--serve\", action=\"store_true\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1559,
+          "preview": "if not args.serve:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1560,
+          "preview": "raise RuntimeError(\"only --serve is supported\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1561,
+          "preview": "serve()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 5
+    },
+    "_main": {
+      "definition": {
+        "file": "backend/app/strix_runner_rpc.py",
+        "line": 1555,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "backend/app/strix_backend_hook.py",
+          "line": 207,
+          "preview": "def _main() -> int:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_backend_hook.py",
+          "line": 226,
+          "preview": "raise SystemExit(_main())",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_python_bootstrap_runtime.py",
+          "line": 322,
+          "preview": "def _main() -> int:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_python_bootstrap_runtime.py",
+          "line": 340,
+          "preview": "raise SystemExit(_main())",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_python_compat_probe.py",
+          "line": 234,
+          "preview": "def _main() -> int:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_python_compat_probe.py",
+          "line": 254,
+          "preview": "raise SystemExit(_main())",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_python_lock_probe.py",
+          "line": 181,
+          "preview": "def _main() -> int:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_python_lock_probe.py",
+          "line": 206,
+          "preview": "raise SystemExit(_main())",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_python_toolchain_probe.py",
+          "line": 134,
+          "preview": "def _main() -> int:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_python_toolchain_probe.py",
+          "line": 167,
+          "preview": "raise SystemExit(_main())",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_attestation.py",
+          "line": 180,
+          "preview": "def _main() -> int:",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_attestation.py",
+          "line": 204,
+          "preview": "raise SystemExit(_main())",
+          "definition_candidate": false
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1555,
+          "preview": "def _main() -> int:",
+          "definition_candidate": true
+        },
+        {
+          "file": "backend/app/strix_runner_rpc.py",
+          "line": 1566,
+          "preview": "raise SystemExit(_main())",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 14
     }
   }
 }
